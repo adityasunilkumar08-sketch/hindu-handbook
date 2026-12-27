@@ -100,11 +100,11 @@ pub fn DevotionalShell() -> impl IntoView {
     });
 
     let popular_items = [
-        "M.S. Subbulakshmi",
-        "Hanuman Chalisa",
-        "Gayatri Mantra",
-        "Lingashtakam Stotram",
-        "South Indian & Tamil Devotional",
+        ("M.S. Subbulakshmi", "M.S. Subbulakshmi"),
+        ("Hanuman Chalisa", "Hanuman Chalisa"),
+        ("Gayatri Mantra", "Gayatri Mantra"),
+        ("Lingashtakam", "Lingashtakam Stotram"),
+        ("Tamil Devotional", "South Indian & Tamil Devotional"),
     ];
 
     let song_url = move || {
@@ -148,15 +148,15 @@ pub fn DevotionalShell() -> impl IntoView {
                     <div class="cell-label" style="font-weight:700;">
                         <AnimText text=move || ui(lang.get()).devotional_popular.to_string() />
                     </div>
-                    <div class="popular-chips">
-                        {popular_items.into_iter().map(|label| {
+                    <div class="popular-row-scroll" role="list">
+                        {popular_items.into_iter().map(|(short_lbl, search_val)| {
                             view! {
                                 <button
                                     type="button"
-                                    class="popular-chip slide-interactive"
-                                    on:click=move |_| query.set(label.to_string())
+                                    class="popular-chip popular-chip-compact slide-interactive"
+                                    on:click=move |_| query.set(search_val.to_string())
                                 >
-                                    {label}
+                                    {short_lbl}
                                 </button>
                             }
                         }).collect_view()}

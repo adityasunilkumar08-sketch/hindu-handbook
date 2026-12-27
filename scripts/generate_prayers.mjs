@@ -208,10 +208,10 @@ function devaToScripts(input) {
       .replace(/\n +/g, '\n')
       .trim();
 
-  // Tamil word-start ந -> ந, word-interior न -> ன refinement makes Tamil much cleaner
+  // Tamil word-start ந -> ந, word-interior न -> ன (preserve ந் + த = ந்த conjuncts)
   const taClean = clean(ta)
     .replace(/(^|[\s\-])ந/g, '$1ந')
-    .replace(/([^\s\-])ந/g, '$1ன')
+    .replace(/([^\s\-])ந(?!்த)/g, '$1ன')
     .replace(/்ரு/g, 'ிரு')
     .replace(/்ரூ/g, 'ிரூ');
 
@@ -573,6 +573,64 @@ async function build() {
     }),
   });
 
+  // 8. Sri Venkatesa Suprabhatam (sa.wikisource.org — PD)
+  let supRaw = stripWikiMarkup(await fetchWikisource('sa.wikisource.org', 'श्रीवेङ्कटेशसुप्रभातम्'))
+    .replace(/^[\s\S]*?॥\s*अथ\s*श्रीवेङ्कटेशसुप्रभातम्\s*॥\s*/s, '')
+    .trim();
+  const supBlocks = splitParagraphBlocks(supRaw)
+    .map((b) => b.replace(/[।॥|\s]*[०-९0-9]+[।॥|\s]*$/g, '').trim())
+    .filter((b) => /[\u0900-\u097F]/.test(b));
+  prayers.push({
+    id: 'venkatesa-suprabhatam',
+    title_en: 'Sri Venkatesa Suprabhatam',
+    title_ta: 'ஸ்ரீ வெங்கடேச சுப்ரபாதம்',
+    tradition_en: 'Prativadi Bhayankara Annangacharya',
+    tradition_ta: 'ஸ்ரீ வெங்கடேச சுப்ரபாதம்',
+    japa_default_name: 'Om Namo Venkatesaya',
+    source_label: 'sa.wikisource.org (श्रीवेङ्कटेशसुप्रभातम्)',
+    license: 'Public Domain',
+    verses: supBlocks.map((b, idx) => {
+      const s = devaToScripts(b);
+      return {
+        num: idx + 1,
+        tamil: s.tamil,
+        iast: s.iast,
+        simple: s.simple,
+        meaning_en: null,
+        meaning_ta: null,
+      };
+    }),
+  });
+
+  // 9. Bhaja Govindam (sa.wikisource.org — Adi Shankaracharya, PD)
+  let bgRaw = stripWikiMarkup(await fetchWikisource('sa.wikisource.org', 'भजगोविन्दम्'))
+    .replace(/^हरे कृष्ण[\s\S]*?हरे हरे॥\s*/s, '')
+    .trim();
+  const bgBlocks = splitParagraphBlocks(bgRaw)
+    .map((b) => b.replace(/[।॥|\s]*[०-९0-9]+[।॥|\s]*$/g, '').trim())
+    .filter((b) => /[\u0900-\u097F]/.test(b));
+  prayers.push({
+    id: 'bhaja-govindam',
+    title_en: 'Bhaja Govindam',
+    title_ta: 'பஜ கோவிந்தம்',
+    tradition_en: 'Adi Shankaracharya',
+    tradition_ta: 'ஆதி சங்கராச்சாரியார்',
+    japa_default_name: 'Bhaja Govindam',
+    source_label: 'sa.wikisource.org (भजगोविन्दम्)',
+    license: 'Public Domain',
+    verses: bgBlocks.map((b, idx) => {
+      const s = devaToScripts(b);
+      return {
+        num: idx + 1,
+        tamil: s.tamil,
+        iast: s.iast,
+        simple: s.simple,
+        meaning_en: null,
+        meaning_ta: null,
+      };
+    }),
+  });
+
   const outDir = path.join(process.cwd(), 'assets', 'data');
   fs.mkdirSync(outDir, { recursive: true });
   fs.writeFileSync(
@@ -591,6 +649,7 @@ async function build() {
         artist_en: 'Wikimedia Commons · Offline-capable stream',
         artist_ta: 'விக்கிமீடியா · நேரடி ஒலி',
         duration: '0:22',
+        duration_sec: 22,
         prayer_id: 'gayatri',
         audio_url: 'https://upload.wikimedia.org/wikipedia/commons/e/e4/Gayatri_Mantra_as_it_is_2021_02_13_05_48_%2B.wav',
         youtube_id: null,
@@ -603,7 +662,8 @@ async function build() {
         artist_en: 'M. S. Subbulakshmi',
         artist_ta: 'எம். எஸ். சுப்புலட்சுமி',
         duration: '28:15',
-        prayer_id: null,
+        duration_sec: 1695,
+        prayer_id: 'venkatesa-suprabhatam',
         audio_url: null,
         youtube_id: 'R-bwYbOExt8',
         license: 'Official YouTube Embed (Topic)'
@@ -615,6 +675,7 @@ async function build() {
         artist_en: 'M. S. Subbulakshmi',
         artist_ta: 'எம். எஸ். சுப்புலட்சுமி',
         duration: '29:00',
+        duration_sec: 1740,
         prayer_id: null,
         audio_url: null,
         youtube_id: 'ATflA6WOy0I',
@@ -627,7 +688,8 @@ async function build() {
         artist_en: 'M. S. Subbulakshmi',
         artist_ta: 'எம். எஸ். சுப்புலட்சுமி',
         duration: '14:10',
-        prayer_id: null,
+        duration_sec: 850,
+        prayer_id: 'bhaja-govindam',
         audio_url: null,
         youtube_id: 'Go-mAJpH6_w',
         license: 'Official YouTube Embed (Saregama Carnatic)'
@@ -639,6 +701,7 @@ async function build() {
         artist_en: 'M. S. Subbulakshmi & Radha Viswanathan',
         artist_ta: 'எம். எஸ். சுப்புலட்சுமி & ராதா விஸ்வநாதன்',
         duration: '6:12',
+        duration_sec: 372,
         prayer_id: null,
         audio_url: null,
         youtube_id: 'WbrLWbnRBlw',
@@ -651,6 +714,7 @@ async function build() {
         artist_en: 'M. S. Subbulakshmi',
         artist_ta: 'எம். எஸ். சுப்புலட்சுமி',
         duration: '9:30',
+        duration_sec: 570,
         prayer_id: 'hanuman-chalisa',
         audio_url: null,
         youtube_id: 'Ipuh-P9NtuY',
@@ -663,6 +727,7 @@ async function build() {
         artist_en: 'S. P. Balasubrahmanyam',
         artist_ta: 'எஸ். பி. பாலசுப்ரமணியம்',
         duration: '6:05',
+        duration_sec: 365,
         prayer_id: 'lingashtakam',
         audio_url: null,
         youtube_id: '3G3e1UCK-5w',
@@ -675,6 +740,7 @@ async function build() {
         artist_en: 'Soolamangalam Sisters',
         artist_ta: 'சூலமங்கலம் சகோதரிகள்',
         duration: '23:40',
+        duration_sec: 1420,
         prayer_id: 'kanda-sashti-kavacham',
         audio_url: null,
         youtube_id: 'BRtBAwB3rIw',

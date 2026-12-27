@@ -211,9 +211,17 @@ pub struct Strings {
     pub bhajan_prev: &'static str,
     pub bhajan_next: &'static str,
     pub bhajan_lyrics_btn: &'static str,
+    pub bhajan_close_lyrics: &'static str,
     pub bhajan_open_yt: &'static str,
     pub bhajan_offline_note: &'static str,
     pub bhajan_playlist_title: &'static str,
+    pub bhajan_sync_follow: &'static str,
+    pub bhajan_sync_paused: &'static str,
+    pub bhajan_sync_tap_hint: &'static str,
+    pub prayers_pick_hint: &'static str,
+    pub prayers_verses_word: &'static str,
+    pub prayers_show_meaning: &'static str,
+    pub prayers_hide_meaning: &'static str,
 }
 
 pub const EN: Strings = Strings {
@@ -396,9 +404,17 @@ pub const EN: Strings = Strings {
     bhajan_prev: "‹ Prev",
     bhajan_next: "Next ›",
     bhajan_lyrics_btn: "Open Lyrics",
+    bhajan_close_lyrics: "Close Lyrics",
     bhajan_open_yt: "Open in YouTube ↗",
     bhajan_offline_note: "You appear offline — connect to stream M.S. Subbulakshmi and bhajan tracks (never downloaded).",
     bhajan_playlist_title: "Curated Bhajan Queue",
+    bhajan_sync_follow: "Auto Follow: On",
+    bhajan_sync_paused: "Auto Follow: Paused",
+    bhajan_sync_tap_hint: "Press play or tap any word to shimmer-sync lyrics.",
+    prayers_pick_hint: "Tap a prayer to read all lyrics in one clean page, or close to keep scrolling.",
+    prayers_verses_word: "verses",
+    prayers_show_meaning: "Show Meaning",
+    prayers_hide_meaning: "Hide Meaning",
 };
 
 pub const TA: Strings = Strings {
@@ -581,9 +597,17 @@ pub const TA: Strings = Strings {
     bhajan_prev: "‹ முந்தைய",
     bhajan_next: "அடுத்த ›",
     bhajan_lyrics_btn: "வரிகளைப் பார்",
+    bhajan_close_lyrics: "வரிகளை மூடு",
     bhajan_open_yt: "YouTube-ல் திற ↗",
     bhajan_offline_note: "இணையம் இல்லை — எம்.எஸ். சுப்புலட்சுமி பஜனைகளைக் கேட்க இணையத்தில் இணையவும்.",
     bhajan_playlist_title: "தேர்ந்தெடுத்த பஜனைப் பட்டியல்",
+    bhajan_sync_follow: "தானியங்கி ஒத்திசைவு",
+    bhajan_sync_paused: "ஒத்திசைவு நிறுத்தம்",
+    bhajan_sync_tap_hint: "பாடலை இயக்கவும் அல்லது எந்த சொல்லையும் தட்டி ஒத்திசைக்கவும்.",
+    prayers_pick_hint: "பாடல் வரிகளைப் பார்க்க ஒன்றைத் தட்டவும்; கீழே செல்ல மூடவும்.",
+    prayers_verses_word: "பகுதிகள்",
+    prayers_show_meaning: "பொருள் காட்டு",
+    prayers_hide_meaning: "பொருள் மறை",
 };
 
 pub fn ui(lang: Lang) -> &'static Strings {
