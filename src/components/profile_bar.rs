@@ -2,7 +2,7 @@ use crate::components::city_picker::CityPicker;
 use crate::components::lagnam_calc::LagnamPicker;
 use crate::components::AnimText;
 use crate::i18n::{find_nakshatra, find_raasi, ui, NAKSHATRAS, RAASIS};
-use crate::state::{AppState, ProfileField};
+use crate::state::{AppState, ProfileField, Tab};
 use leptos::prelude::*;
 
 #[component]
@@ -24,6 +24,15 @@ pub fn ProfileHeader() -> impl IntoView {
         }
     };
 
+    let go_home = move |_| {
+        state.home_reveal.set(false);
+        active_picker.set(None);
+        state.active_tab.set(Tab::Home);
+        if let Some(win) = web_sys::window() {
+            win.scroll_to_with_x_and_y(0.0, 0.0);
+        }
+    };
+
     view! {
         <header class=move || {
             let mut cls = String::from("app-header");
@@ -36,7 +45,12 @@ pub fn ProfileHeader() -> impl IntoView {
             cls
         }>
             <div class="header-row">
-                <div>
+                <button
+                    type="button"
+                    class="header-brand-btn slide-interactive"
+                    aria-label="Hindu Handbook Home"
+                    on:click=go_home
+                >
                     <div class="header-title">
                         <AnimText text=move || ui(lang.get()).app_title.to_string() />
                     </div>
@@ -51,7 +65,7 @@ pub fn ProfileHeader() -> impl IntoView {
                             }
                         } />
                     </div>
-                </div>
+                </button>
                 <div class="header-actions">
                     <button
                         type="button"

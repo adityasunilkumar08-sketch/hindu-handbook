@@ -208,6 +208,20 @@ input {
   gap: 10px;
 }
 
+.header-brand-btn {
+  min-height: 48px;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+
 .header-title {
   font-size: 22px;
   font-weight: 700;
