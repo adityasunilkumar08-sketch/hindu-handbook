@@ -1,0 +1,37 @@
+name: Extend Panchangam Moments
+
+on:
+  schedule:
+    - cron: "0 2 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extend-moments:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install pyswisseph
+        run: pip install --no-cache-dir pyswisseph
+
+      - name: Generate rolling 4-year UTC Panchangam moments
+        run: python scripts/generate_moments.py --years 4
+
+      - name: Commit updated moment JSON if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/data/panchang/
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(panchang): extend UTC astronomical moments"
+            git push
+          fi

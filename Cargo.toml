@@ -1,0 +1,35 @@
+[package]
+name = "hindu_handbook"
+version = "0.1.0"
+edition = "2021"
+description = "Calm, offline-first Tamil Hindu daily devotional PWA"
+
+[dependencies]
+leptos = { version = "0.7", features = ["csr"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+gloo-storage = "0.3"
+gloo-timers = "0.3"
+gloo-net = "0.6"
+chrono = { version = "0.4", default-features = false, features = ["std", "alloc", "wasmbind", "clock"] }
+chrono-tz = "0.10"
+wasm-bindgen = "0.2"
+js-sys = "0.3"
+console_error_panic_hook = "0.1"
+web-sys = { version = "0.3", features = [
+  "Window",
+  "Document",
+  "Element",
+  "HtmlElement",
+  "HtmlInputElement",
+  "MediaQueryList",
+  "Navigator",
+  "Storage",
+  "CssStyleDeclaration"
+] }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
