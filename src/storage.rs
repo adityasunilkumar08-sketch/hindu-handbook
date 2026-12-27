@@ -123,8 +123,8 @@ impl Default for StoredState {
             onboarded: false,
             lang_code: "en".to_string(),
             dark_mode: false,
-            last_gita_chapter: 2,
-            last_gita_verse: 47,
+            last_gita_chapter: 1,
+            last_gita_verse: 1,
             japa_count: 0,
             gita_bookmarks: Vec::new(),
             gita_prefs: GitaPrefs::default(),
@@ -166,6 +166,8 @@ mod tests {
         assert!(s.nakshatra.is_none());
         assert!(s.lagnam.is_none());
         assert!(!s.onboarded);
+        assert_eq!(s.last_gita_chapter, 1);
+        assert_eq!(s.last_gita_verse, 1);
     }
 
     #[test]

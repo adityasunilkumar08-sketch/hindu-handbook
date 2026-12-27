@@ -1,5 +1,5 @@
 use crate::components::AnimText;
-use crate::gita::{daily_gita_coords, wisdom_quotes_verse_url};
+use crate::gita::{daily_gita_coords, has_meaningful_spirit, wisdom_quotes_verse_url};
 use crate::i18n::{ui, Lang};
 use crate::panchang::{
     compute_day_panchang, compute_day_summary, default_city_chennai, format_time_12h,
@@ -174,8 +174,10 @@ pub fn HomeView() -> impl IntoView {
                                     <div class="day-band-wrap">
                                         <div class="band-times">
                                             <span>{format!("{} {}", t.sunrise_label, format_time_12h(dp.sunrise_utc, tz))}</span>
-                                            <span class="band-now-text">{now_label_str}</span>
                                             <span>{format!("{} {}", t.sunset_label, format_time_12h(dp.sunset_utc, tz))}</span>
+                                        </div>
+                                        <div class="band-now-row">
+                                            <span class="band-now-text">{now_label_str}</span>
                                         </div>
 
                                         <div class="day-band" role="img" aria-label="Sunrise to sunset devotional timings">
@@ -261,7 +263,7 @@ pub fn HomeView() -> impl IntoView {
                                                     let translit = if simple { vs.simple } else { vs.iast };
                                                     let en_meaning = vs.en.clone();
                                                     let spirit_meaning = vs.spirit.clone();
-                                                    let has_spirit = !spirit_meaning.trim().is_empty();
+                                                    let has_spirit = has_meaningful_spirit(&spirit_meaning);
                                                     let wq_url = wisdom_quotes_verse_url(daily_ch, daily_v);
                                                     view! {
                                                         <div style="display:flex;flex-direction:column;gap:10px;">

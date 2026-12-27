@@ -1,5 +1,8 @@
 use crate::components::{bubble_anim_class, AnimText};
-use crate::gita::{wisdom_quotes_verse_url, GitaBookmark, GitaChapterMeta, GitaPrefs, GitaVerse};
+use crate::gita::{
+    has_meaningful_spirit, wisdom_quotes_verse_url, GitaBookmark, GitaChapterMeta, GitaPrefs,
+    GitaVerse,
+};
 use crate::i18n::{ui, Lang};
 use crate::state::AppState;
 use leptos::prelude::*;
@@ -156,10 +159,11 @@ pub fn GitaReaderView() -> impl IntoView {
                                 })
                             })
                             .unwrap_or(0);
+                        let ch_short = if lang.get() == Lang::Ta { "அத்" } else { "Ch" };
                         if total > 0 {
-                            format!("{} {} · {} / {}", ui(lang.get()).gita_chapter_word, ch, v, total)
+                            format!("{} {} · {}/{}", ch_short, ch, v, total)
                         } else {
-                            format!("{} {} · {}", ui(lang.get()).gita_chapter_word, ch, v)
+                            format!("{} {} · {}", ch_short, ch, v)
                         }
                     }}
                 </button>
@@ -490,7 +494,7 @@ pub fn GitaReaderView() -> impl IntoView {
                                             let show_ta = prefs.meaning_mode == "both" || prefs.meaning_mode == "ta";
                                             let show_en = prefs.meaning_mode == "both" || prefs.meaning_mode == "en";
                                             let spirit_txt = vs.spirit.clone();
-                                            let has_spirit = !spirit_txt.trim().is_empty();
+                                            let has_spirit = has_meaningful_spirit(&spirit_txt);
                                             let wq_url = wisdom_quotes_verse_url(ch, cur_v);
 
                                             view! {

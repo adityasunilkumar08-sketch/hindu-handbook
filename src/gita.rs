@@ -122,7 +122,35 @@ pub fn wisdom_quotes_verse_url(ch: u8, v: u8) -> String {
     )
 }
 
-/// Deterministic daily Bhagavad Gita (chapter, verse) for a given calendar date.
+/// Verses in the public-domain Sivananda edition that have only stub/cross-ref commentary.
+const NO_SPIRIT_VERSES: &[(u8, u8)] = &[
+    (1, 2), (1, 3), (1, 5), (1, 6), (1, 7), (1, 8), (1, 9), (1, 11), (1, 12), (1, 13),
+    (1, 14), (1, 15), (1, 16), (1, 17), (1, 19), (1, 20), (1, 21), (1, 22), (1, 23), (1, 24),
+    (1, 25), (1, 26), (1, 27), (1, 28), (1, 29), (1, 30), (1, 32), (1, 33), (1, 34), (1, 35),
+    (1, 37), (1, 38), (1, 41), (1, 42), (1, 43), (1, 44), (1, 45), (1, 46),
+    (2, 1), (2, 2), (2, 3), (2, 4), (2, 5), (2, 6), (2, 7), (2, 8), (2, 9), (2, 10),
+    (2, 17), (2, 22), (2, 43),
+    (4, 16), (4, 17), (5, 8), (8, 5), (10, 2), (10, 16), (10, 41),
+    (11, 29), (11, 31), (11, 41), (18, 2),
+];
+
+pub fn has_meaningful_spirit(spirit: &str) -> bool {
+    let s = spirit.trim();
+    s.len() >= 24 && s != "Prabhavam Origin." && s != "By Swami Sivananda"
+}
+
+fn coords_for_linear_index(mut idx: u32, counts: &[u16]) -> (u8, u8) {
+    for (i, &cnt) in counts.iter().enumerate() {
+        if idx < cnt as u32 {
+            return ((i + 1) as u8, (idx + 1) as u8);
+        }
+        idx -= cnt as u32;
+    }
+    (2, 47)
+}
+
+/// Deterministic daily Bhagavad Gita (chapter, verse) for a given calendar date,
+/// stepping past stub commentary verses so Home always displays a complete Spiritual Meaning.
 pub fn daily_gita_coords(date: chrono::NaiveDate, chapters: &[GitaChapterMeta]) -> (u8, u8) {
     let counts: Vec<u16> = if chapters.len() == 18 {
         chapters.iter().map(|c| c.verses_count.max(1) as u16).collect()
@@ -131,14 +159,13 @@ pub fn daily_gita_coords(date: chrono::NaiveDate, chapters: &[GitaChapterMeta]) 
     };
     let total: u32 = counts.iter().map(|&n| n as u32).sum();
     let epoch = chrono::NaiveDate::from_ymd_opt(2026, 1, 1).unwrap();
-    // Start cycle right near beloved 2.47 on initial launch date, stepping through all 701 verses cleanly
     let days = (date - epoch).num_days().rem_euclid(total as i64) as u32;
-    let mut idx = (days + 93) % total;
-    for (i, &cnt) in counts.iter().enumerate() {
-        if idx < cnt as u32 {
-            return ((i + 1) as u8, (idx + 1) as u8);
+    let base = (days + 93) % total;
+    for step in 0..total {
+        let coords = coords_for_linear_index((base + step) % total, &counts);
+        if !NO_SPIRIT_VERSES.contains(&coords) {
+            return coords;
         }
-        idx -= cnt as u32;
     }
     (2, 47)
 }
@@ -175,5 +202,10 @@ mod tests {
             wisdom_quotes_chapter_url(12),
             "https://wisdomquotes.in/gita/chapter/12"
         );
+        assert!(!has_meaningful_spirit("."));
+        assert!(!has_meaningful_spirit("By Swami Sivananda"));
+        let d = chrono::NaiveDate::from_ymd_opt(2026, 12, 27).unwrap();
+        let (dc, dv) = daily_gita_coords(d, &meta);
+        assert!(!NO_SPIRIT_VERSES.contains(&(dc, dv)));
     }
 }
