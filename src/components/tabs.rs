@@ -1,6 +1,7 @@
 use crate::components::calendar::CalendarView;
 use crate::components::gita::GitaReaderView;
 use crate::components::jathagam::JathagamView;
+use crate::components::prayers::{PrayersSection, PrayersTab};
 use crate::components::AnimText;
 use crate::i18n::{find_raasi, ui};
 use crate::state::{AppState, Tab};
@@ -87,6 +88,13 @@ pub fn DevotionalShell() -> impl IntoView {
     let state = expect_context::<AppState>();
     let lang = state.lang;
     let query = RwSignal::new(String::new());
+    let prayers_sub_tab = RwSignal::new(PrayersTab::Mantras);
+    let bhajan_track_idx = RwSignal::new(0usize);
+
+    Effect::new(move |_| {
+        state.ensure_prayers_loaded();
+        state.ensure_bhajans_loaded();
+    });
 
     let popular_items = [
         "M.S. Subbulakshmi",
@@ -173,16 +181,9 @@ pub fn DevotionalShell() -> impl IntoView {
                 </div>
             </section>
 
-            <div class="devo-grid">
-                <section class="card col-7">
-                    <div class="today-tamil">
-                        <AnimText text=move || ui(lang.get()).prayers_title.to_string() />
-                    </div>
-                    <div class="preview-note">
-                        <AnimText text=move || ui(lang.get()).prayers_live.to_string() />
-                    </div>
-                </section>
+            <PrayersSection sub_tab=prayers_sub_tab track_idx=bhajan_track_idx />
 
+            <div class="devo-grid">
                 <section class="card col-5" style="background-color: var(--surface-alt);">
                     <div class="today-tamil">
                         <AnimText text=move || ui(lang.get()).raasi_palan_title.to_string() />
@@ -197,16 +198,16 @@ pub fn DevotionalShell() -> impl IntoView {
                         } />
                     </div>
                 </section>
-            </div>
 
-            <section class="card">
-                <div class="today-tamil">
-                    <AnimText text=move || ui(lang.get()).videos_title.to_string() />
-                </div>
-                <div class="preview-note">
-                    <AnimText text=move || ui(lang.get()).videos_shell_desc.to_string() />
-                </div>
-            </section>
+                <section class="card col-7">
+                    <div class="today-tamil">
+                        <AnimText text=move || ui(lang.get()).videos_title.to_string() />
+                    </div>
+                    <div class="preview-note">
+                        <AnimText text=move || ui(lang.get()).videos_shell_desc.to_string() />
+                    </div>
+                </section>
+            </div>
         </div>
     }
 }

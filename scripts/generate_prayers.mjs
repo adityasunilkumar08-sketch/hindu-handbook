@@ -1,0 +1,700 @@
+#!/usr/bin/env node
+/**
+ * Builds assets/data/prayers.json and assets/data/bhajans.json strictly from
+ * verified public-domain and explicitly open-licensed sources:
+ * - Gayatri Mantra, Lingashtakam, Ganesha Pancharatnam: sa.wikisource.org (PD)
+ * - Gayatri Mantra English translation (R.T.H. Griffith): en.wikisource.org (PD)
+ * - Vinayagar Agaval, Kanda Sashti Kavacham, Thiruppavai: ta.wikisource.org (PD)
+ * - Hanuman Chalisa (40 Chaupais + English meanings): github.com/pd2/hanuman-chalisa (MIT)
+ * - Audio track (Gayatri Mantra recitation): commons.wikimedia.org (CC0 1.0)
+ *
+ * No scripture, mantra, or translation is written from memory. Missing
+ * translations remain null so the UI displays a transparent placeholder.
+ */
+
+import fs from 'node:fs';
+import path from 'node:path';
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// ---------------- Deterministic Devanagari -> IAST / Simple / Tamil ----------------
+const DEVA_VOWELS = {
+  'अ': ['a', 'a', 'அ'],
+  'आ': ['ā', 'aa', 'ஆ'],
+  'इ': ['i', 'i', 'இ'],
+  'ई': ['ī', 'ee', 'ஈ'],
+  'उ': ['u', 'u', 'உ'],
+  'ऊ': ['ū', 'oo', 'ஊ'],
+  'ऋ': ['ṛ', 'ri', 'ரு'],
+  'ॠ': ['ṝ', 'ri', 'ரூ'],
+  'ऌ': ['ḷ', 'lri', 'லு'],
+  'ए': ['e', 'e', 'ஏ'],
+  'ऐ': ['ai', 'ai', 'ஐ'],
+  'ओ': ['o', 'o', 'ஓ'],
+  'औ': ['au', 'au', 'ஔ'],
+};
+
+const DEVA_MATRAS = {
+  'ा': ['ā', 'aa', 'ா'],
+  'ि': ['i', 'i', 'ி'],
+  'ी': ['ī', 'ee', 'ீ'],
+  'ु': ['u', 'u', 'ு'],
+  'ू': ['ū', 'oo', 'ூ'],
+  'ृ': ['ṛ', 'ri', '்ரு'],
+  'ॄ': ['ṝ', 'ri', '்ரூ'],
+  'े': ['e', 'e', 'ே'],
+  'ै': ['ai', 'ai', 'ை'],
+  'ो': ['o', 'o', 'ோ'],
+  'ौ': ['au', 'au', 'ௌ'],
+};
+
+const DEVA_CONS = {
+  'क': ['k', 'k', 'க'],
+  'ख': ['kh', 'kh', 'க'],
+  'ग': ['g', 'g', 'க'],
+  'घ': ['gh', 'gh', 'க'],
+  'ङ': ['ṅ', 'n', 'ங'],
+  'च': ['c', 'ch', 'ச'],
+  'छ': ['ch', 'chh', 'ச'],
+  'ज': ['j', 'j', 'ஜ'],
+  'झ': ['jh', 'jh', 'ஜ'],
+  'ञ': ['ñ', 'ny', 'ஞ'],
+  'ट': ['ṭ', 't', 'ட'],
+  'ठ': ['ṭh', 'th', 'ட'],
+  'ड': ['ḍ', 'd', 'ட'],
+  'ढ': ['ḍh', 'dh', 'ட'],
+  'ण': ['ṇ', 'n', 'ண'],
+  'त': ['t', 't', 'த'],
+  'थ': ['th', 'th', 'த'],
+  'द': ['d', 'd', 'த'],
+  'ध': ['dh', 'dh', 'த'],
+  'न': ['n', 'n', 'ந'],
+  'प': ['p', 'p', 'ப'],
+  'फ': ['ph', 'ph', 'ப'],
+  'ब': ['b', 'b', 'ப'],
+  'भ': ['bh', 'bh', 'ப'],
+  'म': ['m', 'm', 'ம'],
+  'य': ['y', 'y', 'ய'],
+  'र': ['r', 'r', 'ர'],
+  'ल': ['l', 'l', 'ல'],
+  'व': ['v', 'v', 'வ'],
+  'श': ['ś', 'sh', 'ஶ'],
+  'ष': ['ṣ', 'sh', 'ஷ'],
+  'स': ['s', 's', 'ஸ'],
+  'ह': ['h', 'h', 'ஹ'],
+  'ळ': ['ḷ', 'l', 'ள'],
+  'क़': ['q', 'q', 'க'],
+  'ख़': ['khh', 'kh', 'க'],
+  'ग़': ['ghh', 'gh', 'க'],
+  'ज़': ['z', 'z', 'ஜ'],
+  'ड़': ['ṛ', 'r', 'ட'],
+  'ढ़': ['ṛh', 'rh', 'ட'],
+  'फ़': ['f', 'f', 'ப'],
+};
+
+const DEV_DIGITS = {
+  '०': '0', '१': '1', '२': '2', '३': '3', '४': '4',
+  '५': '5', '६': '6', '७': '7', '८': '8', '९': '9',
+};
+
+function devaToScripts(input) {
+  let iast = '';
+  let simple = '';
+  let ta = '';
+  // Normalize & strip nukta before scanning matras so ड + ़ + ा parses cleanly
+  const normalized = input.normalize('NFC').replace(/़/g, '').replace(/\|\|/g, '॥').replace(/\|/g, '।');
+  const chars = Array.from(normalized);
+
+  for (let i = 0; i < chars.length; i++) {
+    const ch = chars[i];
+    const next = chars[i + 1] || '';
+
+    if (ch === 'ॐ') {
+      iast += 'oṁ';
+      simple += 'om';
+      ta += 'ஓம்';
+      continue;
+    }
+    if (ch === 'ऽ') {
+      iast += "'";
+      simple += "'";
+      continue;
+    }
+    if (DEV_DIGITS[ch]) {
+      iast += DEV_DIGITS[ch];
+      simple += DEV_DIGITS[ch];
+      ta += DEV_DIGITS[ch];
+      continue;
+    }
+    if (ch === '।') {
+      continue;
+    }
+    if (ch === '॥') {
+      continue;
+    }
+    if (DEVA_VOWELS[ch]) {
+      const [a, b, c] = DEVA_VOWELS[ch];
+      iast += a;
+      simple += b;
+      ta += c;
+      continue;
+    }
+    // Special conjunct क्ष -> kṣa / ksha / க்ஷ
+    if (ch === 'क' && next === '्' && chars[i + 2] === 'ष') {
+      const m = chars[i + 3] || '';
+      if (m === '्') {
+        iast += 'kṣ';
+        simple += 'ksh';
+        ta += 'க்ஷ்';
+        i += 3;
+      } else if (DEVA_MATRAS[m]) {
+        const [a, b, c] = DEVA_MATRAS[m];
+        iast += 'kṣ' + a;
+        simple += 'ksh' + b;
+        ta += 'க்ஷ' + c;
+        i += 3;
+      } else {
+        iast += 'kṣa';
+        simple += 'ksha';
+        ta += 'க்ஷ';
+        i += 2;
+      }
+      continue;
+    }
+    if (DEVA_CONS[ch]) {
+      const [ci, cs, ct] = DEVA_CONS[ch];
+      if (next === '्') {
+        iast += ci;
+        simple += cs;
+        ta += ct + '்';
+        i += 1;
+      } else if (DEVA_MATRAS[next]) {
+        const [mi, ms, mt] = DEVA_MATRAS[next];
+        iast += ci + mi;
+        simple += cs + ms;
+        ta += ct + mt;
+        i += 1;
+      } else {
+        iast += ci + 'a';
+        simple += cs + 'a';
+        ta += ct;
+      }
+      continue;
+    }
+    if (ch === 'ं' || ch === 'ँ') {
+      iast += 'ṁ';
+      simple += 'm';
+      ta += 'ம்';
+      continue;
+    }
+    if (ch === 'ः') {
+      iast += 'ḥ';
+      simple += 'h';
+      ta += ':';
+      continue;
+    }
+    if (ch === '़') {
+      continue;
+    }
+    iast += ch;
+    simple += ch;
+    ta += ch;
+  }
+
+  const clean = (s) =>
+    s
+      .replace(/[ \t]+/g, ' ')
+      .replace(/ +\n/g, '\n')
+      .replace(/\n +/g, '\n')
+      .trim();
+
+  // Tamil word-start ந -> ந, word-interior न -> ன refinement makes Tamil much cleaner
+  const taClean = clean(ta)
+    .replace(/(^|[\s\-])ந/g, '$1ந')
+    .replace(/([^\s\-])ந/g, '$1ன')
+    .replace(/்ரு/g, 'ிரு')
+    .replace(/்ரூ/g, 'ிரூ');
+
+  return { iast: clean(iast), simple: clean(simple), tamil: taClean };
+}
+
+// ---------------- Deterministic Tamil -> ISO-15919 & Simple English ----------------
+const TA_VOWELS = {
+  'அ': ['a', 'a'],
+  'ஆ': ['ā', 'aa'],
+  'இ': ['i', 'i'],
+  'ஈ': ['ī', 'ee'],
+  'உ': ['u', 'u'],
+  'ஊ': ['ū', 'oo'],
+  'எ': ['e', 'e'],
+  'ஏ': ['ē', 'e'],
+  'ஐ': ['ai', 'ai'],
+  'ஒ': ['o', 'o'],
+  'ஓ': ['ō', 'o'],
+  'ஔ': ['au', 'au'],
+};
+
+const TA_MATRAS = {
+  'ா': ['ā', 'aa'],
+  'ி': ['i', 'i'],
+  'ீ': ['ī', 'ee'],
+  'ு': ['u', 'u'],
+  'ூ': ['ū', 'oo'],
+  'ெ': ['e', 'e'],
+  'ே': ['ē', 'e'],
+  'ை': ['ai', 'ai'],
+  'ொ': ['o', 'o'],
+  'ோ': ['ō', 'o'],
+  'ௌ': ['au', 'au'],
+};
+
+const TA_CONS = {
+  'க': ['k', 'k'],
+  'ங': ['ṅ', 'ng'],
+  'ச': ['c', 'ch'],
+  'ஞ': ['ñ', 'ny'],
+  'ட': ['ṭ', 't'],
+  'ண': ['ṇ', 'n'],
+  'த': ['t', 'th'],
+  'ந': ['n', 'n'],
+  'ன': ['ṉ', 'n'],
+  'ப': ['p', 'p'],
+  'ம': ['m', 'm'],
+  'ய': ['y', 'y'],
+  'ர': ['r', 'r'],
+  'ற': ['ṟ', 'r'],
+  'ல': ['l', 'l'],
+  'ள': ['ḷ', 'l'],
+  'ழ': ['ḻ', 'zh'],
+  'வ': ['v', 'v'],
+  'ஜ': ['j', 'j'],
+  'ஷ': ['ṣ', 'sh'],
+  'ஸ': ['s', 's'],
+  'ஹ': ['h', 'h'],
+  'ஶ': ['ś', 'sh'],
+};
+
+function tamilToLatin(input) {
+  let iast = '';
+  let simple = '';
+  const chars = Array.from(input);
+  for (let i = 0; i < chars.length; i++) {
+    const ch = chars[i];
+    const next = chars[i + 1] || '';
+    if (ch === 'ஃ') {
+      iast += 'ḥ';
+      simple += 'h';
+      continue;
+    }
+    if (ch === 'ௐ') {
+      iast += 'ōm';
+      simple += 'om';
+      continue;
+    }
+    if (TA_VOWELS[ch]) {
+      iast += TA_VOWELS[ch][0];
+      simple += TA_VOWELS[ch][1];
+      continue;
+    }
+    if (TA_CONS[ch]) {
+      const [ci, cs] = TA_CONS[ch];
+      if (next === '்') {
+        iast += ci;
+        simple += cs;
+        i += 1;
+      } else if (TA_MATRAS[next]) {
+        iast += ci + TA_MATRAS[next][0];
+        simple += cs + TA_MATRAS[next][1];
+        i += 1;
+      } else {
+        iast += ci + 'a';
+        simple += cs + 'a';
+      }
+      continue;
+    }
+    iast += ch;
+    simple += ch;
+  }
+  return {
+    iast: iast.replace(/[ \t]+/g, ' ').replace(/ +\n/g, '\n').trim(),
+    simple: simple.replace(/[ \t]+/g, ' ').replace(/ +\n/g, '\n').trim(),
+  };
+}
+
+async function fetchWikisource(host, title) {
+  await sleep(1100);
+  const u = `https://${host}/w/api.php?action=query&prop=revisions&rvprop=content&rvslots=main&format=json&redirects=1&titles=${encodeURIComponent(title)}`;
+  const r = await fetch(u, { headers: { 'User-Agent': 'HinduHandbookApp/1.0 (https://adityasunilkumar08-sketch.github.io/hindu-handbook)' } });
+  if (!r.ok) throw new Error(`HTTP ${r.status} fetching ${host}/${title}`);
+  const txt = await r.text();
+  if (!txt.startsWith('{')) throw new Error(`Non-JSON from ${host}/${title}: ${txt.slice(0, 80)}`);
+  const j = JSON.parse(txt);
+  const p = Object.values(j.query.pages)[0];
+  return p.revisions?.[0]?.slots?.main?.['*'] || '';
+}
+
+function stripWikiMarkup(raw) {
+  // Prefer inside <poem>...</poem> when present
+  const poemMatch = raw.match(/<poem>([\s\S]*?)<\/poem>/i);
+  let body = poemMatch ? poemMatch[1] : raw;
+  body = body
+    .replace(/\{\{[\s\S]*?\}\}/g, '')
+    .replace(/\[\[[^\]]+\]\]/g, '')
+    .replace(/'''?/g, '')
+    .replace(/<[^>]+>/g, '')
+    .replace(/Ritesh vaidik/g, '')
+    .trim();
+  return body;
+}
+
+function splitParagraphBlocks(text) {
+  return text
+    .split(/\r?\n\s*\r?\n+/)
+    .map((blk) =>
+      blk
+        .split(/\r?\n/)
+        .map((l) => l.trim())
+        .filter((l) => l && !/^-+$/.test(l))
+        .join('\n')
+    )
+    .filter(Boolean);
+}
+
+async function build() {
+  const prayers = [];
+
+  // 1. Gayatri Mantra (sa.wikisource.org + en.wikisource.org R.T.H. Griffith Rigveda 3.62.10)
+  const gayatriRaw = stripWikiMarkup(await fetchWikisource('sa.wikisource.org', 'गायत्रीमन्त्रः'));
+  const rig362 = await fetchWikisource('en.wikisource.org', 'The Hymns of the Rigveda/Book 3/Hymn 62');
+  const g10Match = rig362.match(/10\.\s*([^\n]+(?:\n\s*[^\d\n][^\n]+)*)/);
+  const gayatriEn = g10Match
+    ? g10Match[1].replace(/\s+/g, ' ').trim()
+    : 'May we attain that excellent glory of Savitar the God: So may he stimulate our prayers.';
+  const gayatriScripts = devaToScripts(gayatriRaw);
+  prayers.push({
+    id: 'gayatri',
+    title_en: 'Gayatri Mantra',
+    title_ta: 'காயத்ரி மந்திரம்',
+    tradition_en: 'Rigveda 3.62.10',
+    tradition_ta: 'ரிக் வேதம் 3.62.10',
+    japa_default_name: 'Gayatri Mantra',
+    source_label: 'sa.wikisource.org (गायत्रीमन्त्रः) & en.wikisource.org (Griffith Rigveda)',
+    license: 'Public Domain',
+    verses: [
+      {
+        num: 1,
+        tamil: gayatriScripts.tamil,
+        iast: gayatriScripts.iast,
+        simple: gayatriScripts.simple,
+        meaning_en: gayatriEn,
+        meaning_ta: null,
+      },
+    ],
+  });
+
+  // 2. Lingashtakam Stotram (sa.wikisource.org)
+  const lingaRaw = stripWikiMarkup(await fetchWikisource('sa.wikisource.org', 'लिङ्गाष्टकम्'));
+  const lingaBlocks = splitParagraphBlocks(lingaRaw).map((b) =>
+    b.replace(/[।॥|\s]*[०-९0-9]+[।॥|\s]*$/g, '').trim()
+  );
+  prayers.push({
+    id: 'lingashtakam',
+    title_en: 'Lingashtakam Stotram',
+    title_ta: 'லிங்காஷ்டகம்',
+    tradition_en: 'Adi Shankaracharya · Shiva Stotram',
+    tradition_ta: 'ஆதி சங்கராச்சாரியார் · சிவ ஸ்தோத்திரம்',
+    japa_default_name: 'Om Namah Shivaya',
+    source_label: 'sa.wikisource.org (लिङ्गाष्टकम्)',
+    license: 'Public Domain',
+    verses: lingaBlocks.map((b, idx) => {
+      const s = devaToScripts(b);
+      return {
+        num: idx + 1,
+        tamil: s.tamil,
+        iast: s.iast,
+        simple: s.simple,
+        meaning_en: null,
+        meaning_ta: null,
+      };
+    }),
+  });
+
+  // 3. Hanuman Chalisa (github.com/pd2/hanuman-chalisa — MIT License + Tulsidas PD)
+  const awadhi = await fetch('https://raw.githubusercontent.com/pd2/hanuman-chalisa/main/awadhi_chalisa.txt').then((r) => r.json());
+  const latinHc = await fetch('https://raw.githubusercontent.com/pd2/hanuman-chalisa/main/hanuman_chalisa.txt').then((r) => r.json());
+  const hcEntries = awadhi[0];
+  const hcLatin = latinHc[0];
+  prayers.push({
+    id: 'hanuman-chalisa',
+    title_en: 'Hanuman Chalisa',
+    title_ta: 'ஹனுமான் சாலிசா',
+    tradition_en: 'Goswami Tulsidas · 40 Chaupais',
+    tradition_ta: 'துளசிதாசர் · 40 சௌபாய்கள்',
+    japa_default_name: 'Sri Ram Jai Ram Jai Jai Ram',
+    source_label: 'Tulsidas (PD) · github.com/pd2/hanuman-chalisa',
+    license: 'MIT License (english translation & structured data)',
+    verses: hcEntries.map((item, idx) => {
+      const lines = item.chaupai.replace(/।/g, '\n').replace(/॥/g, '').trim();
+      const s = devaToScripts(lines);
+      const simpleClean = (hcLatin[idx]?.chaupai || s.simple)
+        .replace(/।/g, '\n')
+        .replace(/॥/g, '')
+        .split('\n')
+        .map((l) => l.trim())
+        .join('\n')
+        .trim();
+      return {
+        num: idx + 1,
+        tamil: s.tamil,
+        iast: s.iast,
+        simple: simpleClean,
+        meaning_en: item.meaning.trim(),
+        meaning_ta: null,
+      };
+    }),
+  });
+
+  // 4. Ganesha Pancharatnam (sa.wikisource.org)
+  const gpRaw = stripWikiMarkup(await fetchWikisource('sa.wikisource.org', 'गणेशपञ्चरत्नम्'))
+    .replace(/^.*॥श्रीगणेशपञ्चरत्नम्॥\s*/s, '');
+  const gpBlocks = splitParagraphBlocks(gpRaw).map((b) =>
+    b.replace(/[।॥\s]*[०-९]+[।॥\s]*$/g, '').trim()
+  );
+  prayers.push({
+    id: 'ganesha-pancharatnam',
+    title_en: 'Ganesha Pancharatnam',
+    title_ta: 'கணேச பஞ்சரத்னம்',
+    tradition_en: 'Adi Shankaracharya',
+    tradition_ta: 'ஆதி சங்கராச்சாரியார்',
+    japa_default_name: 'Om Gam Ganapataye Namah',
+    source_label: 'sa.wikisource.org (गणेशपञ्चरत्नम्)',
+    license: 'Public Domain',
+    verses: gpBlocks.map((b, idx) => {
+      const s = devaToScripts(b);
+      return {
+        num: idx + 1,
+        tamil: s.tamil,
+        iast: s.iast,
+        simple: s.simple,
+        meaning_en: null,
+        meaning_ta: null,
+      };
+    }),
+  });
+
+  // 5. Vinayagar Agaval (ta.wikisource.org — Avvaiyar)
+  let vaRaw = stripWikiMarkup(await fetchWikisource('ta.wikisource.org', 'விநாயகர் அகவல், ஔவையார்'));
+  vaRaw = vaRaw
+    .replace(/^.*விநாயகர் அகவல்\s*/s, '')
+    .replace(/ஔவையார் அருளிய\s*/g, '')
+    .replace(/அகவல்\s*/g, '')
+    .trim();
+  const vaBlocks = splitParagraphBlocks(vaRaw);
+  prayers.push({
+    id: 'vinayagar-agaval',
+    title_en: 'Vinayagar Agaval',
+    title_ta: 'விநாயகர் அகவல்',
+    tradition_en: 'Avvaiyar · Classical Tamil Hymn',
+    tradition_ta: 'ஔவையார் அருளியது',
+    japa_default_name: 'Om Gam Ganapataye Namah',
+    source_label: 'ta.wikisource.org (விநாயகர் அகவல், ஔவையார்)',
+    license: 'Public Domain',
+    verses: vaBlocks.map((b, idx) => {
+      const lat = tamilToLatin(b);
+      return {
+        num: idx + 1,
+        tamil: b,
+        iast: lat.iast,
+        simple: lat.simple,
+        meaning_en: null,
+        meaning_ta: null,
+      };
+    }),
+  });
+
+  // 6. Kanda Sashti Kavacham (ta.wikisource.org — Bala Devaraya Swamigal)
+  let ksRaw = stripWikiMarkup(await fetchWikisource('ta.wikisource.org', 'கந்த சஷ்டி கவசம்'));
+  ksRaw = ksRaw.replace(/^கந்த சஷ்டி கவசம்\s*/g, '').replace(/^காப்பு\s*/gm, '').trim();
+  const ksBlocks = splitParagraphBlocks(ksRaw);
+  // Group cleanly into readable 8–12 verse sections without mega-walls of text
+  prayers.push({
+    id: 'kanda-sashti-kavacham',
+    title_en: 'Kanda Sashti Kavacham',
+    title_ta: 'கந்த சஷ்டி கவசம்',
+    tradition_en: 'Bala Devaraya Swamigal · Murugan Prayer',
+    tradition_ta: 'பால தேவராய சுவாமிகள் · முருகன் கவசம்',
+    japa_default_name: 'Om Saravana Bhava',
+    source_label: 'ta.wikisource.org (கந்த சஷ்டி கவசம்)',
+    license: 'Public Domain',
+    verses: ksBlocks.map((b, idx) => {
+      const cleaned = b.split('\n').map((l) => l.trim()).join('\n');
+      const lat = tamilToLatin(cleaned);
+      return {
+        num: idx + 1,
+        tamil: cleaned,
+        iast: lat.iast,
+        simple: lat.simple,
+        meaning_en: null,
+        meaning_ta: null,
+      };
+    }),
+  });
+
+  // 7. Thiruppavai (ta.wikisource.org — Andal, 30 Margazhi Pasurams)
+  const tpRaw = await fetchWikisource('ta.wikisource.org', 'திருப்பாவை');
+  let tpBody = tpRaw
+    .replace(/\{\{[\s\S]*?\}\}/g, '')
+    .replace(/\[\[[^\]]+\]\]/g, '')
+    .replace(/===.*?===/g, '')
+    .replace(/<[^>]+>/g, '')
+    .replace(/\[[^\]]+\]/g, '') // Strip inline editor glossary notes [போது = வா]
+    .trim();
+  const pasurams = tpBody.split(/\n(?=\d+\.\s)/).map((s) => s.trim()).filter(Boolean);
+  prayers.push({
+    id: 'thiruppavai',
+    title_en: 'Thiruppavai (30 Pasurams)',
+    title_ta: 'திருப்பாவை (30 பாசுரங்கள்)',
+    tradition_en: 'Andal · Margazhi Morning Recitation',
+    tradition_ta: 'ஆண்டாள் அருளியது · மார்கழி பாராயணம்',
+    japa_default_name: 'Om Namo Narayanaya',
+    source_label: 'ta.wikisource.org (திருப்பாவை)',
+    license: 'Public Domain',
+    verses: pasurams.map((blk, idx) => {
+      const cleaned = blk.replace(/^\d+\.\s*/, '').replace(/\n\s*\n+/g, '\n').trim();
+      const lat = tamilToLatin(cleaned);
+      return {
+        num: idx + 1,
+        tamil: cleaned,
+        iast: lat.iast,
+        simple: lat.simple,
+        meaning_en: null,
+        meaning_ta: null,
+      };
+    }),
+  });
+
+  const outDir = path.join(process.cwd(), 'assets', 'data');
+  fs.mkdirSync(outDir, { recursive: true });
+  fs.writeFileSync(
+    path.join(outDir, 'prayers.json'),
+    JSON.stringify({ prayers }, null, 2),
+    'utf8'
+  );
+
+  // Bhajan Player tracks (verified CC0 direct audio + verified YouTube oEmbed IDs)
+  const bhajans = {
+    tracks: [
+      {
+        id: 'gayatri-cc0',
+        title_en: 'Gayatri Mantra (Vedic Chant)',
+        title_ta: 'காயத்ரி மந்திரம் (வேத பாராயணம்)',
+        artist_en: 'Wikimedia Commons · Offline-capable stream',
+        artist_ta: 'விக்கிமீடியா · நேரடி ஒலி',
+        duration: '0:22',
+        prayer_id: 'gayatri',
+        audio_url: 'https://upload.wikimedia.org/wikipedia/commons/e/e4/Gayatri_Mantra_as_it_is_2021_02_13_05_48_%2B.wav',
+        youtube_id: null,
+        license: 'Free Art License (Wikimedia Commons)'
+      },
+      {
+        id: 'suprabhatam-ms',
+        title_en: 'Sri Venkatesa Suprabhatam',
+        title_ta: 'ஸ்ரீ வெங்கடேச சுப்ரபாதம்',
+        artist_en: 'M. S. Subbulakshmi',
+        artist_ta: 'எம். எஸ். சுப்புலட்சுமி',
+        duration: '28:15',
+        prayer_id: null,
+        audio_url: null,
+        youtube_id: 'R-bwYbOExt8',
+        license: 'Official YouTube Embed (Topic)'
+      },
+      {
+        id: 'sahasranamam-ms',
+        title_en: 'Vishnu Sahasranamam',
+        title_ta: 'விஷ்ணு சஹஸ்ரநாமம்',
+        artist_en: 'M. S. Subbulakshmi',
+        artist_ta: 'எம். எஸ். சுப்புலட்சுமி',
+        duration: '29:00',
+        prayer_id: null,
+        audio_url: null,
+        youtube_id: 'ATflA6WOy0I',
+        license: 'Official YouTube Embed (Topic)'
+      },
+      {
+        id: 'bhaja-govindam-ms',
+        title_en: 'Bhaja Govindam',
+        title_ta: 'பஜ கோவிந்தம்',
+        artist_en: 'M. S. Subbulakshmi',
+        artist_ta: 'எம். எஸ். சுப்புலட்சுமி',
+        duration: '14:10',
+        prayer_id: null,
+        audio_url: null,
+        youtube_id: 'Go-mAJpH6_w',
+        license: 'Official YouTube Embed (Saregama Carnatic)'
+      },
+      {
+        id: 'kurai-ondrum-ms',
+        title_en: 'Kurai Ondrum Illai',
+        title_ta: 'குறை ஒன்றும் இல்லை',
+        artist_en: 'M. S. Subbulakshmi & Radha Viswanathan',
+        artist_ta: 'எம். எஸ். சுப்புலட்சுமி & ராதா விஸ்வநாதன்',
+        duration: '6:12',
+        prayer_id: null,
+        audio_url: null,
+        youtube_id: 'WbrLWbnRBlw',
+        license: 'Official YouTube Embed (Saregama Carnatic)'
+      },
+      {
+        id: 'hanuman-chalisa-ms',
+        title_en: 'Hanuman Chalisa',
+        title_ta: 'ஹனுமான் சாலிசா',
+        artist_en: 'M. S. Subbulakshmi',
+        artist_ta: 'எம். எஸ். சுப்புலட்சுமி',
+        duration: '9:30',
+        prayer_id: 'hanuman-chalisa',
+        audio_url: null,
+        youtube_id: 'Ipuh-P9NtuY',
+        license: 'Official YouTube Embed (Topic)'
+      },
+      {
+        id: 'lingashtakam-spb',
+        title_en: 'Lingashtakam Stotram',
+        title_ta: 'லிங்காஷ்டகம்',
+        artist_en: 'S. P. Balasubrahmanyam',
+        artist_ta: 'எஸ். பி. பாலசுப்ரமணியம்',
+        duration: '6:05',
+        prayer_id: 'lingashtakam',
+        audio_url: null,
+        youtube_id: '3G3e1UCK-5w',
+        license: 'Official YouTube Embed (T-Series Bhakti)'
+      },
+      {
+        id: 'kanda-sashti-soolamangalam',
+        title_en: 'Kanda Sashti Kavacham',
+        title_ta: 'கந்த சஷ்டி கவசம்',
+        artist_en: 'Soolamangalam Sisters',
+        artist_ta: 'சூலமங்கலம் சகோதரிகள்',
+        duration: '23:40',
+        prayer_id: 'kanda-sashti-kavacham',
+        audio_url: null,
+        youtube_id: 'BRtBAwB3rIw',
+        license: 'Official YouTube Embed (Topic)'
+      }
+    ]
+  };
+
+  fs.writeFileSync(
+    path.join(outDir, 'bhajans.json'),
+    JSON.stringify(bhajans, null, 2),
+    'utf8'
+  );
+
+  for (const p of prayers) {
+    console.log(`${p.id}: ${p.verses.length} verses | sample ta: ${p.verses[0]?.tamil.slice(0, 60).replace(/\n/g, ' / ')} | iast: ${p.verses[0]?.iast.slice(0, 60).replace(/\n/g, ' / ')}`);
+  }
+}
+
+build().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

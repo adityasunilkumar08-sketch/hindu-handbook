@@ -2,6 +2,7 @@ mod components;
 mod gita;
 mod i18n;
 mod panchang;
+mod prayers;
 mod state;
 mod storage;
 

@@ -1,0 +1,1400 @@
+{
+  "prayers": [
+    {
+      "id": "gayatri",
+      "title_en": "Gayatri Mantra",
+      "title_ta": "காயத்ரி மந்திரம்",
+      "tradition_en": "Rigveda 3.62.10",
+      "tradition_ta": "ரிக் வேதம் 3.62.10",
+      "japa_default_name": "Gayatri Mantra",
+      "source_label": "sa.wikisource.org (गायत्रीमन्त्रः) & en.wikisource.org (Griffith Rigveda)",
+      "license": "Public Domain",
+      "verses": [
+        {
+          "num": 1,
+          "tamil": "ஓம் பூர்புவ: ஸ்வ:\nதத்ஸவிதுர்வரேண்யம்\nபர்கோ தேவஸ்ய தீமஹி\nதியோ யோ ந: ப்ரசோதயாத்",
+          "iast": "oṁ bhūrbhuvaḥ svaḥ\ntatsaviturvareṇyam\nbhargo devasya dhīmahi\ndhiyo yo naḥ pracodayāt",
+          "simple": "om bhoorbhuvah svah\ntatsaviturvarenyam\nbhargo devasya dheemahi\ndhiyo yo nah prachodayaat",
+          "meaning_en": "May we attain that excellent glory of Savitar the God: So May he stimulate our prayers.",
+          "meaning_ta": null
+        }
+      ]
+    },
+    {
+      "id": "lingashtakam",
+      "title_en": "Lingashtakam Stotram",
+      "title_ta": "லிங்காஷ்டகம்",
+      "tradition_en": "Adi Shankaracharya · Shiva Stotram",
+      "tradition_ta": "ஆதி சங்கராச்சாரியார் · சிவ ஸ்தோத்திரம்",
+      "japa_default_name": "Om Namah Shivaya",
+      "source_label": "sa.wikisource.org (लिङ्गाष्टकम्)",
+      "license": "Public Domain",
+      "verses": [
+        {
+          "num": 1,
+          "tamil": "ப்ரஹ்மமுராரீ ஸுரார்சித லிங்கம்\nநிர்மல பாஸித ஶோபித லிங்கம்\nஜன்மஜ து:க வினாஶக லிங்கம்\nதத் ப்ரணமாமி ஸதாஶிவ லிங்கம்",
+          "iast": "brahmamurārī surārcita liṅgaṁ\nnirmala bhāsita śobhita liṅgaṁ\njanmaja duḥkha vināśaka liṅgaṁ\ntat praṇamāmi sadāśiva liṅgaṁ",
+          "simple": "brahmamuraaree suraarchita lingam\nnirmala bhaasita shobhita lingam\njanmaja duhkha vinaashaka lingam\ntat pranamaami sadaashiva lingam",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 2,
+          "tamil": "தேவமுனி ப்ரவாரார்சித லிங்கம்\nகாமதஹன கருணாகர லிங்கம்\nராவண தர்ப வினாஶக லிங்கம்\nதத் ப்ரணமாமி ஸதாஶிவ லிங்கம்",
+          "iast": "devamuni pravārārcita liṅgaṁ\nkāmadahana karuṇākara liṅgaṁ\nrāvaṇa darpa vināśaka liṅgaṁ\ntat praṇamāmi sadāśiva liṅgaṁ",
+          "simple": "devamuni pravaaraarchita lingam\nkaamadahana karunaakara lingam\nraavana darpa vinaashaka lingam\ntat pranamaami sadaashiva lingam",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 3,
+          "tamil": "ஸர்வ ஸுகன்த ஸுலேபித லிங்கம்\nபுத்தீ விவர்தன காரண லிங்கம்\nஸித்த ஸுராஸுர வம்தித லிங்கம்\nதத் ப்ரணமாமி ஸதாஶிவ லிங்கம்",
+          "iast": "sarva sugandha sulepita liṅgaṁ\nbuddhī vivardhana kāraṇa liṅgaṁ\nsiddha surāsura vaṁdita liṅgaṁ\ntat praṇamāmi sadāśiva liṅgaṁ",
+          "simple": "sarva sugandha sulepita lingam\nbuddhee vivardhana kaarana lingam\nsiddha suraasura vamdita lingam\ntat pranamaami sadaashiva lingam",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 4,
+          "tamil": "கனக மஹாமணி பூஷித லிங்கம்\nபணிபதி வேஷ்டித ஶோபித லிங்கம்\nதக்ஷ ஸுயஜ்ஞ வினாஶன லிங்கம்\nதத் ப்ரணமாமி ஸதாஶிவ லிங்கம்",
+          "iast": "kanaka mahāmaṇi bhūṣita liṅgaṁ\nphaṇipati veṣṭita śobhita liṅgaṁ\ndakṣa suyajña vināśana liṅgaṁ\ntat praṇamāmi sadāśiva liṅgaṁ",
+          "simple": "kanaka mahaamani bhooshita lingam\nphanipati veshtita shobhita lingam\ndaksha suyajnya vinaashana lingam\ntat pranamaami sadaashiva lingam",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 5,
+          "tamil": "குமகும சம்தன லேபித லிங்கம்\nபம்கஜ ஹார ஸுஶோபித லிங்கம்\nஸம்சித பாப வினாஶக லிங்கம்\nதத் ப்ரணமாமி ஸதாஶிவ லிங்கம்",
+          "iast": "kumakuma caṁdana lepita liṅgaṁ\npaṁkaja hāra suśobhita liṅgaṁ\nsaṁcita pāpa vināśaka liṅgaṁ\ntat praṇamāmi sadāśiva liṅgaṁ",
+          "simple": "kumakuma chamdana lepita lingam\npamkaja haara sushobhita lingam\nsamchita paapa vinaashaka lingam\ntat pranamaami sadaashiva lingam",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 6,
+          "tamil": "தேவாகணார்சித ஸேவித லிங்கம்\nபாவை-ர்பக்திபிரேவ ச லிங்கம்\nதினகர கோடீ ப்ரபாகர லிங்கம்\nதத் ப்ரணமாமி ஸதாஶிவ லிங்கம்",
+          "iast": "devāgaṇārcita sevita liṅgaṁ\nbhāvai-rbhaktibhireva ca liṅgaṁ\ndinakara koṭī prabhākara liṅgaṁ\ntat praṇamāmi sadāśiva liṅgaṁ",
+          "simple": "devaaganaarchita sevita lingam\nbhaavai-rbhaktibhireva cha lingam\ndinakara kotee prabhaakara lingam\ntat pranamaami sadaashiva lingam",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 7,
+          "tamil": "அஷ்டோதலோபரீவேஷ்டித லிங்கம்\nஸர்வஸமுத்பவ காரண லிங்கம்\nஅஷ்டதரித்ர வினாஶன லிங்கம்\nதத் ப்ரணமாமி ஸதாஶிவ லிங்கம்",
+          "iast": "aṣṭodaloparīveṣṭita liṅgaṁ\nsarvasamudbhava kāraṇa liṅgaṁ\naṣṭadaridra vināśana liṅgaṁ\ntat praṇamāmi sadāśiva liṅgaṁ",
+          "simple": "ashtodalopareeveshtita lingam\nsarvasamudbhava kaarana lingam\nashtadaridra vinaashana lingam\ntat pranamaami sadaashiva lingam",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 8,
+          "tamil": "ஸுரகுரு ஸுரவர பூஜித லிங்கம்\nஸுரவன புஷ்ப ஸதார்சித லிங்கம்\nபராத்பர பராமாத்மக லிங்கம்\nதத் ப்ரணமாமி ஸதாஶிவ லிங்கம்",
+          "iast": "suraguru suravara pūjita liṅgaṁ\nsuravana puṣpa sadārcita liṅgaṁ\nparātpara parāmātmaka liṅgaṁ\ntat praṇamāmi sadāśiva liṅgaṁ",
+          "simple": "suraguru suravara poojita lingam\nsuravana pushpa sadaarchita lingam\nparaatpara paraamaatmaka lingam\ntat pranamaami sadaashiva lingam",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 9,
+          "tamil": "லிங்காஷ்டகமிதம் புண்யம் ய: படேஶ்ஶிவ ஸம்னிதௌ\nஶிவலோகமவாப்னோதீ ஶிவேன ஸஹ மோதிதே",
+          "iast": "liṅgāṣṭakamidaṁ puṇyaṁ yaḥ paṭheśśiva saṁnidhau\nśivalokamavāpnotī śivena saha modite",
+          "simple": "lingaashtakamidam punyam yah patheshshiva samnidhau\nshivalokamavaapnotee shivena saha modite",
+          "meaning_en": null,
+          "meaning_ta": null
+        }
+      ]
+    },
+    {
+      "id": "hanuman-chalisa",
+      "title_en": "Hanuman Chalisa",
+      "title_ta": "ஹனுமான் சாலிசா",
+      "tradition_en": "Goswami Tulsidas · 40 Chaupais",
+      "tradition_ta": "துளசிதாசர் · 40 சௌபாய்கள்",
+      "japa_default_name": "Sri Ram Jai Ram Jai Jai Ram",
+      "source_label": "Tulsidas (PD) · github.com/pd2/hanuman-chalisa",
+      "license": "MIT License (english translation & structured data)",
+      "verses": [
+        {
+          "num": 1,
+          "tamil": "ஜய ஹனுமான ஜ்ஞான குண ஸாகர\nஜய கபீஸ திஹும் லோக உஜாகர",
+          "iast": "jaya hanumāna jñāna guṇa sāgara\njaya kapīsa tihuṁ loka ujāgara",
+          "simple": "Jai Hanuman Gyaan Gun Sagar\nJai Kapis Teehun Lok Ujagar",
+          "meaning_en": "Victory to Hanuman who is the ocean of wisdom and virtues, Victory to the king of monkeys who is illuminating three worlds.",
+          "meaning_ta": null
+        },
+        {
+          "num": 2,
+          "tamil": "ராம தூத அதுலித பல தாமா\nஅம்ஜனி-புத்ர பவனஸுத நாமா",
+          "iast": "rāma dūta atulita bala dhāmā\naṁjani-putra pavanasuta nāmā",
+          "simple": "Ram Doot Atulit Bal Dhama\nAnjani-Putra Pavansut Nama",
+          "meaning_en": "You are the messenger of Rama (to Sita), You are the abode of incomparable power. You are also called by the names of 'Anjani Putra' (Son of Anjana) and 'Pavana Suta' (son of wind god).",
+          "meaning_ta": null
+        },
+        {
+          "num": 3,
+          "tamil": "மஹாவீர விக்ரம பஜரம்கீ\nகுமதி நிவார ஸுமதி கே ஸம்கீ",
+          "iast": "mahāvīra vikrama bajaraṁgī\nkumati nivāra sumati ke saṁgī",
+          "simple": "Mahabir Bikram Bajrangi\nKumati Nivaar Sumati Ke Sangi",
+          "meaning_en": "O mighty valorous one, of terrific deeds whose body organs are as strong as diamond (or the weapon of god Indra). Cure my bad mind oh companion of those with pure (good) mind.",
+          "meaning_ta": null
+        },
+        {
+          "num": 4,
+          "tamil": "கம்சன பரன பிராஜ ஸுவேஸா\nகானந குண்டல கும்சித கேஸா",
+          "iast": "kaṁcana barana birāja suvesā\nkānana kuṇḍala kuṁcita kesā",
+          "simple": "Kanchan Baran Biraaj Subesa\nKaanan Kundal Kunchit Kesa",
+          "meaning_en": "You are golden colored, you are shining in your beautiful attire. You have beautiful earrings in your ear and curly hairs.",
+          "meaning_ta": null
+        },
+        {
+          "num": 5,
+          "tamil": "ஹாத வஜ்ர ஔ த்வஜா பிராஜை\nகாம்தே மூம்ஜ ஜனேஊ ஸாஜை",
+          "iast": "hātha vajra au dhvajā birājai\nkāṁdhe mūṁja janeū sājai",
+          "simple": "Haath Bajra Aau Dhwaja Biraaje\nKaandhe Moonj Janeu Saaje",
+          "meaning_en": "Vajrayudha (mace) and flag are shining in your hand. Sacred thread made of Munja grass adorns your shoulder.",
+          "meaning_ta": null
+        },
+        {
+          "num": 6,
+          "tamil": "ஶம்கர ஸுவன கேஸரீனந்தன\nதேஜ ப்ரதாப மஹா ஜக வன்தன",
+          "iast": "śaṁkara suvana kesarīnandana\nteja pratāpa mahā jaga vandana",
+          "simple": "Sankar Suvan Kesarinandan\nTej Prataap Maha Jag bandan",
+          "meaning_en": "O partial incarnation of Lord Shiva, giver of joy (son) to king Kesari. Your great majesty is revered by the whole world.",
+          "meaning_ta": null
+        },
+        {
+          "num": 7,
+          "tamil": "வித்யாவான குணீ அதி சாதுர\nராம காஜ கரிபே கோ ஆதுர",
+          "iast": "vidyāvāna guṇī ati cātura\nrāma kāja karibe ko ātura",
+          "simple": "Bidyabaan Guni Ati Chaatur\nRam Kaaj Karibe Ko Aatur",
+          "meaning_en": "O one learned in all Vidyas, one full of virtues, very clever. You are always eager to do Rama's tasks.",
+          "meaning_ta": null
+        },
+        {
+          "num": 8,
+          "tamil": "ப்ரபு சரித்ர ஸுனிபே கோ ரஸியா\nராம லகன ஸீதா மன பஸியா",
+          "iast": "prabhu caritra sunibe ko rasiyā\nrāma lakhana sītā mana basiyā",
+          "simple": "Prabhu Charitra Sunibe Ko Rasiya\nRam Lakhan Sita Man Basiya",
+          "meaning_en": "You delight in listening to the acts of Rama (Ramayana). Lord Rama, Lakshmana and Sita reside in your heart.",
+          "meaning_ta": null
+        },
+        {
+          "num": 9,
+          "tamil": "ஸூக்ஷ்ம ருப தரி ஸியஹிம் திகாவா\nவிகட ருப தரி லம்க ஜராவா",
+          "iast": "sūkṣma rupa dhari siyahiṁ dikhāvā\nvikaṭa rupa dhari laṁka jarāvā",
+          "simple": "Sukshma Roop Dhari Siyahin Dikhawa\nBikat Roop Dhari Lanka Jarawa",
+          "meaning_en": "Assuming the extremely minute form you appeared to Sita. Assuming the gigantic form you burnt down the Lanka.",
+          "meaning_ta": null
+        },
+        {
+          "num": 10,
+          "tamil": "பீம ருப தரி அஸுர ஸம்ஹாரே\nராமசன்த்ர கே காஜ ஸம்வாரே",
+          "iast": "bhīma rupa dhari asura saṁhāre\nrāmacandra ke kāja saṁvāre",
+          "simple": "Bheem Roop Dhari Asur Sanhaare\nRamchandra Ke Kaaj Sanwaare",
+          "meaning_en": "Assuming a terrible form you slayed demons. You carried out all the tasks of Rama.",
+          "meaning_ta": null
+        },
+        {
+          "num": 11,
+          "tamil": "லாய ஸஜீவன லகன ஜியாயே\nஶ்ரீரகுவீர ஹரஷி உர லாயே",
+          "iast": "lāya sajīvana lakhana jiyāye\nśrīraghuvīra haraṣi ura lāye",
+          "simple": "Laaye Sajivan Lakhan Jiyaaye\nShri Raghubeer Harashi Ur laaye",
+          "meaning_en": "You brought the Sanjivini to save Lakshmana's Life. Lord Rama cheerfully embraced you with his heart full of joy.",
+          "meaning_ta": null
+        },
+        {
+          "num": 12,
+          "tamil": "ரகுபதி கீன்ஹீ பஹுத படாஈ\nதும மம ப்ரிய பரதஹி ஸம பாஈ",
+          "iast": "raghupati kīnhī bahuta baḍāī\ntuma mama priya bharatahi sama bhāī",
+          "simple": "Raghupati Keenhi Bahut Badai\nTum Mum Priy Bharat Hi Sam Bhai",
+          "meaning_en": "Lord Rama praised you very much saying 'You are dear to me like my brother Bharata'.",
+          "meaning_ta": null
+        },
+        {
+          "num": 13,
+          "tamil": "ஸஹஸ பதன தும்ஹரோ யஶ காவைம்\nஅஸ கஹி ஶ்ரீ பதி கம்ட லகாவைம்",
+          "iast": "sahasa badana tumharo yaśa gāvaiṁ\nasa kahi śrī pati kaṁṭha lagāvaiṁ",
+          "simple": "Sahas Badan Tumhro Jas Gaavein\nAs Kahi Shripati Kanth Lagavein",
+          "meaning_en": "Thousands of living beings are chanting hymns of your glories; saying thus, Shri Ram warmly hugged him.",
+          "meaning_ta": null
+        },
+        {
+          "num": 14,
+          "tamil": "ஸனகாதிக ப்ரஹ்மாதி முனீஸா\nநாரத ஸாரத ஸஹித அஹீஸா",
+          "iast": "sanakādika brahmādi munīsā\nnārada sārada sahita ahīsā",
+          "simple": "Sankadik Bramhadi Munisa\nNarad Sarad Sahit Ahisa",
+          "meaning_en": "When prophets like Sanka, even the Sage like Lord Brahma the great hermit Narad himself, Goddess Saraswati and Adishesha.",
+          "meaning_ta": null
+        },
+        {
+          "num": 15,
+          "tamil": "ஜம குபேர திகபால ஜஹாம் தே\nகவி கோபித கஹி ஸகே கஹாம் தே",
+          "iast": "jama kubera dikapāla jahāṁ te\nkavi kobida kahi sake kahāṁ te",
+          "simple": "Jam Kuber Digpaal JahaanTe\nKabi Kobid Kahi Sake KahaanTe",
+          "meaning_en": "Yama (god of death), Kubera (god of wealth), Digpalas (the guardian deities), poets and scholars have not been able to describe Your glories in full.",
+          "meaning_ta": null
+        },
+        {
+          "num": 16,
+          "tamil": "தும உபகார ஸுக்ரீவஹிம் கீன்ஹா\nராம மிலாய ராஜ பத தீன்ஹா",
+          "iast": "tuma upakāra sugrīvahiṁ kīnhā\nrāma milāya rāja pada dīnhā",
+          "simple": "Tum Upkaar Sugreevhin Kinha\nRam Milaaye Raajpad Dinha",
+          "meaning_en": "You did Sugriva a great favour by making him meet Rama and bestowing on him the kingdom of Kishkindha.",
+          "meaning_ta": null
+        },
+        {
+          "num": 17,
+          "tamil": "தும்ஹரோ மன்த்ர விபீஷன மானா\nலம்கேஶ்வர பயே ஸப ஜக ஜானா",
+          "iast": "tumharo mantra vibhīṣana mānā\nlaṁkeśvara bhaye saba jaga jānā",
+          "simple": "Tumhro Mantra Vibhishan Maana\nLankeswar Bhaye Sab Jag Jana",
+          "meaning_en": "Vibhishana accepted your suggestion. He became the king of Lanka because of your advice, whole world knows it.",
+          "meaning_ta": null
+        },
+        {
+          "num": 18,
+          "tamil": "ஜுக ஸஹஸ்ர யோஜன பர பானூ\nலீல்யோ தாஹி மதுர பல ஜானூ",
+          "iast": "juga sahasra yojana para bhānū\nlīlyo tāhi madhura phala jānū",
+          "simple": "Jug Sahasra Jojan Par Bhaanu\nLilyo Taahi Madhur Phal Jaanu",
+          "meaning_en": "You flew towards the sun who is thousands of years of Yojanas away, thinking of him as a sweet fruit.",
+          "meaning_ta": null
+        },
+        {
+          "num": 19,
+          "tamil": "ப்ரபு முத்ரிகா மேலி முக மாஹீம்\nஜலதி லாம்கி கஏ அசரஜ நாஹீம்",
+          "iast": "prabhu mudrikā meli mukha māhīṁ\njaladhi lāṁghi gae acaraja nāhīṁ",
+          "simple": "Prabhu Mudrika Meli Mukh Maahi\nJaldhi Laanghi Gaye Achraj Naahi",
+          "meaning_en": "Putting the ring of Rama in your mouth, you jumped and flew over ocean to Lanka, there is no surprise in that.",
+          "meaning_ta": null
+        },
+        {
+          "num": 20,
+          "tamil": "துர்கம காஜ ஜகத கே ஜேதே\nஸுகம அனுக்ரஹ தும்ஹரே தேதே",
+          "iast": "durgama kāja jagata ke jete\nsugama anugraha tumhare tete",
+          "simple": "Durgam Kaaj Jagat Ke Jete\nSugam Anugraha Tumhre Tete",
+          "meaning_en": "All the difficult tasks in the world, become easy if there is your grace.",
+          "meaning_ta": null
+        },
+        {
+          "num": 21,
+          "tamil": "ராம துஆரே தும ரகவாரே\nஹோத ந ஆஜ்ஞா பினு பைஸாரே",
+          "iast": "rāma duāre tuma rakhavāre\nhota na ājñā binu paisāre",
+          "simple": "Ram Dooare Tum Rakhwaare\nHoat Na Aagya Binu Paisare",
+          "meaning_en": "You are the doorkeeper and protector of the door to Rama's court. Without your permission nobody can enter Rama's abode.",
+          "meaning_ta": null
+        },
+        {
+          "num": 22,
+          "tamil": "ஸப ஸுக லஹை தும்ஹாரீ ஸரனா\nதும ரக்ஷக காஹூ கோ டரனா",
+          "iast": "saba sukha lahai tumhārī saranā\ntuma rakṣaka kāhū ko ḍaranā",
+          "simple": "Sab Sukh Lahai Tumhari Sarna\nTum Rakhshak Kaahu Ko Darna",
+          "meaning_en": "Once in your refuge, a Sadhaka obtains all the pleasures. You are the protector, and there is nothing to be afraid of.",
+          "meaning_ta": null
+        },
+        {
+          "num": 23,
+          "tamil": "ஆபன தேஜ ஸம்ஹாரோ ஆபை\nதீனோம் லோக ஹாம்க தேம் காம்பை",
+          "iast": "āpana teja samhāro āpai\ntīnoṁ loka hāṁka teṁ kāṁpai",
+          "simple": "Aapan Tej Samharo Aapai\nTeeno Lok Haank Te Kaanpen",
+          "meaning_en": "You alone are befitted to carry your own splendid valour. All the three worlds (entire universe) tremor at your thunderous call.",
+          "meaning_ta": null
+        },
+        {
+          "num": 24,
+          "tamil": "பூத பிஶாச நிகட நஹிம் ஆவை\nமஹாவீர ஜப நாம ஸுனாவை",
+          "iast": "bhūta piśāca nikaṭa nahiṁ āvai\nmahāvīra jaba nāma sunāvai",
+          "simple": "Bhoot Pisaach Nikat Nahi Aave\nMahabir Jab Naam Sunave",
+          "meaning_en": "All the ghosts, demons and evil forces won't come close, with the sheer mention of your great name, O'Mahavira.",
+          "meaning_ta": null
+        },
+        {
+          "num": 25,
+          "tamil": "நாஸை ரோக ஹரை ஸப பீரா\nஜபத நிரம்தர ஹனுமத பீரா",
+          "iast": "nāsai roga harai saba pīrā\njapata niraṁtara hanumata bīrā",
+          "simple": "Naasai Rog Harai Sab Peera\nJapat Nirantar Hanumat Beera",
+          "meaning_en": "All diseases, pain and suffering disappear on reciting regularly Shri Hanuman's holy name.",
+          "meaning_ta": null
+        },
+        {
+          "num": 26,
+          "tamil": "ஸம்கட தே ஹனுமான சுடாவை\nமன க்ரம வசன த்யான ஜோ லாவை",
+          "iast": "saṁkaṭa te hanumāna chuḍāvai\nmana krama vacana dhyāna jo lāvai",
+          "simple": "Sankat Te Hanuman Chhoodave\nMan Krama Bachan Dhyaan Jo Laave",
+          "meaning_en": "Hanuman will release those from troubles who meditate upon him in their mind, actions and words.",
+          "meaning_ta": null
+        },
+        {
+          "num": 27,
+          "tamil": "ஸப பர ராம தபஸ்வீ ராஜா\nதின கே காஜ ஸகல தும ஸாஜா",
+          "iast": "saba para rāma tapasvī rājā\ntina ke kāja sakala tuma sājā",
+          "simple": "Sab Par Raam Tapasvi Raja\nTin Ke Kaaj Sakal Tum Saaja",
+          "meaning_en": "All who hail, worship and have faith in Shri Rama as the supreme Lord and the king of penance. You make all their difficult tasks very easy.",
+          "meaning_ta": null
+        },
+        {
+          "num": 28,
+          "tamil": "ஔர மனோரத ஜோ கோஈ லாவை\nஸோஇ அமித ஜீவன பல பாவை",
+          "iast": "aura manoratha jo koī lāvai\nsoi amita jīvana phala pāvai",
+          "simple": "Aur Manorath Jo Koi Laave\nSoi Amit Jivan Phal Paave",
+          "meaning_en": "Whosoever comes to you for fulfillment of any desire with faith and sincerity, Will he alone secure the imperishable fruit of human life.",
+          "meaning_ta": null
+        },
+        {
+          "num": 29,
+          "tamil": "சாரோம் ஜுக பரதாப தும்ஹாரா\nஹை பரஸித்த ஜகத உஜியாரா",
+          "iast": "cāroṁ juga paratāpa tumhārā\nhai parasiddha jagata ujiyārā",
+          "simple": "Chaaro Jug Partaap Tumhara\nHai Parsiddh Jagat Ujiyara",
+          "meaning_en": "Your glory is for all the four Yugas, Your greatness is very famous throughout the world, and illumines the world.",
+          "meaning_ta": null
+        },
+        {
+          "num": 30,
+          "tamil": "ஸாது ஸன்த கே தும ரகவாரே\nஅஸுர நிகன்தன ராம துலாரே",
+          "iast": "sādhu santa ke tuma rakhavāre\nasura nikandana rāma dulāre",
+          "simple": "Saadhu Sant Ke Tum Rakhwaare\nAsur Nikandan Ram Dulaare",
+          "meaning_en": "You are the guardian of saints and good people. You killed demons and you are dear to Rama.",
+          "meaning_ta": null
+        },
+        {
+          "num": 31,
+          "tamil": "அஷ்ட ஸித்தி நவனிதி கே தாதா\nஅஸ பர தீன ஜானகீ மாதா",
+          "iast": "aṣṭa siddhi navanidhi ke dātā\nasa bara dīna jānakī mātā",
+          "simple": "Asht Siddhi Nau Nidhi Ke Daata\nAs bar Deen Janki Maata",
+          "meaning_en": "Mother Sita granted you a boon to become the bestower of eight Siddhis (supernatural powers) and nine Nidhis (divine treasures).",
+          "meaning_ta": null
+        },
+        {
+          "num": 32,
+          "tamil": "ராம ரஸாயன தும்ஹரே பாஸா\nஸதா ரஹோ ரகுபதி கே தாஸா",
+          "iast": "rāma rasāyana tumhare pāsā\nsadā raho raghupati ke dāsā",
+          "simple": "Ram Rasayan Tumhre Paasa\nSada Raho Raghupati Ke Daasa",
+          "meaning_en": "You have the sweet devotion to Rama. May you always be a devotee of Lord Rama.",
+          "meaning_ta": null
+        },
+        {
+          "num": 33,
+          "tamil": "தும்ஹரே பஜன ராம கோ பாவை\nஜனம ஜனம கே துக பிஸராவை",
+          "iast": "tumhare bhajana rāma ko pāvai\njanama janama ke dukha bisarāvai",
+          "simple": "Tumhre Bhajan Ram Ko Paave\nJanam Janam Ke Dukh Bisraave",
+          "meaning_en": "Through hymns sung in devotion to you, one can find Shri Rama and become free from sufferings of several births.",
+          "meaning_ta": null
+        },
+        {
+          "num": 34,
+          "tamil": "அன்தகால ரகுபர புர ஜாஈ\nஜஹாம் ஜன்ம ஹரி-பக்த கஹாஈ",
+          "iast": "antakāla raghubara pura jāī\njahāṁ janma hari-bhakta kahāī",
+          "simple": "Antakaal Raghubar Pur Jaayee\nJahan Janam Hari-Bhakt Kahayee",
+          "meaning_en": "If at the time of death one enters the divine abode of Shri Rama, thereafter in all future births he is born as the Lord's devotee.",
+          "meaning_ta": null
+        },
+        {
+          "num": 35,
+          "tamil": "ஔர தேவதா சித்த ந தரஈ\nஹனுமத ஸேஈ ஸர்வ ஸுக கரஈ",
+          "iast": "aura devatā citta na dharaī\nhanumata seī sarva sukha karaī",
+          "simple": "Aur Devta Chitt Na Dharayi\nHanumat Sei Sarb Sukh Karayi",
+          "meaning_en": "Not contemplating on other gods, gets his all happiness from Hanuman by serving Him.",
+          "meaning_ta": null
+        },
+        {
+          "num": 36,
+          "tamil": "ஸம்கட கடை மிடை ஸப பீரா\nஜோ ஸுமிரை ஹனுமத பலபீரா",
+          "iast": "saṁkaṭa kaṭai miṭai saba pīrā\njo sumirai hanumata balabīrā",
+          "simple": "Sankat Kate Mite Sab Peera\nJo Sumirai Hanumat Balbira",
+          "meaning_en": "Pains will be removed, all afflictions will be gone of who remembers Hanuman the mighty brave one.",
+          "meaning_ta": null
+        },
+        {
+          "num": 37,
+          "tamil": "ஜய ஜய ஜய ஹனுமான கோஸாஈ\nகிருபா கரஹு குருதேவ கீ நாஈ",
+          "iast": "jaya jaya jaya hanumāna gosāī\nkṛpā karahu gurudeva kī nāī",
+          "simple": "Jai Jai Jai Hanuman Gosaai\nKripa Karahun Gurudev Ki Naai",
+          "meaning_en": "Victory to you O master of the senses. Show mercy on us like a Guru does.",
+          "meaning_ta": null
+        },
+        {
+          "num": 38,
+          "tamil": "ஜோ ஶத பார பாட கர கோஈ\nசூடஹிம் பம்தி மஹா ஸுக ஹோஈ",
+          "iast": "jo śata bāra pāṭha kara koī\nchūṭahiṁ baṁdi mahā sukha hoī",
+          "simple": "Jo Sat Baar Paath Kar Koi\nChhootahin Bandi Maha sukh Hoyi",
+          "meaning_en": "One who recites Chalisa one hundred times, becomes free from the bondage of life and death and enjoys the highest bliss at last.",
+          "meaning_ta": null
+        },
+        {
+          "num": 39,
+          "tamil": "ஜோ யஹ படை ஹனுமான சாலீஸா\nஹோய ஸித்தி ஸாகீ கௌரீஸா",
+          "iast": "jo yaha paḍhai hanumāna cālīsā\nhoya siddhi sākhī gaurīsā",
+          "simple": "Jo Yeh Padhe Hanuman Chalisa\nHoye Siddhi Saakhi Gaurisa",
+          "meaning_en": "All those who recite Hanuman Chalisa (the forty Chaupais) regularly are sure to be benedicted. Such is the evidence of no less a witness as Lord Shiva.",
+          "meaning_ta": null
+        },
+        {
+          "num": 40,
+          "tamil": "துலஸீதாஸ ஸதா ஹரி சேரா\nகீஜை நாத ஹ்ரதய மஹம் டேரா",
+          "iast": "tulasīdāsa sadā hari cerā\nkījai nātha hradaya mahaṁ ḍerā",
+          "simple": "Tulsidas Sada Harichera\nKije Naath Hridaya Mahn Dera",
+          "meaning_en": "Tulsidas is always a devotee of Hari. O Lord, make my heart your abode.",
+          "meaning_ta": null
+        }
+      ]
+    },
+    {
+      "id": "ganesha-pancharatnam",
+      "title_en": "Ganesha Pancharatnam",
+      "title_ta": "கணேச பஞ்சரத்னம்",
+      "tradition_en": "Adi Shankaracharya",
+      "tradition_ta": "ஆதி சங்கராச்சாரியார்",
+      "japa_default_name": "Om Gam Ganapataye Namah",
+      "source_label": "sa.wikisource.org (गणेशपञ्चरत्नम्)",
+      "license": "Public Domain",
+      "verses": [
+        {
+          "num": 1,
+          "tamil": "முதாகராத்தமோதகம் ஸதா விமுக்திஸாதகம்\nகலாதராவதம்ஸகம் விலாஸலோகரக்ஷகம்\nஅனாயகைகனாயகம் வினாஶிதேபதைத்யகம்\nநதாஶுபாஶுனாஶகம் நமாமி தம் வினாயகம்",
+          "iast": "mudākarāttamodakaṁ sadā vimuktisādhakaṁ\nkalādharāvataṁsakaṁ vilāsalokarakṣakam\nanāyakaikanāyakaṁ vināśitebhadaityakaṁ\nnatāśubhāśunāśakaṁ namāmi taṁ vināyakam",
+          "simple": "mudaakaraattamodakam sadaa vimuktisaadhakam\nkalaadharaavatamsakam vilaasalokarakshakam\nanaayakaikanaayakam vinaashitebhadaityakam\nnataashubhaashunaashakam namaami tam vinaayakam",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 2,
+          "tamil": "நதேதராதிபீகரம் நவோதிதார்கபாஸ்வரம்\nநமத்ஸுராரினிர்ஜரம் நதாதிகாபதுத்தரம்\nஸுரேஶ்வரம் நிதீஶ்வரம் கஜேஶ்வரம் கணேஶ்வரம்\nமஹேஶ்வரம் தமாஶ்ரயே பராத்பரம் நிரன்தரம்",
+          "iast": "natetarātibhīkaraṁ navoditārkabhāsvaraṁ\nnamatsurārinirjaraṁ natādhikāpaduddharam\nsureśvaraṁ nidhīśvaraṁ gajeśvaraṁ gaṇeśvaraṁ\nmaheśvaraṁ tamāśraye parātparaṁ nirantaram",
+          "simple": "natetaraatibheekaram navoditaarkabhaasvaram\nnamatsuraarinirjaram nataadhikaapaduddharam\nsureshvaram nidheeshvaram gajeshvaram ganeshvaram\nmaheshvaram tamaashraye paraatparam nirantaram",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 3,
+          "tamil": "ஸமஸ்தலோகஶங்கரம் நிரஸ்ததைத்யகுஞ்ஜரம்\nதரேதரோதரம் வரம் வரேபவக்த்ரமக்ஷரம்\nகிருபாகரம் க்ஷமாகரம் முதாகரம் யஶஸ்கரம்\nமனஸ்கரம் நமஸ்கிருதாம் நமஸ்கரோமி பாஸ்வரம்",
+          "iast": "samastalokaśaṅkaraṁ nirastadaityakuñjaraṁ\ndaretarodaraṁ varaṁ varebhavaktramakṣaram\nkṛpākaraṁ kṣamākaraṁ mudākaraṁ yaśaskaraṁ\nmanaskaraṁ namaskṛtāṁ namaskaromi bhāsvaram",
+          "simple": "samastalokashankaram nirastadaityakunyjaram\ndaretarodaram varam varebhavaktramaksharam\nkripaakaram kshamaakaram mudaakaram yashaskaram\nmanaskaram namaskritaam namaskaromi bhaasvaram",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 4,
+          "tamil": "அகிஞ்சனார்திமார்ஜனம் சிரன்தனோக்திபாஜனம்\nபுராரிபூர்வனந்தனம் ஸுராரிகர்வசர்வணம்\nப்ரபஞ்சனாஶபீஷணம் தனஞ்ஜயாதிபூஷணம்\nகபோலதானவாரணம் பஜே புராணவாரணம்",
+          "iast": "akiñcanārtimārjanaṁ cirantanoktibhājanaṁ\npurāripūrvanandanaṁ surārigarvacarvaṇam\nprapañcanāśabhīṣaṇaṁ dhanañjayādibhūṣaṇaṁ\nkapoladānavāraṇaṁ bhaje purāṇavāraṇam",
+          "simple": "akinychanaartimaarjanam chirantanoktibhaajanam\npuraaripoorvanandanam suraarigarvacharvanam\nprapanychanaashabheeshanam dhananyjayaadibhooshanam\nkapoladaanavaaranam bhaje puraanavaaranam",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 5,
+          "tamil": "நிதான்தகான்ததன்தகான்திமன்தகான்தகாத்மஜம்\nஅசின்த்யரூபமன்தஹீனமன்தராயகிருன்தனம்\nஹிருதன்தரே நிரன்தரம் வஸன்தமேவ யோகினாம்\nதமேகதன்தமேவ தம் விசின்தயாமி ஸன்ததம்",
+          "iast": "nitāntakāntadantakāntimantakāntakātmajaṁ\nacintyarūpamantahīnamantarāyakṛntanam\nhṛdantare nirantaraṁ vasantameva yogināṁ\ntamekadantameva taṁ vicintayāmi santatam",
+          "simple": "nitaantakaantadantakaantimantakaantakaatmajam\nachintyaroopamantaheenamantaraayakrintanam\nhridantare nirantaram vasantameva yoginaam\ntamekadantameva tam vichintayaami santatam",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 6,
+          "tamil": "மஹாகணேஶபஞ்சரத்னமாதரேண யோன்வஹம்\nப்ரஜல்பதி ப்ரபாதகே ஹிருதி ஸ்மரன் கணேஶ்வரம்\nஅரோகதாம் அதோஷதாம் ஸுஸாஹிதீம் ஸுபுத்ரதாம்\nஸமீஹிதாயுரஷ்டபூதிமப்யுபைதி ஸோசிராத்",
+          "iast": "mahāgaṇeśapañcaratnamādareṇa yo'nvahaṁ\nprajalpati prabhātake hṛdi smaran gaṇeśvaram\narogatāṁ adoṣatāṁ susāhitīṁ suputratāṁ\nsamīhitāyuraṣṭabhūtimabhyupaiti so'cirāt",
+          "simple": "mahaaganeshapanycharatnamaadarena yo'nvaham\nprajalpati prabhaatake hridi smaran ganeshvaram\narogataam adoshataam susaahiteem suputrataam\nsameehitaayurashtabhootimabhyupaiti so'chiraat",
+          "meaning_en": null,
+          "meaning_ta": null
+        }
+      ]
+    },
+    {
+      "id": "vinayagar-agaval",
+      "title_en": "Vinayagar Agaval",
+      "title_ta": "விநாயகர் அகவல்",
+      "tradition_en": "Avvaiyar · Classical Tamil Hymn",
+      "tradition_ta": "ஔவையார் அருளியது",
+      "japa_default_name": "Om Gam Ganapataye Namah",
+      "source_label": "ta.wikisource.org (விநாயகர் அகவல், ஔவையார்)",
+      "license": "Public Domain",
+      "verses": [
+        {
+          "num": 1,
+          "tamil": "பாலும் தெளிதேனும் பாகும் பருப்புமிவை\nநாலும் கலந்துனக்கு நான் தருவேன் -கோலம்செய்\nதுங்கக் கரிமுகத்துத் தூமணியே நீயெனக்குச்\nசங்கத் தமிழ் மூன்றும் தா .",
+          "iast": "pālum teḷitēṉum pākum paruppumivai\nnālum kalantuṉakku nāṉ taruvēṉ -kōlamcey\ntuṅkak karimukattut tūmaṇiyē nīyeṉakkuc\ncaṅkat tamiḻ mūṉṟum tā .",
+          "simple": "paalum thelithenum paakum paruppumivai\nnaalum kalanthunakku naan tharuven -kolamchey\nthungkak karimukaththuth thoomaniye neeyenakkuch\nchangkath thamizh moonrum thaa .",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 2,
+          "tamil": "சீதக் களபச் செந்தா மரைப்பூம்\nபாதச் சிலம்பு பலவிசை பாடப்\nபொன்னரை ஞாணும் பூந்துகில் ஆடையும்\nவன்னமருங்கில் வளர்ந்தழ கெறிப்பப்\nபேழை வயிறும் பெரும்பாரக் கோடும்",
+          "iast": "cītak kaḷapac centā maraippūm\npātac cilampu palavicai pāṭap\npoṉṉarai ñāṇum pūntukil āṭaiyum\nvaṉṉamaruṅkil vaḷarntaḻa keṟippap\npēḻai vayiṟum perumpārak kōṭum",
+          "simple": "cheethak kalapach chenthaa maraippoom\npaathach chilampu palavichai paatap\nponnarai nyaanum poonthukil aataiyum\nvannamarungkil valarnthazha kerippap\npezhai vayirum perumpaarak kotum",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 3,
+          "tamil": "வேழ முகமும் விளங்குசிந் தூரமும்\nஅஞ்சு கரமும் அங்குச பாசமும்\nநெஞ்சிற் குடிகொண்ட நீல மேனியும்\nநான்ற வாயும் நாலிரு புயமும்\nமூன்று கண்ணும் மும்மதச் சுவடும்",
+          "iast": "vēḻa mukamum viḷaṅkucin tūramum\nañcu karamum aṅkuca pācamum\nneñciṟ kuṭikoṇṭa nīla mēṉiyum\nnāṉṟa vāyum nāliru puyamum\nmūṉṟu kaṇṇum mummatac cuvaṭum",
+          "simple": "vezha mukamum vilangkuchin thooramum\nanychu karamum angkucha paachamum\nnenychir kutikonta neela meniyum\nnaanra vaayum naaliru puyamum\nmoonru kannum mummathach chuvatum",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 4,
+          "tamil": "இரண்டு செவியும் இலங்குபொன் முடியும்\nதிரண்டமுப் புரிநூல் திகழொளி மார்பும்\nசொற்பதம் கடந்த துரியமெய்ஞ் ஞான\nஅற்புதம் நிறைந்த கற்பகக் களிறே!\nமுப்பழ நுகரும் மூஷிக வாகன!",
+          "iast": "iraṇṭu ceviyum ilaṅkupoṉ muṭiyum\ntiraṇṭamup purinūl tikaḻoḷi mārpum\ncoṟpatam kaṭanta turiyameyñ ñāṉa\naṟputam niṟainta kaṟpakak kaḷiṟē!\nmuppaḻa nukarum mūṣika vākaṉa!",
+          "simple": "irantu cheviyum ilangkupon mutiyum\nthirantamup purinool thikazholi maarpum\nchorpatham katantha thuriyameyny nyaana\narputham niraintha karpakak kalire!\nmuppazha nukarum mooshika vaakana!",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 5,
+          "tamil": "இப்பொழு தென்னை ஆட்கொள வேண்டித்\nதாயா யெனக்குத் தானெழுந் தருளி\nமாயாப் பிறவி மயக்கம் அறுத்துத்\nதிருந்திய முதலைந் தெழுத்தும் தெளிவாய்ப்\nபொருந்தவே வந்தென் உளந்தனில் புகுந்து",
+          "iast": "ippoḻu teṉṉai āṭkoḷa vēṇṭit\ntāyā yeṉakkut tāṉeḻun taruḷi\nmāyāp piṟavi mayakkam aṟuttut\ntiruntiya mutalain teḻuttum teḷivāyp\nporuntavē vanteṉ uḷantaṉil pukuntu",
+          "simple": "ippozhu thennai aatkola ventith\nthaayaa yenakkuth thaanezhun tharuli\nmaayaap piravi mayakkam aruththuth\nthirunthiya muthalain thezhuththum thelivaayp\nporunthave vanthen ulanthanil pukunthu",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 6,
+          "tamil": "குருவடி வாகிக் குவலயந் தன்னில்\nதிருவடி வைத்துத் திறமிது பொருளென\nவாடா வகைதான் மகிழ்ந்தெனக் கருளிக்\nகோடா யுதத்தால் கொடுவினை களைந்தே\nஉவட்டா உபதேசம் புகட்டியென் செவியில்",
+          "iast": "kuruvaṭi vākik kuvalayan taṉṉil\ntiruvaṭi vaittut tiṟamitu poruḷeṉa\nvāṭā vakaitāṉ makiḻnteṉak karuḷik\nkōṭā yutattāl koṭuviṉai kaḷaintē\nuvaṭṭā upatēcam pukaṭṭiyeṉ ceviyil",
+          "simple": "kuruvati vaakik kuvalayan thannil\nthiruvati vaiththuth thiramithu porulena\nvaataa vakaithaan makizhnthenak karulik\nkotaa yuthaththaal kotuvinai kalainthe\nuvattaa upathecham pukattiyen cheviyil",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 7,
+          "tamil": "தெவிட்டாத ஞானத் தெளிவையும் காட்டி\nஐம்புலன் தன்னை அடக்கும் உபாயம்\nஇன்புறு கருணையின் இனிதெனக் கருளிக்\nகருவிக ளொடுங்கும் கருத்தினை யறிவித்(து)\nஇருவினை தன்னை அறுத்திருள் கடிந்து",
+          "iast": "teviṭṭāta ñāṉat teḷivaiyum kāṭṭi\naimpulaṉ taṉṉai aṭakkum upāyam\niṉpuṟu karuṇaiyiṉ iṉiteṉak karuḷik\nkaruvika ḷoṭuṅkum karuttiṉai yaṟivit(tu)\niruviṉai taṉṉai aṟuttiruḷ kaṭintu",
+          "simple": "thevittaatha nyaanath thelivaiyum kaatti\naimpulan thannai atakkum upaayam\ninpuru karunaiyin inithenak karulik\nkaruvika lotungkum karuththinai yarivith(thu)\niruvinai thannai aruththirul katinthu",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 8,
+          "tamil": "தலமொரு நான்கும் தந்தெனக் கருளி\nமலமொரு மூன்றின் மயக்கம் அறுத்தே\nஒன்பது வாயில் ஒருமந் திரத்தால்\nஐம்புலக் கதவை அடைப்பதும் காட்டி\nஆறா தாரத்(து) அங்குச நிலையும்",
+          "iast": "talamoru nāṉkum tanteṉak karuḷi\nmalamoru mūṉṟiṉ mayakkam aṟuttē\noṉpatu vāyil oruman tirattāl\naimpulak katavai aṭaippatum kāṭṭi\nāṟā tārat(tu) aṅkuca nilaiyum",
+          "simple": "thalamoru naankum thanthenak karuli\nmalamoru moonrin mayakkam aruththe\nonpathu vaayil oruman thiraththaal\naimpulak kathavai ataippathum kaatti\naaraa thaarath(thu) angkucha nilaiyum",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 9,
+          "tamil": "பேறா நிறுத்திப் பேச்சுரை யறுத்தே\nஇடைபிங் கலையின் எழுத்தறி வித்துக்\nகடையிற் சுழுமுனைக் கபாலமும் காட்டி\nமூன்றுமண் டலத்தின் முட்டிய தூணின்\nநான்றெழு பாம்பின் நாவில் உணர்த்திக்",
+          "iast": "pēṟā niṟuttip pēccurai yaṟuttē\niṭaipiṅ kalaiyiṉ eḻuttaṟi vittuk\nkaṭaiyiṟ cuḻumuṉaik kapālamum kāṭṭi\nmūṉṟumaṇ ṭalattiṉ muṭṭiya tūṇiṉ\nnāṉṟeḻu pāmpiṉ nāvil uṇarttik",
+          "simple": "peraa niruththip pechchurai yaruththe\nitaiping kalaiyin ezhuththari viththuk\nkataiyir chuzhumunaik kapaalamum kaatti\nmoonruman talaththin muttiya thoonin\nnaanrezhu paampin naavil unarththik",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 10,
+          "tamil": "குண்டலி யதனிற் கூடிய அசபை\nவிண்டெழு மந்திரம் வெளிப்பட உரைத்து\nமூலா தாரத்தின் மூண்டெழு கனலைக்\nகாலால் எழுப்பும் கருத்தறி வித்தே\nஅமுத நிலையும் ஆதித்தன் இயக்கமும்",
+          "iast": "kuṇṭali yataṉiṟ kūṭiya acapai\nviṇṭeḻu mantiram veḷippaṭa uraittu\nmūlā tārattiṉ mūṇṭeḻu kaṉalaik\nkālāl eḻuppum karuttaṟi vittē\namuta nilaiyum ātittaṉ iyakkamum",
+          "simple": "kuntali yathanir kootiya achapai\nvintezhu manthiram velippata uraiththu\nmoolaa thaaraththin moontezhu kanalaik\nkaalaal ezhuppum karuththari viththe\namutha nilaiyum aathiththan iyakkamum",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 11,
+          "tamil": "குமுத சகாயன் குணத்தையும் கூறி\nஇடைச்சக் கரத்தின் ஈரெட்டு நிலையும்\nஉடல்சக் கரத்தின் உறுப்பையும் காட்டிச்\nசண்முக தூலமும் சதுர்முக சூக்கமும்\nஎண் முகமாக இனிதெனக் கருளிப்",
+          "iast": "kumuta cakāyaṉ kuṇattaiyum kūṟi\niṭaiccak karattiṉ īreṭṭu nilaiyum\nuṭalcak karattiṉ uṟuppaiyum kāṭṭic\ncaṇmuka tūlamum caturmuka cūkkamum\neṇ mukamāka iṉiteṉak karuḷip",
+          "simple": "kumutha chakaayan kunaththaiyum koori\nitaichchak karaththin eerettu nilaiyum\nutalchak karaththin uruppaiyum kaattich\nchanmuka thoolamum chathurmuka chookkamum\nen mukamaaka inithenak karulip",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 12,
+          "tamil": "புரியட்ட காயம் புலப்பட எனக்குத்\nதெரியெட்டு நிலையும் தெரிசனப் படுத்திக்\nகருத்தினில் கபால வாயில் காட்டி\nஇருத்தி முத்தி யினிதெனக் கருளி\nஎன்னை யறிவித்(து) எனக்கருள் செய்து",
+          "iast": "puriyaṭṭa kāyam pulappaṭa eṉakkut\nteriyeṭṭu nilaiyum tericaṉap paṭuttik\nkaruttiṉil kapāla vāyil kāṭṭi\nirutti mutti yiṉiteṉak karuḷi\neṉṉai yaṟivit(tu) eṉakkaruḷ ceytu",
+          "simple": "puriyatta kaayam pulappata enakkuth\ntheriyettu nilaiyum therichanap patuththik\nkaruththinil kapaala vaayil kaatti\niruththi muththi yinithenak karuli\nennai yarivith(thu) enakkarul cheythu",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 13,
+          "tamil": "முன்னை வினையின் முதலைக் களைந்து\nவாக்கும் மனமும் இல்லா மனோலயம்\nதேக்கியே யென்றன் சிந்தை தெளிவித்(து)\nஇருள்வெளி யிரண்டுக்(கு) ஒன்றிடம் என்ன\nஅருள்தரும் ஆனந்தத்(து) அழுத்தியென் செவியில்",
+          "iast": "muṉṉai viṉaiyiṉ mutalaik kaḷaintu\nvākkum maṉamum illā maṉōlayam\ntēkkiyē yeṉṟaṉ cintai teḷivit(tu)\niruḷveḷi yiraṇṭuk(ku) oṉṟiṭam eṉṉa\naruḷtarum āṉantat(tu) aḻuttiyeṉ ceviyil",
+          "simple": "munnai vinaiyin muthalaik kalainthu\nvaakkum manamum illaa manolayam\nthekkiye yenran chinthai thelivith(thu)\nirulveli yirantuk(ku) onritam enna\narultharum aananthath(thu) azhuththiyen cheviyil",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 14,
+          "tamil": "எல்லை யில்லா ஆனந் தம்அளித்(து)\nஅல்லல் களைந்தே அருள்வழி காட்டிச்\nசத்தத்தின் உள்ளே சதாசிவம் காட்டிச்\nசித்தத்தின் உள்ளே சிவலிங்கம் காட்டி\nஅணுவிற்(கு) அணுவாய் அப்பாலுக்(கு) அப்பாலாய்க்",
+          "iast": "ellai yillā āṉan tamaḷit(tu)\nallal kaḷaintē aruḷvaḻi kāṭṭic\ncattattiṉ uḷḷē catācivam kāṭṭic\ncittattiṉ uḷḷē civaliṅkam kāṭṭi\naṇuviṟ(ku) aṇuvāy appāluk(ku) appālāyk",
+          "simple": "ellai yillaa aanan thamalith(thu)\nallal kalainthe arulvazhi kaattich\nchaththaththin ulle chathaachivam kaattich\nchiththaththin ulle chivalingkam kaatti\nanuvir(ku) anuvaay appaaluk(ku) appaalaayk",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 15,
+          "tamil": "கணுமுற்றி நின்ற கரும்புள்ளே காட்டி\nவேடமும் நீறும் விளங்க நிறுத்திக்\nகூடுமெய்த் தொண்டர் குழாத்துடன் கூட்டி\nஅஞ்சக் கரத்தின் அரும்பொருள் தன்னை\nநெஞ்சக் கருத்தின் நிலையறி வித்துத்",
+          "iast": "kaṇumuṟṟi niṉṟa karumpuḷḷē kāṭṭi\nvēṭamum nīṟum viḷaṅka niṟuttik\nkūṭumeyt toṇṭar kuḻāttuṭaṉ kūṭṭi\nañcak karattiṉ arumporuḷ taṉṉai\nneñcak karuttiṉ nilaiyaṟi vittut",
+          "simple": "kanumurri ninra karumpulle kaatti\nvetamum neerum vilangka niruththik\nkootumeyth thontar kuzhaaththutan kootti\nanychak karaththin arumporul thannai\nnenychak karuththin nilaiyari viththuth",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 16,
+          "tamil": "தத்துவ நிலையைத் தந்தெனை யாண்ட\nவித்தக விநாயக விரைகழல் சரணே!",
+          "iast": "tattuva nilaiyait tanteṉai yāṇṭa\nvittaka vināyaka viraikaḻal caraṇē!",
+          "simple": "thaththuva nilaiyaith thanthenai yaanta\nviththaka vinaayaka viraikazhal charane!",
+          "meaning_en": null,
+          "meaning_ta": null
+        }
+      ]
+    },
+    {
+      "id": "kanda-sashti-kavacham",
+      "title_en": "Kanda Sashti Kavacham",
+      "title_ta": "கந்த சஷ்டி கவசம்",
+      "tradition_en": "Bala Devaraya Swamigal · Murugan Prayer",
+      "tradition_ta": "பால தேவராய சுவாமிகள் · முருகன் கவசம்",
+      "japa_default_name": "Om Saravana Bhava",
+      "source_label": "ta.wikisource.org (கந்த சஷ்டி கவசம்)",
+      "license": "Public Domain",
+      "verses": [
+        {
+          "num": 1,
+          "tamil": "துதிப்போர்க்கு வல்வினை போம்; துன்பம்போம்; நெஞ்சில்\nபதிப்போர்க்குச் செல்வம் பலித்துக்-கதித்தோங்கும்\nநிஷ்டையும் கைகூடும், நிமலரருள் கந்தர்\nசஷ்டி கவசம் தனை.",
+          "iast": "tutippōrkku valviṉai pōm; tuṉpampōm; neñcil\npatippōrkkuc celvam palittuk-katittōṅkum\nniṣṭaiyum kaikūṭum, nimalararuḷ kantar\ncaṣṭi kavacam taṉai.",
+          "simple": "thuthipporkku valvinai pom; thunpampom; nenychil\npathipporkkuch chelvam paliththuk-kathiththongkum\nnishtaiyum kaikootum, nimalararul kanthar\nchashti kavacham thanai.",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 2,
+          "tamil": "அமர ரிடர்தீர அமரம் புரிந்த\nகுமரனடி நெஞ்சே குறி.",
+          "iast": "amara riṭartīra amaram purinta\nkumaraṉaṭi neñcē kuṟi.",
+          "simple": "amara ritartheera amaram purintha\nkumaranati nenyche kuri.",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 3,
+          "tamil": "நூல்",
+          "iast": "nūl",
+          "simple": "nool",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 4,
+          "tamil": "சஷ்டியை நோக்கச் சரவண பவனார்\nசிஷ்டருக் குதவும் செங்கதிர் வேலோன்\nபாதம் இரண்டில் பன்மணிச் சதங்கை\nகீதம் பாடக் கிண்கிணி யாட",
+          "iast": "caṣṭiyai nōkkac caravaṇa pavaṉār\nciṣṭaruk kutavum ceṅkatir vēlōṉ\npātam iraṇṭil paṉmaṇic cataṅkai\nkītam pāṭak kiṇkiṇi yāṭa",
+          "simple": "chashtiyai nokkach charavana pavanaar\nchishtaruk kuthavum chengkathir velon\npaatham irantil panmanich chathangkai\nkeetham paatak kinkini yaata",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 5,
+          "tamil": "மையல் நடனஞ்செய்யும் மயில்வா கனனார்\nகையில் வேலால் எனைக் காக்கவென் றுவந்து\nவரவர வேலா யுதனார் வருக\nவருக வருக மயிலோன் வருக",
+          "iast": "maiyal naṭaṉañceyyum mayilvā kaṉaṉār\nkaiyil vēlāl eṉaik kākkaveṉ ṟuvantu\nvaravara vēlā yutaṉār varuka\nvaruka varuka mayilōṉ varuka",
+          "simple": "maiyal natananycheyyum mayilvaa kananaar\nkaiyil velaal enaik kaakkaven ruvanthu\nvaravara velaa yuthanaar varuka\nvaruka varuka mayilon varuka",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 6,
+          "tamil": "இந்திரன் முதலா எண்திசை போற்றி\nமந்திர வடிவேல் வருக வருக!\nவாசவன் மருகா வருக வருக\nநேசக் குறமகள் நினைவோன் வருக",
+          "iast": "intiraṉ mutalā eṇticai pōṟṟi\nmantira vaṭivēl varuka varuka!\nvācavaṉ marukā varuka varuka\nnēcak kuṟamakaḷ niṉaivōṉ varuka",
+          "simple": "inthiran muthalaa enthichai porri\nmanthira vativel varuka varuka!\nvaachavan marukaa varuka varuka\nnechak kuramakal ninaivon varuka",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 7,
+          "tamil": "ஆறுமுகம் படைத்த ஐயா வருக\nநீறிடும் வேலவன் நித்தம் வருக\nசிரகிரி வேலவன் சீக்கிரம் வருக!\nசரவண பவனார் சடுதியில் வருக",
+          "iast": "āṟumukam paṭaitta aiyā varuka\nnīṟiṭum vēlavaṉ nittam varuka\ncirakiri vēlavaṉ cīkkiram varuka!\ncaravaṇa pavaṉār caṭutiyil varuka",
+          "simple": "aarumukam pataiththa aiyaa varuka\nneeritum velavan niththam varuka\nchirakiri velavan cheekkiram varuka!\ncharavana pavanaar chatuthiyil varuka",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 8,
+          "tamil": "ரஹண பவச ர ர ர ர ர ர ர\nரிஹண பவச ரி ரி ரி ரி ரி ரி ரி\nவிநபவ சரஹண வீரா நமோநம\nநிபவ சரஹண நிறநிற நிறென",
+          "iast": "rahaṇa pavaca ra ra ra ra ra ra ra\nrihaṇa pavaca ri ri ri ri ri ri ri\nvinapava carahaṇa vīrā namōnama\nnipava carahaṇa niṟaniṟa niṟeṉa",
+          "simple": "rahana pavacha ra ra ra ra ra ra ra\nrihana pavacha ri ri ri ri ri ri ri\nvinapava charahana veeraa namonama\nnipava charahana niranira nirena",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 9,
+          "tamil": "வசர வணப வருக வருக\nஅசுரர் குடிகெடுத்த ஐயா வருக\nஎன்னை ஆளும் இளையோன் கையில்\nபன்னிரண் டாயுதம் பாசாங் குசமும்",
+          "iast": "vacara vaṇapa varuka varuka\nacurar kuṭikeṭutta aiyā varuka\neṉṉai āḷum iḷaiyōṉ kaiyil\npaṉṉiraṇ ṭāyutam pācāṅ kucamum",
+          "simple": "vachara vanapa varuka varuka\nachurar kutiketuththa aiyaa varuka\nennai aalum ilaiyon kaiyil\npanniran taayutham paachaang kuchamum",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 10,
+          "tamil": "பரந்த விழிகள் பன்னிரண் டிலங்க\nவிரைந்தெனைக் காக்க வேலோன் வருக\nஐயும் கிலியும் அடைவுடன் சவ்வும்\nஉய்யொளி சௌவும் உயிரையும்  கிலியும்",
+          "iast": "paranta viḻikaḷ paṉṉiraṇ ṭilaṅka\nvirainteṉaik kākka vēlōṉ varuka\naiyum kiliyum aṭaivuṭaṉ cavvum\nuyyoḷi cauvum uyiraiyum kiliyum",
+          "simple": "parantha vizhikal panniran tilangka\nvirainthenaik kaakka velon varuka\naiyum kiliyum ataivutan chavvum\nuyyoli chauvum uyiraiyum kiliyum",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 11,
+          "tamil": "கிலியுஞ் சௌவும் கிளரொளி யையும்\nநிலைபெற் றென்முன் நித்தமும் ஒளிரும்\nசண்முகன் நீயும் தனியொளி யொவ்வும்\nகுண்டலி யாம்சிவ குகன் தினம் வருக!",
+          "iast": "kiliyuñ cauvum kiḷaroḷi yaiyum\nnilaipeṟ ṟeṉmuṉ nittamum oḷirum\ncaṇmukaṉ nīyum taṉiyoḷi yovvum\nkuṇṭali yāmciva kukaṉ tiṉam varuka!",
+          "simple": "kiliyuny chauvum kilaroli yaiyum\nnilaiper renmun niththamum olirum\nchanmukan neeyum thaniyoli yovvum\nkuntali yaamchiva kukan thinam varuka!",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 12,
+          "tamil": "ஆறு முகமும் அணிமுடி ஆறும்\nநீறிடு நெற்றியும் நீண்ட புருவமும்\nபன்னிரு கண்ணும் பவளச்செவ் வாயும்\nநன்னெறி நெற்றியில் நவமணிச் சுட்டியும்",
+          "iast": "āṟu mukamum aṇimuṭi āṟum\nnīṟiṭu neṟṟiyum nīṇṭa puruvamum\npaṉṉiru kaṇṇum pavaḷaccev vāyum\nnaṉṉeṟi neṟṟiyil navamaṇic cuṭṭiyum",
+          "simple": "aaru mukamum animuti aarum\nneeritu nerriyum neenta puruvamum\npanniru kannum pavalachchev vaayum\nnanneri nerriyil navamanich chuttiyum",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 13,
+          "tamil": "ஈராறு செவியில் இலகுகுண் டலமும்\nஆறிரு திண்புயத் தழகிய மார்பில்\nபல்பூ ஷணமும் பதக்கமும் தரித்து\nநன்மணி பூண்ட நவரத்ன மாலையும்",
+          "iast": "īrāṟu ceviyil ilakukuṇ ṭalamum\nāṟiru tiṇpuyat taḻakiya mārpil\npalpū ṣaṇamum patakkamum tarittu\nnaṉmaṇi pūṇṭa navaratṉa mālaiyum",
+          "simple": "eeraaru cheviyil ilakukun talamum\naariru thinpuyath thazhakiya maarpil\npalpoo shanamum pathakkamum thariththu\nnanmani poonta navarathna maalaiyum",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 14,
+          "tamil": "முப்புரி நூலும் முத்தணி மார்பும்\nசெப்பழ குடைய திருவயி றுந்தியும்\nதுவண்ட மருங்கில் சுடரொளிப் பட்டும்\nநவரத்தினம் பதித்த நற்சீ ராவும்",
+          "iast": "muppuri nūlum muttaṇi mārpum\nceppaḻa kuṭaiya tiruvayi ṟuntiyum\ntuvaṇṭa maruṅkil cuṭaroḷip paṭṭum\nnavarattiṉam patitta naṟcī rāvum",
+          "simple": "muppuri noolum muththani maarpum\ncheppazha kutaiya thiruvayi runthiyum\nthuvanta marungkil chutarolip pattum\nnavaraththinam pathiththa narchee raavum",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 15,
+          "tamil": "இருதொடை யழகும் இணைமுழந் தாளும்\nதிருவடி யதனில் சிலம்பொலி முழங்க\nசெககண செககண செககண செகண\nமொகமொக மொகமொக மொகமொக மொகென",
+          "iast": "irutoṭai yaḻakum iṇaimuḻan tāḷum\ntiruvaṭi yataṉil cilampoli muḻaṅka\ncekakaṇa cekakaṇa cekakaṇa cekaṇa\nmokamoka mokamoka mokamoka mokeṉa",
+          "simple": "iruthotai yazhakum inaimuzhan thaalum\nthiruvati yathanil chilampoli muzhangka\nchekakana chekakana chekakana chekana\nmokamoka mokamoka mokamoka mokena",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 16,
+          "tamil": "நகநக நகநக நகநக நகென\nடிகுகுண டிகுடிகு டிகுகுண டிகுண\nரரரர ரரரர ரரரர ரரர\nரிரிரிரி ரிரிரிரி ரிரிரிரி ரிரிரி",
+          "iast": "nakanaka nakanaka nakanaka nakeṉa\nṭikukuṇa ṭikuṭiku ṭikukuṇa ṭikuṇa\nrararara rararara rararara rarara\nriririri riririri riririri ririri",
+          "simple": "nakanaka nakanaka nakanaka nakena\ntikukuna tikutiku tikukuna tikuna\nrararara rararara rararara rarara\nriririri riririri riririri ririri",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 17,
+          "tamil": "டுடுடுடு டுடுடுடு டுடுடுடு டுடுடு\nடகுடகு டிகுடிகு டங்கு டிங்குகு\nவிந்து விந்து மயிலோன் விந்து\nமுந்து முந்து முருகவேல் முந்து",
+          "iast": "ṭuṭuṭuṭu ṭuṭuṭuṭu ṭuṭuṭuṭu ṭuṭuṭu\nṭakuṭaku ṭikuṭiku ṭaṅku ṭiṅkuku\nvintu vintu mayilōṉ vintu\nmuntu muntu murukavēl muntu",
+          "simple": "tutututu tutututu tutututu tututu\ntakutaku tikutiku tangku tingkuku\nvinthu vinthu mayilon vinthu\nmunthu munthu murukavel munthu",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 18,
+          "tamil": "என்றனை யாளும் ஏரகச் செல்வ\nமைந்தன் வேண்டும் வரமகிழ்ந் துதவும்\nலாலா லாலா லாலா வேசமும்\nலீலா லீலா லீலா வினோ தனென்று",
+          "iast": "eṉṟaṉai yāḷum ērakac celva\nmaintaṉ vēṇṭum varamakiḻn tutavum\nlālā lālā lālā vēcamum\nlīlā līlā līlā viṉō taṉeṉṟu",
+          "simple": "enranai yaalum erakach chelva\nmainthan ventum varamakizhn thuthavum\nlaalaa laalaa laalaa vechamum\nleelaa leelaa leelaa vino thanenru",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 19,
+          "tamil": "உன் திருவடியை உறுதியென் றெண்ணும்\nஎந்தலை வைத்துன் இணையடி காக்க\nஎன்னுயிர்க் குயிராம் இறைவன் காக்க\nபன்னிரு விழியால் பாலனைக் காக்க",
+          "iast": "uṉ tiruvaṭiyai uṟutiyeṉ ṟeṇṇum\nentalai vaittuṉ iṇaiyaṭi kākka\neṉṉuyirk kuyirām iṟaivaṉ kākka\npaṉṉiru viḻiyāl pālaṉaik kākka",
+          "simple": "un thiruvatiyai uruthiyen rennum\nenthalai vaiththun inaiyati kaakka\nennuyirk kuyiraam iraivan kaakka\npanniru vizhiyaal paalanaik kaakka",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 20,
+          "tamil": "அடியேன் வதனம் அழகுவேல் காக்க\nபொடிபுனை நெற்றியைப் புனிதவேல் காக்க\nகதிர்வேல் இரண்டும் கண்ணினைக் காக்க\nவிழி செவி இரண்டும் வேலவர் காக்க",
+          "iast": "aṭiyēṉ vataṉam aḻakuvēl kākka\npoṭipuṉai neṟṟiyaip puṉitavēl kākka\nkatirvēl iraṇṭum kaṇṇiṉaik kākka\nviḻi cevi iraṇṭum vēlavar kākka",
+          "simple": "atiyen vathanam azhakuvel kaakka\npotipunai nerriyaip punithavel kaakka\nkathirvel irantum kanninaik kaakka\nvizhi chevi irantum velavar kaakka",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 21,
+          "tamil": "நாசிகளி ரண்டும் நல்வேல் காக்க\nபேசிய வாய்தனைப் பெருவேல் காக்க\nமுப்பத் திருபல் முனைவேல் காக்க\nசெப்பிய நாவைச் செவ்வேல் காக்க",
+          "iast": "nācikaḷi raṇṭum nalvēl kākka\npēciya vāytaṉaip peruvēl kākka\nmuppat tirupal muṉaivēl kākka\nceppiya nāvaic cevvēl kākka",
+          "simple": "naachikali rantum nalvel kaakka\npechiya vaaythanaip peruvel kaakka\nmuppath thirupal munaivel kaakka\ncheppiya naavaich chevvel kaakka",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 22,
+          "tamil": "கன்னமி ரண்டும் கதிர்வேல் காக்க\nஎன்னிளங் கழுத்தை இனியவேல் காக்க\nமார்பை ரத்ன வடிவேல் காக்க\nசேரிள முலைமார் திருவேல் காக்க",
+          "iast": "kaṉṉami raṇṭum katirvēl kākka\neṉṉiḷaṅ kaḻuttai iṉiyavēl kākka\nmārpai ratṉa vaṭivēl kākka\ncēriḷa mulaimār tiruvēl kākka",
+          "simple": "kannami rantum kathirvel kaakka\nennilang kazhuththai iniyavel kaakka\nmaarpai rathna vativel kaakka\ncherila mulaimaar thiruvel kaakka",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 23,
+          "tamil": "வடிவே லிருதோள் வளம்பெறக் காக்க\nபிடரிக ளிரண்டும் பெருவேல் காக்க\nஅழகுடன் முதுகை அருள்வேல் காக்க\nபழுபதி னாறும் பருவேல் காக்க",
+          "iast": "vaṭivē lirutōḷ vaḷampeṟak kākka\npiṭarika ḷiraṇṭum peruvēl kākka\naḻakuṭaṉ mutukai aruḷvēl kākka\npaḻupati ṉāṟum paruvēl kākka",
+          "simple": "vative liruthol valamperak kaakka\npitarika lirantum peruvel kaakka\nazhakutan muthukai arulvel kaakka\npazhupathi naarum paruvel kaakka",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 24,
+          "tamil": "வெற்றிவேல் வயிற்றை விளங்கவே காக்க\nசிற்றிடை யழகுறச் செவ்வேல் காக்க\nநாணாங் கயிற்றை நல்வேல் காக்க\nஆண் குறியிரண்டும் அயில்வேல் காக்க",
+          "iast": "veṟṟivēl vayiṟṟai viḷaṅkavē kākka\nciṟṟiṭai yaḻakuṟac cevvēl kākka\nnāṇāṅ kayiṟṟai nalvēl kākka\nāṇ kuṟiyiraṇṭum ayilvēl kākka",
+          "simple": "verrivel vayirrai vilangkave kaakka\nchirritai yazhakurach chevvel kaakka\nnaanaang kayirrai nalvel kaakka\naan kuriyirantum ayilvel kaakka",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 25,
+          "tamil": "பிட்ட மிரண்டும் பெருவேல் காக்க\nவட்டக் குதத்தை வல்வேல் காக்க\nபணைத் தொடை இரண்டும் பருவேல் காக்க",
+          "iast": "piṭṭa miraṇṭum peruvēl kākka\nvaṭṭak kutattai valvēl kākka\npaṇait toṭai iraṇṭum paruvēl kākka",
+          "simple": "pitta mirantum peruvel kaakka\nvattak kuthaththai valvel kaakka\npanaith thotai irantum paruvel kaakka",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 26,
+          "tamil": "கணைக்கால் முழந்தாள் கதிர்வேல் காக்க\nஐவிரல் அடியினை அருள்வேல் காக்க\nகைகளி ரண்டும் கருணைவேல் காக்க",
+          "iast": "kaṇaikkāl muḻantāḷ katirvēl kākka\naiviral aṭiyiṉai aruḷvēl kākka\nkaikaḷi raṇṭum karuṇaivēl kākka",
+          "simple": "kanaikkaal muzhanthaal kathirvel kaakka\naiviral atiyinai arulvel kaakka\nkaikali rantum karunaivel kaakka",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 27,
+          "tamil": "முன்கையி ரண்டும் முரண்வேல் காக்க\nபின்கையி ரண்டும் பின்னவள் இருக்க\nநாவில் சரஸ்வதி நற்றுணை யாக\nநாபிக் கமலம் நல்வேல் காக்க\nமுப்பால் நாடியை முனைவேல் காக்க",
+          "iast": "muṉkaiyi raṇṭum muraṇvēl kākka\npiṉkaiyi raṇṭum piṉṉavaḷ irukka\nnāvil carasvati naṟṟuṇai yāka\nnāpik kamalam nalvēl kākka\nmuppāl nāṭiyai muṉaivēl kākka",
+          "simple": "munkaiyi rantum muranvel kaakka\npinkaiyi rantum pinnaval irukka\nnaavil charasvathi narrunai yaaka\nnaapik kamalam nalvel kaakka\nmuppaal naatiyai munaivel kaakka",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 28,
+          "tamil": "எப்பொழு தும்எனை எதிர்வேல் காக்க\nஅடியேன் வசனம் அசைவுள நேரம்\nகடுகவே வந்து கனகவேல் காக்க\nவரும்பகல் தன்னில் வச்சிரவேல் காக்க\nஅரையிருள் தன்னில் அனையவேல் காக்க",
+          "iast": "eppoḻu tumeṉai etirvēl kākka\naṭiyēṉ vacaṉam acaivuḷa nēram\nkaṭukavē vantu kaṉakavēl kākka\nvarumpakal taṉṉil vacciravēl kākka\naraiyiruḷ taṉṉil aṉaiyavēl kākka",
+          "simple": "eppozhu thumenai ethirvel kaakka\natiyen vachanam achaivula neram\nkatukave vanthu kanakavel kaakka\nvarumpakal thannil vachchiravel kaakka\naraiyirul thannil anaiyavel kaakka",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 29,
+          "tamil": "ஏமத்தில் சாமத்தில் எதிர்வேல் காக்க\nதாமதம் நீக்கிச் சதுர்வேல் காக்க\nகாக்க காக்க கனகவேல் காக்க\nநோக்க நோக்க நொடியில் நோக்க\nதாக்க தாக்க தடையறக் தாக்க",
+          "iast": "ēmattil cāmattil etirvēl kākka\ntāmatam nīkkic caturvēl kākka\nkākka kākka kaṉakavēl kākka\nnōkka nōkka noṭiyil nōkka\ntākka tākka taṭaiyaṟak tākka",
+          "simple": "emaththil chaamaththil ethirvel kaakka\nthaamatham neekkich chathurvel kaakka\nkaakka kaakka kanakavel kaakka\nnokka nokka notiyil nokka\nthaakka thaakka thataiyarak thaakka",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 30,
+          "tamil": "பார்க்க பார்க்க பாவம் பொடிபட\nபில்லி சூனியம் பெரும்பகை அகல\nவல்ல பூதம் வலாஸ்டிகப் பேய்கள்\nஅல்லற் படுத்தும் அடங்கா முனியும்\nபிள்ளைகள் தின்னும் புழக்கடை முனியும்",
+          "iast": "pārkka pārkka pāvam poṭipaṭa\npilli cūṉiyam perumpakai akala\nvalla pūtam valāsṭikap pēykaḷ\nallaṟ paṭuttum aṭaṅkā muṉiyum\npiḷḷaikaḷ tiṉṉum puḻakkaṭai muṉiyum",
+          "simple": "paarkka paarkka paavam potipata\npilli chooniyam perumpakai akala\nvalla pootham valaastikap peykal\nallar patuththum atangkaa muniyum\npillaikal thinnum puzhakkatai muniyum",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 31,
+          "tamil": "கொள்ளிவாய்ப் பேய்களும், குறளைப் பேய்களும்\nபெண்களைத் தொடரும் பிரமராட் சதரும்\nஅடியனைக் கண்டால் அலறிக் கலங்கிட\nஇரிசு காட்டேரி இத்துன்ப சேனையும்\nஎல்லிலும் இருட்டிலும் எதிர்ப்படும் அண்ணரும்",
+          "iast": "koḷḷivāyp pēykaḷum, kuṟaḷaip pēykaḷum\npeṇkaḷait toṭarum piramarāṭ catarum\naṭiyaṉaik kaṇṭāl alaṟik kalaṅkiṭa\niricu kāṭṭēri ittuṉpa cēṉaiyum\nellilum iruṭṭilum etirppaṭum aṇṇarum",
+          "simple": "kollivaayp peykalum, kuralaip peykalum\npenkalaith thotarum piramaraat chatharum\natiyanaik kantaal alarik kalangkita\nirichu kaatteri iththunpa chenaiyum\nellilum iruttilum ethirppatum annarum",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 32,
+          "tamil": "கனபூசை கொள்ளும் காளியோ டனைவரும்\nவிட்டாங் காரரும் மிகுபல பேய்களும்\nதண்டியக் காரரும் சண்டாளர் களும்\nஎன்பெயர் சொல்லவும் இடிவிழுந் தோடிட",
+          "iast": "kaṉapūcai koḷḷum kāḷiyō ṭaṉaivarum\nviṭṭāṅ kārarum mikupala pēykaḷum\ntaṇṭiyak kārarum caṇṭāḷar kaḷum\neṉpeyar collavum iṭiviḻun tōṭiṭa",
+          "simple": "kanapoochai kollum kaaliyo tanaivarum\nvittaang kaararum mikupala peykalum\nthantiyak kaararum chantaalar kalum\nenpeyar chollavum itivizhun thotita",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 33,
+          "tamil": "ஆனை யடியினில் அரும்பா வைகளும்\nபூனை மயிரும் பிள்ளைகள் என்பும்\nநகமும் மயிரும் நீள்முடி மண்டையும்\nபாவைக ளுடனே பலகல சத்துடன்",
+          "iast": "āṉai yaṭiyiṉil arumpā vaikaḷum\npūṉai mayirum piḷḷaikaḷ eṉpum\nnakamum mayirum nīḷmuṭi maṇṭaiyum\npāvaika ḷuṭaṉē palakala cattuṭaṉ",
+          "simple": "aanai yatiyinil arumpaa vaikalum\npoonai mayirum pillaikal enpum\nnakamum mayirum neelmuti mantaiyum\npaavaika lutane palakala chaththutan",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 34,
+          "tamil": "மனையிற் புதைத்த வஞ்சனை தனையும்\nஒட்டியச் செருக்கும் ஒட்டிய பாவையும்\nகாசும் பணமும் காவுடன் சோறும்\nஓதும் அஞ்சனமும் ஒருவழிப் போக்கும்",
+          "iast": "maṉaiyiṟ putaitta vañcaṉai taṉaiyum\noṭṭiyac cerukkum oṭṭiya pāvaiyum\nkācum paṇamum kāvuṭaṉ cōṟum\nōtum añcaṉamum oruvaḻip pōkkum",
+          "simple": "manaiyir puthaiththa vanychanai thanaiyum\nottiyach cherukkum ottiya paavaiyum\nkaachum panamum kaavutan chorum\nothum anychanamum oruvazhip pokkum",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 35,
+          "tamil": "அடியனைக் கண்டால் அலைந்து குலைந்திட\nமாற்றார் வஞ்சகர் வந்து வணங்கிட\nகாலதூ தாளெனைக் கண்டாற் கலங்கிட\nஅஞ்சி நடுங்கிட அரண்டு புரண்டிட",
+          "iast": "aṭiyaṉaik kaṇṭāl alaintu kulaintiṭa\nmāṟṟār vañcakar vantu vaṇaṅkiṭa\nkālatū tāḷeṉaik kaṇṭāṟ kalaṅkiṭa\nañci naṭuṅkiṭa araṇṭu puraṇṭiṭa",
+          "simple": "atiyanaik kantaal alainthu kulainthita\nmaarraar vanychakar vanthu vanangkita\nkaalathoo thaalenaik kantaar kalangkita\nanychi natungkita arantu purantita",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 36,
+          "tamil": "வாய்விட் டலறி மதிகெட் டோட\nபடியினில் முட்ட பாசக் கயிற்றால்\nகட்டுடன் அங்கம் கதறிடக் கட்டு\nகட்டி உருட்டு கைகால் முறிய",
+          "iast": "vāyviṭ ṭalaṟi matikeṭ ṭōṭa\npaṭiyiṉil muṭṭa pācak kayiṟṟāl\nkaṭṭuṭaṉ aṅkam kataṟiṭak kaṭṭu\nkaṭṭi uruṭṭu kaikāl muṟiya",
+          "simple": "vaayvit talari mathiket tota\npatiyinil mutta paachak kayirraal\nkattutan angkam katharitak kattu\nkatti uruttu kaikaal muriya",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 37,
+          "tamil": "கட்டு கட்டு கதறிடக் கட்டு\nமுட்டு முட்டு முழிகள் பிதுங்கிட\nசெக்கு செக்கு செதில் செதிலாக\nசொக்கு சொக்கு சூர்ப்பகைச் சொக்கு",
+          "iast": "kaṭṭu kaṭṭu kataṟiṭak kaṭṭu\nmuṭṭu muṭṭu muḻikaḷ pituṅkiṭa\ncekku cekku cetil cetilāka\ncokku cokku cūrppakaic cokku",
+          "simple": "kattu kattu katharitak kattu\nmuttu muttu muzhikal pithungkita\nchekku chekku chethil chethilaaka\nchokku chokku choorppakaich chokku",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 38,
+          "tamil": "குத்து குத்து கூர்வடி வேலால்\nபற்று பற்று பகலவன் தணலெரி\nதணலெரி தணலெரி தணலது வாக\nவிடு விடு வேலை வெருண்டது வோடப்",
+          "iast": "kuttu kuttu kūrvaṭi vēlāl\npaṟṟu paṟṟu pakalavaṉ taṇaleri\ntaṇaleri taṇaleri taṇalatu vāka\nviṭu viṭu vēlai veruṇṭatu vōṭap",
+          "simple": "kuththu kuththu koorvati velaal\nparru parru pakalavan thanaleri\nthanaleri thanaleri thanalathu vaaka\nvitu vitu velai veruntathu votap",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 39,
+          "tamil": "புலியும் நரியும் புன்னரி நாயும்\nஎலியும் கரடியும் இனித் தொடர்ந் தோட\nதேளும் பாம்பும் செய்யான் பூரான்\nகடிவிட விஷங்கள் கடித்துய ரங்கம்",
+          "iast": "puliyum nariyum puṉṉari nāyum\neliyum karaṭiyum iṉit toṭarn tōṭa\ntēḷum pāmpum ceyyāṉ pūrāṉ\nkaṭiviṭa viṣaṅkaḷ kaṭittuya raṅkam",
+          "simple": "puliyum nariyum punnari naayum\neliyum karatiyum inith thotarn thota\nthelum paampum cheyyaan pooraan\nkativita vishangkal katiththuya rangkam",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 40,
+          "tamil": "ஏறிய விஷங்கள் எளிதுடன் இறங்க\nஒளிப்புஞ் சுளுக்கும் ஒருதலை நோயும்\nவாதஞ் சயித்தியம் வலிப்புப் பித்தம்\nசூலைசயங் குன்மம் சொக்குச் சிரங்கு",
+          "iast": "ēṟiya viṣaṅkaḷ eḷituṭaṉ iṟaṅka\noḷippuñ cuḷukkum orutalai nōyum\nvātañ cayittiyam valippup pittam\ncūlaicayaṅ kuṉmam cokkuc ciraṅku",
+          "simple": "eriya vishangkal elithutan irangka\nolippuny chulukkum oruthalai noyum\nvaathany chayiththiyam valippup piththam\nchoolaichayang kunmam chokkuch chirangku",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 41,
+          "tamil": "குடைச்சல் சிலந்தி குடல்விப் பிரிதி\nபக்கப் பிளவை படர்தொடை வாழை\nகடுவன் படுவன் கைத்தாள் சிலந்தி\nபற்குத் தரணை பருஅரை யாப்பும்",
+          "iast": "kuṭaiccal cilanti kuṭalvip piriti\npakkap piḷavai paṭartoṭai vāḻai\nkaṭuvaṉ paṭuvaṉ kaittāḷ cilanti\npaṟkut taraṇai paruarai yāppum",
+          "simple": "kutaichchal chilanthi kutalvip pirithi\npakkap pilavai patarthotai vaazhai\nkatuvan patuvan kaiththaal chilanthi\nparkuth tharanai paruarai yaappum",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 42,
+          "tamil": "எல்லாப் பிணியும் என்றனைக் கண்டால்\nநில்லா தோட நீஎனக் கருள்வாய்\nஈரேழு உலகமும் எனக் குறவாக\nஆணும் பெண்ணும் அனைவரும் எனக்கா",
+          "iast": "ellāp piṇiyum eṉṟaṉaik kaṇṭāl\nnillā tōṭa nīeṉak karuḷvāy\nīrēḻu ulakamum eṉak kuṟavāka\nāṇum peṇṇum aṉaivarum eṉakkā",
+          "simple": "ellaap piniyum enranaik kantaal\nnillaa thota neeenak karulvaay\neerezhu ulakamum enak kuravaaka\naanum pennum anaivarum enakkaa",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 43,
+          "tamil": "மண்ணா ளரசரும் மகிழ்ந்துற வாகவும்\nஉன்னைத் துதிக்க உன் திரு நாமம்\nசரவண பவனே சைலொளி பவனே\nதிரிபுர பவனே திகழொளி பவனே",
+          "iast": "maṇṇā ḷaracarum makiḻntuṟa vākavum\nuṉṉait tutikka uṉ tiru nāmam\ncaravaṇa pavaṉē cailoḷi pavaṉē\ntiripura pavaṉē tikaḻoḷi pavaṉē",
+          "simple": "mannaa laracharum makizhnthura vaakavum\nunnaith thuthikka un thiru naamam\ncharavana pavane chailoli pavane\nthiripura pavane thikazholi pavane",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 44,
+          "tamil": "பரிபுர பவனே பவமொளி பவனே\nஅரிதிரு மருகா அமரா வதியைக்\nகாத்துத் தேவர்கள் கடும்சிறை விடுத்தாய்\nகந்தா குகனே கதிர்வே லவனே",
+          "iast": "paripura pavaṉē pavamoḷi pavaṉē\naritiru marukā amarā vatiyaik\nkāttut tēvarkaḷ kaṭumciṟai viṭuttāy\nkantā kukaṉē katirvē lavaṉē",
+          "simple": "paripura pavane pavamoli pavane\narithiru marukaa amaraa vathiyaik\nkaaththuth thevarkal katumchirai vituththaay\nkanthaa kukane kathirve lavane",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 45,
+          "tamil": "கார்த்திகை மைந்தா கடம்பா கடம்பனை\nஇடும்பனை யழித்த இனியவேல் முருகா\nதணிகா சலனே சங்கரன் புதல்வா\nகதிர்கா மத்துறை கதிர்வேல் முருகா",
+          "iast": "kārttikai maintā kaṭampā kaṭampaṉai\niṭumpaṉai yaḻitta iṉiyavēl murukā\ntaṇikā calaṉē caṅkaraṉ putalvā\nkatirkā mattuṟai katirvēl murukā",
+          "simple": "kaarththikai mainthaa katampaa katampanai\nitumpanai yazhiththa iniyavel murukaa\nthanikaa chalane changkaran puthalvaa\nkathirkaa maththurai kathirvel murukaa",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 46,
+          "tamil": "பழநிப் பதிவாழ் பாலகு மாரா\nஆவினன் குடிவாழ் அழகிய வேலா\nசெந்தின்மா மலையுறும் செங்கல்வ ராயா\nசமரா புரிவாழ் சண்முகத் தரசே",
+          "iast": "paḻanip pativāḻ pālaku mārā\nāviṉaṉ kuṭivāḻ aḻakiya vēlā\ncentiṉmā malaiyuṟum ceṅkalva rāyā\ncamarā purivāḻ caṇmukat taracē",
+          "simple": "pazhanip pathivaazh paalaku maaraa\naavinan kutivaazh azhakiya velaa\nchenthinmaa malaiyurum chengkalva raayaa\nchamaraa purivaazh chanmukath tharache",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 47,
+          "tamil": "காரார் குழலாள் கலைமகள் நன்றாய்\nஎன்நா இருக்க யானுனைப் பாட\nஎனைத் தொடர்ந்திருக்கும் எந்தை முருகனைப்\nபாடினேன் ஆடினேன் பரவச மாக",
+          "iast": "kārār kuḻalāḷ kalaimakaḷ naṉṟāy\neṉnā irukka yāṉuṉaip pāṭa\neṉait toṭarntirukkum entai murukaṉaip\npāṭiṉēṉ āṭiṉēṉ paravaca māka",
+          "simple": "kaaraar kuzhalaal kalaimakal nanraay\nennaa irukka yaanunaip paata\nenaith thotarnthirukkum enthai murukanaip\npaatinen aatinen paravacha maaka",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 48,
+          "tamil": "ஆடினேன் நாடினென் ஆவினன் பூதியை\nநேச முடன்யான் நெற்றியில் அணிய\nபாச வினைகள் பற்றது நீங்கி\nஉன்பதம் பெறவே உன்னரு ளாக",
+          "iast": "āṭiṉēṉ nāṭiṉeṉ āviṉaṉ pūtiyai\nnēca muṭaṉyāṉ neṟṟiyil aṇiya\npāca viṉaikaḷ paṟṟatu nīṅki\nuṉpatam peṟavē uṉṉaru ḷāka",
+          "simple": "aatinen naatinen aavinan poothiyai\nnecha mutanyaan nerriyil aniya\npaacha vinaikal parrathu neengki\nunpatham perave unnaru laaka",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 49,
+          "tamil": "அன்புடன் இரட்சி அன்னமுஞ் சொன்னமும்\nமெத்தமெத் தாக வேலா யுதனார்\nசித்திபெற் றடியேன் சிறப்புடன் வாழ்க\nவாழ்க வாழ்க மயிலோன் வாழ்க",
+          "iast": "aṉpuṭaṉ iraṭci aṉṉamuñ coṉṉamum\nmettamet tāka vēlā yutaṉār\ncittipeṟ ṟaṭiyēṉ ciṟappuṭaṉ vāḻka\nvāḻka vāḻka mayilōṉ vāḻka",
+          "simple": "anputan iratchi annamuny chonnamum\nmeththameth thaaka velaa yuthanaar\nchiththiper ratiyen chirapputan vaazhka\nvaazhka vaazhka mayilon vaazhka",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 50,
+          "tamil": "வாழ்க வாழ்க வடிவேல் வாழ்க\nவாழ்க வாழ்க மலைக்குரு வாழ்க\nவாழ்க வாழ்க மலைக்குற மகளுடன்\nவாழ்க வாழ்க வாரணத் துவசம்",
+          "iast": "vāḻka vāḻka vaṭivēl vāḻka\nvāḻka vāḻka malaikkuru vāḻka\nvāḻka vāḻka malaikkuṟa makaḷuṭaṉ\nvāḻka vāḻka vāraṇat tuvacam",
+          "simple": "vaazhka vaazhka vativel vaazhka\nvaazhka vaazhka malaikkuru vaazhka\nvaazhka vaazhka malaikkura makalutan\nvaazhka vaazhka vaaranath thuvacham",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 51,
+          "tamil": "வாழ்க வாழ்கஎன் வறுமைகள் நீங்க\nஎத்தனை குறைகள் எத்தனை பிழைகள்\nஎத்தனை அடியேன் எத்தனை செய்தால்\nபெற்றவன் நீகுரு பொறுப்பது உன்கடன்",
+          "iast": "vāḻka vāḻkaeṉ vaṟumaikaḷ nīṅka\nettaṉai kuṟaikaḷ ettaṉai piḻaikaḷ\nettaṉai aṭiyēṉ ettaṉai ceytāl\npeṟṟavaṉ nīkuru poṟuppatu uṉkaṭaṉ",
+          "simple": "vaazhka vaazhkaen varumaikal neengka\neththanai kuraikal eththanai pizhaikal\neththanai atiyen eththanai cheythaal\nperravan neekuru poruppathu unkatan",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 52,
+          "tamil": "பெற்றவள் குறமகள் பெற்றவ ளாமே\nபிள்ளையென் றன்பாய்ப் பிரிய மளித்து\nமைந்தனென் மீதுன் மனமகிழ்ந் தருளித்\nதஞ்சமென் றடியார் தழைத்திட அருள்செய்",
+          "iast": "peṟṟavaḷ kuṟamakaḷ peṟṟava ḷāmē\npiḷḷaiyeṉ ṟaṉpāyp piriya maḷittu\nmaintaṉeṉ mītuṉ maṉamakiḻn taruḷit\ntañcameṉ ṟaṭiyār taḻaittiṭa aruḷcey",
+          "simple": "perraval kuramakal perrava laame\npillaiyen ranpaayp piriya maliththu\nmainthanen meethun manamakizhn tharulith\nthanychamen ratiyaar thazhaiththita arulchey",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 53,
+          "tamil": "கந்தர் சஷ்டி கவசம் விரும்பிய\nபாலன் தேவ ராயன் பகர்ந்ததைக்\nகாலையில் மாலையில் கருத்துடன் நாளும்\nஆசா ரத்துடன் அங்கந் துலக்கி",
+          "iast": "kantar caṣṭi kavacam virumpiya\npālaṉ tēva rāyaṉ pakarntataik\nkālaiyil mālaiyil karuttuṭaṉ nāḷum\nācā rattuṭaṉ aṅkan tulakki",
+          "simple": "kanthar chashti kavacham virumpiya\npaalan theva raayan pakarnthathaik\nkaalaiyil maalaiyil karuththutan naalum\naachaa raththutan angkan thulakki",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 54,
+          "tamil": "நேசமுடன் ஒரு நினைவது வாகிக்\nகந்தர் சஷ்டிக் கவசம் இதனைச்\nசிந்தை கலங்காது தியானிப் பவர்கள்\nஒருநாள் முப்பத் தாறுருக் கொண்டு\nஓதியே ஜெபித்து உகந்துநீ றணிய",
+          "iast": "nēcamuṭaṉ oru niṉaivatu vākik\nkantar caṣṭik kavacam itaṉaic\ncintai kalaṅkātu tiyāṉip pavarkaḷ\norunāḷ muppat tāṟuruk koṇṭu\nōtiyē jepittu ukantunī ṟaṇiya",
+          "simple": "nechamutan oru ninaivathu vaakik\nkanthar chashtik kavacham ithanaich\nchinthai kalangkaathu thiyaanip pavarkal\norunaal muppath thaaruruk kontu\nothiye jepiththu ukanthunee raniya",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 55,
+          "tamil": "அஷ்டதிக் குள்ளோர் அடங்கலும் வசமாய்த்\nதிசைமன்ன ரெண்மர் செயலாது அருளுவர்\nமாற்றவ ரல்லாம் வந்து வணங்குவர்",
+          "iast": "aṣṭatik kuḷḷōr aṭaṅkalum vacamāyt\nticaimaṉṉa reṇmar ceyalātu aruḷuvar\nmāṟṟava rallām vantu vaṇaṅkuvar",
+          "simple": "ashtathik kullor atangkalum vachamaayth\nthichaimanna renmar cheyalaathu aruluvar\nmaarrava rallaam vanthu vanangkuvar",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 56,
+          "tamil": "நவகோள் மகிழ்ந்து நன்மை யளித்திடும்\nநவமதனெனவும் நல்லெழில் பெறுவர்\nஎந்த நாளும் ஈரெட்டாய் வாழ்வார்\nகந்தர்கை வேலாம் கவசத் தடியை",
+          "iast": "navakōḷ makiḻntu naṉmai yaḷittiṭum\nnavamataṉeṉavum nalleḻil peṟuvar\nenta nāḷum īreṭṭāy vāḻvār\nkantarkai vēlām kavacat taṭiyai",
+          "simple": "navakol makizhnthu nanmai yaliththitum\nnavamathanenavum nallezhil peruvar\nentha naalum eerettaay vaazhvaar\nkantharkai velaam kavachath thatiyai",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 57,
+          "tamil": "வழியாய்க் காண மெய்யாய் விளங்கும்\nவிழியாற் காண வெருண்டிடும் பேய்கள்\nபொல்லா தவரைப் பொடிபொடி யாக்கும்\nநல்லோர் நினைவில் நடனம் புரியும்",
+          "iast": "vaḻiyāyk kāṇa meyyāy viḷaṅkum\nviḻiyāṟ kāṇa veruṇṭiṭum pēykaḷ\npollā tavaraip poṭipoṭi yākkum\nnallōr niṉaivil naṭaṉam puriyum",
+          "simple": "vazhiyaayk kaana meyyaay vilangkum\nvizhiyaar kaana veruntitum peykal\npollaa thavaraip potipoti yaakkum\nnallor ninaivil natanam puriyum",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 58,
+          "tamil": "சர்வ சத்ரு சங்கா ரத்தடி\nஅறிந்தென துள்ளம் அஷ்ட லட்சுமிகளில்\nவீரலட் சுமிக்கு விருந்துண வாகச்\nசூரபத் மாவைத் துணித்தகை யதனால்\nஇருபத் தேழ்வர்க் குவந்தமு தளித்த",
+          "iast": "carva catru caṅkā rattaṭi\naṟinteṉa tuḷḷam aṣṭa laṭcumikaḷil\nvīralaṭ cumikku viruntuṇa vākac\ncūrapat māvait tuṇittakai yataṉāl\nirupat tēḻvark kuvantamu taḷitta",
+          "simple": "charva chathru changkaa raththati\narinthena thullam ashta latchumikalil\nveeralat chumikku virunthuna vaakach\nchoorapath maavaith thuniththakai yathanaal\nirupath thezhvark kuvanthamu thaliththa",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 59,
+          "tamil": "குருபரன் பழநிக் குன்றினி லிருக்கும்\nசின்னக் குழந்தை சேவடி போற்றி!\nஎனைத்தடுத் தாட்கொள என்றன துள்ளம்",
+          "iast": "kuruparaṉ paḻanik kuṉṟiṉi lirukkum\nciṉṉak kuḻantai cēvaṭi pōṟṟi!\neṉaittaṭut tāṭkoḷa eṉṟaṉa tuḷḷam",
+          "simple": "kuruparan pazhanik kunrini lirukkum\nchinnak kuzhanthai chevati porri!\nenaiththatuth thaatkola enrana thullam",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 60,
+          "tamil": "மேவிய வடிவுறும் வேலவா போற்றி!\nதேவர்கள் சேனா பதியே போற்றி!\nகுறமகள் மனமகிழ் கோவே போற்றி!\nதிறமிகு திவ்விய தேகா போற்றி!",
+          "iast": "mēviya vaṭivuṟum vēlavā pōṟṟi!\ntēvarkaḷ cēṉā patiyē pōṟṟi!\nkuṟamakaḷ maṉamakiḻ kōvē pōṟṟi!\ntiṟamiku tivviya tēkā pōṟṟi!",
+          "simple": "meviya vativurum velavaa porri!\nthevarkal chenaa pathiye porri!\nkuramakal manamakizh kove porri!\nthiramiku thivviya thekaa porri!",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 61,
+          "tamil": "இடும்பா யுதனே இடும்பா போற்றி!\nகடம்பா போற்றி கந்தா போற்றி!\nவெட்சி புனையும் வேளே போற்றி!\nஉயர்கிரி கனக சபைக்கோ ரரசே!",
+          "iast": "iṭumpā yutaṉē iṭumpā pōṟṟi!\nkaṭampā pōṟṟi kantā pōṟṟi!\nveṭci puṉaiyum vēḷē pōṟṟi!\nuyarkiri kaṉaka capaikkō raracē!",
+          "simple": "itumpaa yuthane itumpaa porri!\nkatampaa porri kanthaa porri!\nvetchi punaiyum vele porri!\nuyarkiri kanaka chapaikko rarache!",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 62,
+          "tamil": "மயில்நட மிடுவோய் மலரடி சரணம்!\nசரணம் சரணம் சரவண பவஓம்\nசரணம் சரணம் சண்முகா சரணம்!\nசரணம் சரணம் சண்முகா சரணம்!",
+          "iast": "mayilnaṭa miṭuvōy malaraṭi caraṇam!\ncaraṇam caraṇam caravaṇa pavaōm\ncaraṇam caraṇam caṇmukā caraṇam!\ncaraṇam caraṇam caṇmukā caraṇam!",
+          "simple": "mayilnata mituvoy malarati charanam!\ncharanam charanam charavana pavaom\ncharanam charanam chanmukaa charanam!\ncharanam charanam chanmukaa charanam!",
+          "meaning_en": null,
+          "meaning_ta": null
+        }
+      ]
+    },
+    {
+      "id": "thiruppavai",
+      "title_en": "Thiruppavai (30 Pasurams)",
+      "title_ta": "திருப்பாவை (30 பாசுரங்கள்)",
+      "tradition_en": "Andal · Margazhi Morning Recitation",
+      "tradition_ta": "ஆண்டாள் அருளியது · மார்கழி பாராயணம்",
+      "japa_default_name": "Om Namo Narayanaya",
+      "source_label": "ta.wikisource.org (திருப்பாவை)",
+      "license": "Public Domain",
+      "verses": [
+        {
+          "num": 1,
+          "tamil": "மார்கழித் திங்கள் மதிநிறைந்த நன்னாளால்\nநீராடப் போதுவீர்! போதுமினோ ,நேரிழையீர்! \nசீர்மல்கும் ஆய்ப்பாடிச் செல்வச் சிறுமீர்காள்!  \nகூர்வேல் கொடுந்தொழிலன் நந்தகோ பன்குமரன்\nஏரார்ந்த கண்ணி யசோதை இளஞ்சிங்கம் \nகார்மேனிச் செங்கண் கதிர்மதியம் போல்முகத்தான் \nநாரா யணனே நமக்கே பறைதருவான்\nபாரோர் புகழப் படிந்தேலோர் எம்பாவாய்!",
+          "iast": "mārkaḻit tiṅkaḷ matiniṟainta naṉṉāḷāl\nnīrāṭap pōtuvīr! pōtumiṉō ,nēriḻaiyīr!\ncīrmalkum āyppāṭic celvac ciṟumīrkāḷ!\nkūrvēl koṭuntoḻilaṉ nantakō paṉkumaraṉ\nērārnta kaṇṇi yacōtai iḷañciṅkam\nkārmēṉic ceṅkaṇ katirmatiyam pōlmukattāṉ\nnārā yaṇaṉē namakkē paṟaitaruvāṉ\npārōr pukaḻap paṭintēlōr empāvāy!",
+          "simple": "maarkazhith thingkal mathiniraintha nannaalaal\nneeraatap pothuveer! pothumino ,nerizhaiyeer!\ncheermalkum aayppaatich chelvach chirumeerkaal!\nkoorvel kotunthozhilan nanthako pankumaran\neraarntha kanni yachothai ilanychingkam\nkaarmenich chengkan kathirmathiyam polmukaththaan\nnaaraa yanane namakke paraitharuvaan\npaaror pukazhap patinthelor empaavaay!",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 2,
+          "tamil": "வையத்து வாழ்வீர்காள்! நாமும்நம் பாவைக்குச்\nசெய்யும் கிரிசைகள் கேளீரோ! பாற்கடலுள்\nபையத் துயின்ற பரமன் அடிபாடி \nநெய்யுண்ணோம்; பாலுண்ணோம் ; நாட்காலே நீராடி\nமையிட் டெழுதோம் ; மலரிட்டு நாம்முடியோம்;\nசெய்யா தனசெய்யோம் ; தீக்குறளைச் சென்றோதோம் ;\nஐயமும் பிச்சையும் ஆந்தனையும் கைகாட்டி \nஉய்யுமா றெண்ணி உகந்தேலோ ரெம்பாவாய்!",
+          "iast": "vaiyattu vāḻvīrkāḷ! nāmumnam pāvaikkuc\nceyyum kiricaikaḷ kēḷīrō! pāṟkaṭaluḷ\npaiyat tuyiṉṟa paramaṉ aṭipāṭi\nneyyuṇṇōm; pāluṇṇōm ; nāṭkālē nīrāṭi\nmaiyiṭ ṭeḻutōm ; malariṭṭu nāmmuṭiyōm;\nceyyā taṉaceyyōm ; tīkkuṟaḷaic ceṉṟōtōm ;\naiyamum piccaiyum āntaṉaiyum kaikāṭṭi\nuyyumā ṟeṇṇi ukantēlō rempāvāy!",
+          "simple": "vaiyaththu vaazhveerkaal! naamumnam paavaikkuch\ncheyyum kirichaikal keleero! paarkatalul\npaiyath thuyinra paraman atipaati\nneyyunnom; paalunnom ; naatkaale neeraati\nmaiyit tezhuthom ; malarittu naammutiyom;\ncheyyaa thanacheyyom ; theekkuralaich chenrothom ;\naiyamum pichchaiyum aanthanaiyum kaikaatti\nuyyumaa renni ukanthelo rempaavaay!",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 3,
+          "tamil": "ஓங்கி உலகளந்த உத்தமன் பேர்பாடி\nநாங்கள்நம் பாவைக்குச் சாற்றிநீர் ஆடினால் \nதீங்கின்றி நாடெல்லாம் திங்கள்மும் மாரிபெய்து\nஓங்கு பெரும்செந்நெல் ஊடு கயலுகளப்  \nபூங்குவ ளைப்போதில் பொறிவண்டு கண்படுப்பத்\nதேங்காதே புக்கிருந்து சீர்த்த முலைபற்றி \nவாங்கக் குடம்நிறைக்கும் வள்ளல் பெரும்பசுக்கள்\nநீங்காத செல்வம் நிறைந்தேலோர் எம்பாவாய்!",
+          "iast": "ōṅki ulakaḷanta uttamaṉ pērpāṭi\nnāṅkaḷnam pāvaikkuc cāṟṟinīr āṭiṉāl\ntīṅkiṉṟi nāṭellām tiṅkaḷmum māripeytu\nōṅku perumcennel ūṭu kayalukaḷap\npūṅkuva ḷaippōtil poṟivaṇṭu kaṇpaṭuppat\ntēṅkātē pukkiruntu cīrtta mulaipaṟṟi\nvāṅkak kuṭamniṟaikkum vaḷḷal perumpacukkaḷ\nnīṅkāta celvam niṟaintēlōr empāvāy!",
+          "simple": "ongki ulakalantha uththaman perpaati\nnaangkalnam paavaikkuch chaarrineer aatinaal\ntheengkinri naatellaam thingkalmum maaripeythu\nongku perumchennel ootu kayalukalap\npoongkuva laippothil porivantu kanpatuppath\nthengkaathe pukkirunthu cheerththa mulaiparri\nvaangkak kutamniraikkum vallal perumpachukkal\nneengkaatha chelvam nirainthelor empaavaay!",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 4,
+          "tamil": "ஆழி மழைக்கண்ணா ! ஒன்றுநீ கைகரவேல்;\nஆழியுள் புக்கு முகர்ந்து கொடார்த்தேறி \nஊழி முதல்வன் உருவம்போல் மெய்கறுத்துப் \nபாழியம் தோளுடைப் பற்பநா பன்கையில்\nஆழிபோல் மின்னி வலம்புரி போல்நின் றதிர்ந்து\nதாழாதே சார்ங்கம் உதைத்த சரமழைபோல்\nவாழ உலகினில் பெய்திடாய் நாங்களும் \nமார்கழி நீராடி மகிழ்ந்தேலோர் எம்பாவாய்!",
+          "iast": "āḻi maḻaikkaṇṇā ! oṉṟunī kaikaravēl;\nāḻiyuḷ pukku mukarntu koṭārttēṟi\nūḻi mutalvaṉ uruvampōl meykaṟuttup\npāḻiyam tōḷuṭaip paṟpanā paṉkaiyil\nāḻipōl miṉṉi valampuri pōlniṉ ṟatirntu\ntāḻātē cārṅkam utaitta caramaḻaipōl\nvāḻa ulakiṉil peytiṭāy nāṅkaḷum\nmārkaḻi nīrāṭi makiḻntēlōr empāvāy!",
+          "simple": "aazhi mazhaikkannaa ! onrunee kaikaravel;\naazhiyul pukku mukarnthu kotaarththeri\noozhi muthalvan uruvampol meykaruththup\npaazhiyam tholutaip parpanaa pankaiyil\naazhipol minni valampuri polnin rathirnthu\nthaazhaathe chaarngkam uthaiththa charamazhaipol\nvaazha ulakinil peythitaay naangkalum\nmaarkazhi neeraati makizhnthelor empaavaay!",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 5,
+          "tamil": "மாயனை மன்னு வடமதுரை மைந்தனைத்\nதூய பெருநீர் யமுனைத் துறைவனை \nஆயர் குலத்தினில் தோன்றும் அணிவிளக்கைத்\nதாயைக் குடல்விளக்கம் செய்ததா மோதரனைத் \nதூயோமாய் வந்துநாம் தூமலர் தூவித் தொழுது\nவாயினால் பாடி மனத்தினால் சிந்திக்கப் \nபோய பிழையும் புகுதருவான் நின்றனவும்\nதீயினில் தூசாகும் ! செப்பேலோ ரெம்பாவாய் !",
+          "iast": "māyaṉai maṉṉu vaṭamaturai maintaṉait\ntūya perunīr yamuṉait tuṟaivaṉai\nāyar kulattiṉil tōṉṟum aṇiviḷakkait\ntāyaik kuṭalviḷakkam ceytatā mōtaraṉait\ntūyōmāy vantunām tūmalar tūvit toḻutu\nvāyiṉāl pāṭi maṉattiṉāl cintikkap\npōya piḻaiyum pukutaruvāṉ niṉṟaṉavum\ntīyiṉil tūcākum ! ceppēlō rempāvāy !",
+          "simple": "maayanai mannu vatamathurai mainthanaith\nthooya peruneer yamunaith thuraivanai\naayar kulaththinil thonrum anivilakkaith\nthaayaik kutalvilakkam cheythathaa motharanaith\nthooyomaay vanthunaam thoomalar thoovith thozhuthu\nvaayinaal paati manaththinaal chinthikkap\npoya pizhaiyum pukutharuvaan ninranavum\ntheeyinil thoochaakum ! cheppelo rempaavaay !",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 6,
+          "tamil": "புள்ளும்  சிலம்பினகாண்! புள்ளரையன் கோயிலில்\nவெள்ளை விளிச்சங்கின் பேரரவம் கேட்டிலையோ?\nபிள்ளாய்! எழுந்திராய்! பேய்முலை நஞ்சுண்டு\nகள்ளச் சகடம் கலக்கழியக் காலோச்சி \nவெள்ளத் தரவில் துயிலமர்ந்த வித்தினை\nஉள்ளத்துக் கொண்டு முனிவர்களும் யோகிகளும் \nமெல்ல எழுந்து அரிஎன்ற பேரரவம்\nஉள்ளம் புகுந்து குளிர்ந்தேலோர் எம்பாவாய்!",
+          "iast": "puḷḷum cilampiṉakāṇ! puḷḷaraiyaṉ kōyilil\nveḷḷai viḷiccaṅkiṉ pēraravam kēṭṭilaiyō?\npiḷḷāy! eḻuntirāy! pēymulai nañcuṇṭu\nkaḷḷac cakaṭam kalakkaḻiyak kālōcci\nveḷḷat taravil tuyilamarnta vittiṉai\nuḷḷattuk koṇṭu muṉivarkaḷum yōkikaḷum\nmella eḻuntu arieṉṟa pēraravam\nuḷḷam pukuntu kuḷirntēlōr empāvāy!",
+          "simple": "pullum chilampinakaan! pullaraiyan koyilil\nvellai vilichchangkin peraravam kettilaiyo?\npillaay! ezhunthiraay! peymulai nanychuntu\nkallach chakatam kalakkazhiyak kaalochchi\nvellath tharavil thuyilamarntha viththinai\nullaththuk kontu munivarkalum yokikalum\nmella ezhunthu arienra peraravam\nullam pukunthu kulirnthelor empaavaay!",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 7,
+          "tamil": "கீசுகீ சென்றெங்கும் ஆனைச்சாத் தன்கலந்து\nபேசின பேச்சரவம் கேட்டிலையோ ! பேய்ப்பெண்ணே! \nகாசும் பிறப்பும் கலகலப்பக் கைபேர்த்து \nவாச நறுங்குழல் ஆய்ச்சியர் மத்தினால் \nஓசைப் படுத்தத் தயிரரவம் கேட்டிலையோ? \nநாயகப் பெண்பிள்ளாய்! நாராயண மூர்த்தி \nகேசவனைப் பாடவும்நீ கேட்டே கிடத்தியோ?\nதேசம் உடையாய்! திறவேலோர் எம்பாவாய்!",
+          "iast": "kīcukī ceṉṟeṅkum āṉaiccāt taṉkalantu\npēciṉa pēccaravam kēṭṭilaiyō ! pēyppeṇṇē!\nkācum piṟappum kalakalappak kaipērttu\nvāca naṟuṅkuḻal āycciyar mattiṉāl\nōcaip paṭuttat tayiraravam kēṭṭilaiyō?\nnāyakap peṇpiḷḷāy! nārāyaṇa mūrtti\nkēcavaṉaip pāṭavumnī kēṭṭē kiṭattiyō?\ntēcam uṭaiyāy! tiṟavēlōr empāvāy!",
+          "simple": "keechukee chenrengkum aanaichchaath thankalanthu\npechina pechcharavam kettilaiyo ! peyppenne!\nkaachum pirappum kalakalappak kaiperththu\nvaacha narungkuzhal aaychchiyar maththinaal\nochaip patuththath thayiraravam kettilaiyo?\nnaayakap penpillaay! naaraayana moorththi\nkechavanaip paatavumnee kette kitaththiyo?\nthecham utaiyaay! thiravelor empaavaay!",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 8,
+          "tamil": "கீழ்வானம் வெள்ளென்று எருமை சிறுவீடு \nமேய்வான் பரந்தனகாண் மிக்குள்ள பிள்ளைகளும் \nபோவான்போ கின்றாரைப் போகாமல்  காத்துன்னைக்\nகூவுவான் வந்து நின்றோம்; கோது கலமுடைய \nபாவாய்! எழுந்திராய்! பாடிப் பறைகொண்டு \nமாவாய் பிளந்தானை மல்லரை மாட்டிய\nதேவாதி தேவனைச் சென்றுநாம் சேவித்தால்\nஆவாவென்று ஆராய்ந்து அருளேலோ ரெம்பாவாய்!",
+          "iast": "kīḻvāṉam veḷḷeṉṟu erumai ciṟuvīṭu\nmēyvāṉ parantaṉakāṇ mikkuḷḷa piḷḷaikaḷum\npōvāṉpō kiṉṟāraip pōkāmal kāttuṉṉaik\nkūvuvāṉ vantu niṉṟōm; kōtu kalamuṭaiya\npāvāy! eḻuntirāy! pāṭip paṟaikoṇṭu\nmāvāy piḷantāṉai mallarai māṭṭiya\ntēvāti tēvaṉaic ceṉṟunām cēvittāl\nāvāveṉṟu ārāyntu aruḷēlō rempāvāy!",
+          "simple": "keezhvaanam vellenru erumai chiruveetu\nmeyvaan paranthanakaan mikkulla pillaikalum\npovaanpo kinraaraip pokaamal kaaththunnaik\nkoovuvaan vanthu ninrom; kothu kalamutaiya\npaavaay! ezhunthiraay! paatip paraikontu\nmaavaay pilanthaanai mallarai maattiya\nthevaathi thevanaich chenrunaam cheviththaal\naavaavenru aaraaynthu arulelo rempaavaay!",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 9,
+          "tamil": "தூமணி மாடத்துச் சுற்றும் விளக்கெரியத் \nதூபம் கமழத் துயிலணைமேல் கண்வளரும் \nமாமான் மகளே மணிக்கதவம் தாழ்திறவாய் \nமாமீர் அவளை எழுப்பீரோ உன்மகள்தான்\nஊமையோ அன்றிச் செவிடோ அனந்தலோ \nஏமப் பெருந்துயில் மந்திரப் பட்டாளோ \nமாமாயன் மாதவன் வைகுந்தன் என்றென்று \nநாமன் பலவும் நவின்றேலோர் என்பாவாய்",
+          "iast": "tūmaṇi māṭattuc cuṟṟum viḷakkeriyat\ntūpam kamaḻat tuyilaṇaimēl kaṇvaḷarum\nmāmāṉ makaḷē maṇikkatavam tāḻtiṟavāy\nmāmīr avaḷai eḻuppīrō uṉmakaḷtāṉ\nūmaiyō aṉṟic ceviṭō aṉantalō\nēmap peruntuyil mantirap paṭṭāḷō\nmāmāyaṉ mātavaṉ vaikuntaṉ eṉṟeṉṟu\nnāmaṉ palavum naviṉṟēlōr eṉpāvāy",
+          "simple": "thoomani maataththuch churrum vilakkeriyath\nthoopam kamazhath thuyilanaimel kanvalarum\nmaamaan makale manikkathavam thaazhthiravaay\nmaameer avalai ezhuppeero unmakalthaan\noomaiyo anrich chevito ananthalo\nemap perunthuyil manthirap pattaalo\nmaamaayan maathavan vaikunthan enrenru\nnaaman palavum navinrelor enpaavaay",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 10,
+          "tamil": "நோற்றுச் சுவர்க்கம் புகுகின்ற அம்மனாய்.\nமாற்றமும் தாராரோ வாசல் திறவாதார் \nநாற்றத் துழாய்முடி நாரா யணன்நம்மால்\nபோற்றப் பறைதரும் புண்ணியனால் பண்டொருநாள் \nகூற்றத்தின் வாய் வீழ்ந்த கும்பகரணனும் \nதோற்றும் உனக்கே பெருந்துயில்தான் தந்தானோ \nஆற்ற அனந்தல் உடையாய் அருங்கலமே\nதேற்றமாய் வந்து திறவேலோர் எம்பாவாய்.",
+          "iast": "nōṟṟuc cuvarkkam pukukiṉṟa ammaṉāy.\nmāṟṟamum tārārō vācal tiṟavātār\nnāṟṟat tuḻāymuṭi nārā yaṇaṉnammāl\npōṟṟap paṟaitarum puṇṇiyaṉāl paṇṭorunāḷ\nkūṟṟattiṉ vāy vīḻnta kumpakaraṇaṉum\ntōṟṟum uṉakkē peruntuyiltāṉ tantāṉō\nāṟṟa aṉantal uṭaiyāy aruṅkalamē\ntēṟṟamāy vantu tiṟavēlōr empāvāy.",
+          "simple": "norruch chuvarkkam pukukinra ammanaay.\nmaarramum thaaraaro vaachal thiravaathaar\nnaarrath thuzhaaymuti naaraa yanannammaal\nporrap paraitharum punniyanaal pantorunaal\nkoorraththin vaay veezhntha kumpakarananum\nthorrum unakke perunthuyilthaan thanthaano\naarra ananthal utaiyaay arungkalame\ntherramaay vanthu thiravelor empaavaay.",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 11,
+          "tamil": "கற்றுக் கறவைக் கணங்கள் பலகரந்து ''''\nசெற்றார் திறலழியச் சென்று செருச்செய்யும் \nகுற்றம் ஒன்றில்லாத கோவலர்தம் பொற்கொடியே \nபுற்றுஅரவு அல்குல் புனமயிலே போதராய் \nசுற்றத்து தோழிமார் எல்லாரும் வந்து நின் \nமுற்றம் புகுந்து முகில் வண்ணன் பேர் பாட \nசிற்றாதே பேசாதே செல்வ பெண்டாட்டி நீ\nஎற்றுக்கு உறங்கும் பொருளேலோர் எம்பாவாய்",
+          "iast": "kaṟṟuk kaṟavaik kaṇaṅkaḷ palakarantu ''''\nceṟṟār tiṟalaḻiyac ceṉṟu cerucceyyum\nkuṟṟam oṉṟillāta kōvalartam poṟkoṭiyē\npuṟṟuaravu alkul puṉamayilē pōtarāy\ncuṟṟattu tōḻimār ellārum vantu niṉ\nmuṟṟam pukuntu mukil vaṇṇaṉ pēr pāṭa\nciṟṟātē pēcātē celva peṇṭāṭṭi nī\neṟṟukku uṟaṅkum poruḷēlōr empāvāy",
+          "simple": "karruk karavaik kanangkal palakaranthu ''''\ncherraar thiralazhiyach chenru cheruchcheyyum\nkurram onrillaatha kovalartham porkotiye\npurruaravu alkul punamayile potharaay\nchurraththu thozhimaar ellaarum vanthu nin\nmurram pukunthu mukil vannan per paata\nchirraathe pechaathe chelva pentaatti nee\nerrukku urangkum porulelor empaavaay",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 12,
+          "tamil": "கனைத்து இளம் கற்றெருமை கன்றுக்கு இரங்கி \nநினைத்து முலை வழியே நின்று பால் சோர\nநனைத்து இல்லம் சேறாக்கும் நற் செல்வன் தங்காய் \nபனித் தலை வீழ நின் வாசற் கடை பற்றிச் \nசினத்தினால் தென் இலங்கைக் கோமானைச் செற்ற \nமனத்துக்கு இனியானைப் பாடவும் நீ வாய் திறவாய் \nஇனித்தான் எழுந்திராய் ஈதென்ன பேர் உறக்கம்\nஅனைத்து இல்லத்தாரும் அறிந்தேலோர் எம்பாவாய்",
+          "iast": "kaṉaittu iḷam kaṟṟerumai kaṉṟukku iraṅki\nniṉaittu mulai vaḻiyē niṉṟu pāl cōra\nnaṉaittu illam cēṟākkum naṟ celvaṉ taṅkāy\npaṉit talai vīḻa niṉ vācaṟ kaṭai paṟṟic\nciṉattiṉāl teṉ ilaṅkaik kōmāṉaic ceṟṟa\nmaṉattukku iṉiyāṉaip pāṭavum nī vāy tiṟavāy\niṉittāṉ eḻuntirāy īteṉṉa pēr uṟakkam\naṉaittu illattārum aṟintēlōr empāvāy",
+          "simple": "kanaiththu ilam karrerumai kanrukku irangki\nninaiththu mulai vazhiye ninru paal chora\nnanaiththu illam cheraakkum nar chelvan thangkaay\npanith thalai veezha nin vaachar katai parrich\nchinaththinaal then ilangkaik komaanaich cherra\nmanaththukku iniyaanaip paatavum nee vaay thiravaay\niniththaan ezhunthiraay eethenna per urakkam\nanaiththu illaththaarum arinthelor empaavaay",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 13,
+          "tamil": "புள்ளின் வாய் கீண்டானைப் பொல்லா அரக்கனைக் \nகிள்ளிக் களைந்தானைக் கீர்த்தி மை பாடிப் போய்ப் \nபிள்ளைகள் எல்லாரும் பாவைக் களம்புக்கார்\nவெள்ளி எழுந்து வியாழம் உறங்கிற்று\nபுள்ளும் சிலம்பின காண் போதரிக் கண்ணினாய் \nகுள்ளக் குளிரக் குடைந்து நீராடாதே \nபள்ளிக் கிடத்தியோ. பாவாய். நீ நன் நாளால் \nகள்ளம் தவிர்ந்து கலந்தேலோர் எம்பாவாய்.",
+          "iast": "puḷḷiṉ vāy kīṇṭāṉaip pollā arakkaṉaik\nkiḷḷik kaḷaintāṉaik kīrtti mai pāṭip pōyp\npiḷḷaikaḷ ellārum pāvaik kaḷampukkār\nveḷḷi eḻuntu viyāḻam uṟaṅkiṟṟu\npuḷḷum cilampiṉa kāṇ pōtarik kaṇṇiṉāy\nkuḷḷak kuḷirak kuṭaintu nīrāṭātē\npaḷḷik kiṭattiyō. pāvāy. nī naṉ nāḷāl\nkaḷḷam tavirntu kalantēlōr empāvāy.",
+          "simple": "pullin vaay keentaanaip pollaa arakkanaik\nkillik kalainthaanaik keerththi mai paatip poyp\npillaikal ellaarum paavaik kalampukkaar\nvelli ezhunthu viyaazham urangkirru\npullum chilampina kaan potharik kanninaay\nkullak kulirak kutainthu neeraataathe\npallik kitaththiyo. paavaay. nee nan naalaal\nkallam thavirnthu kalanthelor empaavaay.",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 14,
+          "tamil": "உங்கள் புழக்கடைத் தோட்டத்து வாவியுள் \nசெங்கழுனீர் வாய் நெகிழ்ந்து ஆம்பல் வாய் கூம்பின காண் \nசெங்கற் பொடிக் கூரை வெண்பல் தவத்தவர் \nதங்கள் திருக்கோயில் சங்கிடுவான் போதன்றார்\nஎங்களை முன்னம் எழுப்புவான் வாய்பேசும்\nநங்காய் எழுந்திராய் நாணாதாய் நாவுடையாய்\nசங்கோடு சக்கரம் ஏந்தும் தடக்கையன் \nபங்கயக் கண்ணானைப் பாடேலோர் எம்பாவாய்.",
+          "iast": "uṅkaḷ puḻakkaṭait tōṭṭattu vāviyuḷ\nceṅkaḻuṉīr vāy nekiḻntu āmpal vāy kūmpiṉa kāṇ\nceṅkaṟ poṭik kūrai veṇpal tavattavar\ntaṅkaḷ tirukkōyil caṅkiṭuvāṉ pōtaṉṟār\neṅkaḷai muṉṉam eḻuppuvāṉ vāypēcum\nnaṅkāy eḻuntirāy nāṇātāy nāvuṭaiyāy\ncaṅkōṭu cakkaram ēntum taṭakkaiyaṉ\npaṅkayak kaṇṇāṉaip pāṭēlōr empāvāy.",
+          "simple": "ungkal puzhakkataith thottaththu vaaviyul\nchengkazhuneer vaay nekizhnthu aampal vaay koompina kaan\nchengkar potik koorai venpal thavaththavar\nthangkal thirukkoyil changkituvaan pothanraar\nengkalai munnam ezhuppuvaan vaaypechum\nnangkaay ezhunthiraay naanaathaay naavutaiyaay\nchangkotu chakkaram enthum thatakkaiyan\npangkayak kannaanaip paatelor empaavaay.",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 15,
+          "tamil": "எல்லே! இளம்கிளியே இன்னம் உறங்குதியோ \nசில்என்று அழையேன்மின் நங்கையீர் போதருகின்றேன் \nவல்லைஉன் கட்டுரைகள் பண்டேஉன் வாய்அறிதும்\nவல்லீர்கள் நீங்களே நானே தான் ஆயிடுக \nஒல்லைநீ போதாய் உனக்கென்ன வேறுடையை \nஎல்லாரும் போந்தாரோ போந்தார்போந்து எண்ணிக்கொள் \nவல் ஆனை கொன்றானை மாற்றாரை மாற்றழிக்க \nவல்லானை மாயனைப் பாடேலோர் எம்பாவாய்",
+          "iast": "ellē! iḷamkiḷiyē iṉṉam uṟaṅkutiyō\ncileṉṟu aḻaiyēṉmiṉ naṅkaiyīr pōtarukiṉṟēṉ\nvallaiuṉ kaṭṭuraikaḷ paṇṭēuṉ vāyaṟitum\nvallīrkaḷ nīṅkaḷē nāṉē tāṉ āyiṭuka\nollainī pōtāy uṉakkeṉṉa vēṟuṭaiyai\nellārum pōntārō pōntārpōntu eṇṇikkoḷ\nval āṉai koṉṟāṉai māṟṟārai māṟṟaḻikka\nvallāṉai māyaṉaip pāṭēlōr empāvāy",
+          "simple": "elle! ilamkiliye innam urangkuthiyo\nchilenru azhaiyenmin nangkaiyeer potharukinren\nvallaiun katturaikal panteun vaayarithum\nvalleerkal neengkale naane thaan aayituka\nollainee pothaay unakkenna verutaiyai\nellaarum ponthaaro ponthaarponthu ennikkol\nval aanai konraanai maarraarai maarrazhikka\nvallaanai maayanaip paatelor empaavaay",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 16,
+          "tamil": "நாயகனாய் நின்ற நந்தகோபனுடைய\nகோயில்காப் பானே! கொடித்தோன்றும் தோரண\nவாயில்காப் பானே! மணிக்கதவம் தாள்திறவாய்;\nஆயர்சிறுமிய ரோமுக்கு அறைபறை\nமாயன் மணிவண்ணன் நென்னலே வாய்நேர்ந்தான்\nதூயோமாய் வந்தோம் துயிலெழப் பாடுவான்;\nவாயால் முன்னமுன்னம் மாற்றாதே அம்மா! நீ\nநேய நிலைக்கதவம் நீக்கேலோ ரெம்பாவாய்.",
+          "iast": "nāyakaṉāy niṉṟa nantakōpaṉuṭaiya\nkōyilkāp pāṉē! koṭittōṉṟum tōraṇa\nvāyilkāp pāṉē! maṇikkatavam tāḷtiṟavāy;\nāyarciṟumiya rōmukku aṟaipaṟai\nmāyaṉ maṇivaṇṇaṉ neṉṉalē vāynērntāṉ\ntūyōmāy vantōm tuyileḻap pāṭuvāṉ;\nvāyāl muṉṉamuṉṉam māṟṟātē ammā! nī\nnēya nilaikkatavam nīkkēlō rempāvāy.",
+          "simple": "naayakanaay ninra nanthakopanutaiya\nkoyilkaap paane! kotiththonrum thorana\nvaayilkaap paane! manikkathavam thaalthiravaay;\naayarchirumiya romukku araiparai\nmaayan manivannan nennale vaaynernthaan\nthooyomaay vanthom thuyilezhap paatuvaan;\nvaayaal munnamunnam maarraathe ammaa! nee\nneya nilaikkathavam neekkelo rempaavaay.",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 17,
+          "tamil": "அம்பரமே! தண்ணீரே! அறஞ்செய்யும் \nஎம்பெருமான்! நந்தகோ பாலா! எழுந்திராய்;\nகொம்பனார்க் கெல்லாம் கொழுந்தே! குலவிளக்கே!\nஎம்பெரு மாட்டி! யசோதாய்! அறிவுறாய்;\nஅம்பரம் ஊடறுத் தோங்கி உலகளந்த\nஉம்பர்கோ மானே! உறங்காது எழுந்திராய்;\nசெம்பொற் கழலடிச் செல்வா! பலதேவா!\nஉம்பியும் நீயும் உறங்கேலோ ரெம்பாவாய்.",
+          "iast": "amparamē! taṇṇīrē! aṟañceyyum\nemperumāṉ! nantakō pālā! eḻuntirāy;\nkompaṉārk kellām koḻuntē! kulaviḷakkē!\nemperu māṭṭi! yacōtāy! aṟivuṟāy;\namparam ūṭaṟut tōṅki ulakaḷanta\numparkō māṉē! uṟaṅkātu eḻuntirāy;\ncempoṟ kaḻalaṭic celvā! palatēvā!\numpiyum nīyum uṟaṅkēlō rempāvāy.",
+          "simple": "amparame! thanneere! aranycheyyum\nemperumaan! nanthako paalaa! ezhunthiraay;\nkompanaark kellaam kozhunthe! kulavilakke!\nemperu maatti! yachothaay! arivuraay;\namparam ootaruth thongki ulakalantha\numparko maane! urangkaathu ezhunthiraay;\nchempor kazhalatich chelvaa! palathevaa!\numpiyum neeyum urangkelo rempaavaay.",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 18,
+          "tamil": "உந்து மதகளிற்றன் ஓடாத தோள்வலியன்\nநந்தகோ பாலன் மருமகளே! நப்பின்னாய்!\nகந்தம் கமழும் குழலீ! கடைதிறவாய்;\nவந்தெங்கும் கோழி அழைத்தனகாண்; மாதவிப்\nபந்தல்மேல் பல்கால் குயிலினங்கள் கூவினகாண்;\nபந்தார் விரலி! உன் மைத்துனன் பேர்பாட,\nசெந்தா மரைக்கையால் சீரார் வளையொலிப்ப\nவந்து திறவாய், மகிழ்ந்தேலோ ரெம்பாவாய்.",
+          "iast": "untu matakaḷiṟṟaṉ ōṭāta tōḷvaliyaṉ\nnantakō pālaṉ marumakaḷē! nappiṉṉāy!\nkantam kamaḻum kuḻalī! kaṭaitiṟavāy;\nvanteṅkum kōḻi aḻaittaṉakāṇ; mātavip\npantalmēl palkāl kuyiliṉaṅkaḷ kūviṉakāṇ;\npantār virali! uṉ maittuṉaṉ pērpāṭa,\ncentā maraikkaiyāl cīrār vaḷaiyolippa\nvantu tiṟavāy, makiḻntēlō rempāvāy.",
+          "simple": "unthu mathakalirran otaatha tholvaliyan\nnanthako paalan marumakale! nappinnaay!\nkantham kamazhum kuzhalee! kataithiravaay;\nvanthengkum kozhi azhaiththanakaan; maathavip\npanthalmel palkaal kuyilinangkal koovinakaan;\npanthaar virali! un maiththunan perpaata,\nchenthaa maraikkaiyaal cheeraar valaiyolippa\nvanthu thiravaay, makizhnthelo rempaavaay.",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 19,
+          "tamil": "குத்துவிளக்கெரியக் கோட்டுக்கால் கட்டில்மேல்\nமெத்தென்ற பஞ்சசயனத்தின் மேலேறிக்\nகொத்தலர் பூங்குழல் நப்பின்னை கொங்கைமேல்\nவைத்துக் கிடந்த மலர்மார்பா! வாய்திறவாய்!\nமைத்தடங் கண்ணினாய்! நீ உன்மணாளனை\nஎத்தனைபோதும் துயிலெழ ஒட்டாய்காண்\nஎத்தனையேலும் பிறிவாற்ற கில்லாயேல்\nதத்துவமன்று தகவேலோ ரெம்பாவாய்!",
+          "iast": "kuttuviḷakkeriyak kōṭṭukkāl kaṭṭilmēl\nmetteṉṟa pañcacayaṉattiṉ mēlēṟik\nkottalar pūṅkuḻal nappiṉṉai koṅkaimēl\nvaittuk kiṭanta malarmārpā! vāytiṟavāy!\nmaittaṭaṅ kaṇṇiṉāy! nī uṉmaṇāḷaṉai\nettaṉaipōtum tuyileḻa oṭṭāykāṇ\nettaṉaiyēlum piṟivāṟṟa killāyēl\ntattuvamaṉṟu takavēlō rempāvāy!",
+          "simple": "kuththuvilakkeriyak kottukkaal kattilmel\nmeththenra panychachayanaththin melerik\nkoththalar poongkuzhal nappinnai kongkaimel\nvaiththuk kitantha malarmaarpaa! vaaythiravaay!\nmaiththatang kanninaay! nee unmanaalanai\neththanaipothum thuyilezha ottaaykaan\neththanaiyelum pirivaarra killaayel\nthaththuvamanru thakavelo rempaavaay!",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 20,
+          "tamil": "முப்பத்து மூவர் அமரர்க்கு முன்சென்று \nகப்பம் தவிர்க்கும் கலியே! துயிலெழாய்;\nசெப்பம் உடையாய்! திறலுடையாய்! செற்றார்க்கு\nவெப்பம் கொடுக்கும் விமலா! துயிலெழாய்;\nசெப்பன்ன மென்முலை செவ்வாய் சிறுமருங்குல்\nநப்பின்னை நங்காய்! திருவே! துயிலெழாய்;\nஉக்கமும் தட்டொளியும் தந்துஉன் மணாளனை\nஇப்போதே எம்மை நீராட்டேலோ ரெம்பாவாய்.",
+          "iast": "muppattu mūvar amararkku muṉceṉṟu\nkappam tavirkkum kaliyē! tuyileḻāy;\nceppam uṭaiyāy! tiṟaluṭaiyāy! ceṟṟārkku\nveppam koṭukkum vimalā! tuyileḻāy;\nceppaṉṉa meṉmulai cevvāy ciṟumaruṅkul\nnappiṉṉai naṅkāy! tiruvē! tuyileḻāy;\nukkamum taṭṭoḷiyum tantuuṉ maṇāḷaṉai\nippōtē emmai nīrāṭṭēlō rempāvāy.",
+          "simple": "muppaththu moovar amararkku munchenru\nkappam thavirkkum kaliye! thuyilezhaay;\ncheppam utaiyaay! thiralutaiyaay! cherraarkku\nveppam kotukkum vimalaa! thuyilezhaay;\ncheppanna menmulai chevvaay chirumarungkul\nnappinnai nangkaay! thiruve! thuyilezhaay;\nukkamum thattoliyum thanthuun manaalanai\nippothe emmai neeraattelo rempaavaay.",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 21,
+          "tamil": "ஏற்ற கலங்கள் எதிர்பொங்கி மீதளிப்ப  \nஏற்றகலங்கள் எதிர்பொங்கி மீதளிப்ப\nமாற்றாதே பால்சொரியும் வள்ளல் பெரும்பசுக்கள்\nஆற்றப் படைத்தான் மகனே! அறிவுறாய்;\nஊற்றமுடையாய்! பெரியாய்! உலகினில்\nதோற்றமாய் நின்ற சுடரே! துயிலெழாய்;\nமாற்றார் உனக்கு வலிதொலைந்து உன்வாசற்கண்\nஆற்றாதுவந்து உன்னடிபணியு மாபோலே,\nபோற்றியாம் வந்தோம் புகழ்ந்தேலோ ரெம்பாவாய்.",
+          "iast": "ēṟṟa kalaṅkaḷ etirpoṅki mītaḷippa\nēṟṟakalaṅkaḷ etirpoṅki mītaḷippa\nmāṟṟātē pālcoriyum vaḷḷal perumpacukkaḷ\nāṟṟap paṭaittāṉ makaṉē! aṟivuṟāy;\nūṟṟamuṭaiyāy! periyāy! ulakiṉil\ntōṟṟamāy niṉṟa cuṭarē! tuyileḻāy;\nmāṟṟār uṉakku valitolaintu uṉvācaṟkaṇ\nāṟṟātuvantu uṉṉaṭipaṇiyu māpōlē,\npōṟṟiyām vantōm pukaḻntēlō rempāvāy.",
+          "simple": "erra kalangkal ethirpongki meethalippa\nerrakalangkal ethirpongki meethalippa\nmaarraathe paalchoriyum vallal perumpachukkal\naarrap pataiththaan makane! arivuraay;\noorramutaiyaay! periyaay! ulakinil\nthorramaay ninra chutare! thuyilezhaay;\nmaarraar unakku valitholainthu unvaacharkan\naarraathuvanthu unnatipaniyu maapole,\nporriyaam vanthom pukazhnthelo rempaavaay.",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 22,
+          "tamil": "அங்கண் மாஞாலத் தரசர் அபிமான\nபங்கமாய் வந்துநின் பள்ளிக்கட் டிற்கீழே\nசங்கமிருப் பார்போல் வந்துதலைப் பெய்தோம்;\nகிங்கிணி வாய்ச் செய்த தாமரைப் பூப்போலே,\nசெங்கண் சிறுச்சிறிதே எம்மேல் விழியாவோ?\nதிங்களும் ஆதித்தியனும் எழுந்தாற் போல்,\nஅங்கணி ரண்டும் கொண்டு எங்கள்மேல் நோக்குதியேல்\nஎங்கள்மேல் சாபம் இழிந்தேலோ ரெம்பாவாய்.",
+          "iast": "aṅkaṇ māñālat taracar apimāṉa\npaṅkamāy vantuniṉ paḷḷikkaṭ ṭiṟkīḻē\ncaṅkamirup pārpōl vantutalaip peytōm;\nkiṅkiṇi vāyc ceyta tāmaraip pūppōlē,\nceṅkaṇ ciṟucciṟitē emmēl viḻiyāvō?\ntiṅkaḷum ātittiyaṉum eḻuntāṟ pōl,\naṅkaṇi raṇṭum koṇṭu eṅkaḷmēl nōkkutiyēl\neṅkaḷmēl cāpam iḻintēlō rempāvāy.",
+          "simple": "angkan maanyaalath tharachar apimaana\npangkamaay vanthunin pallikkat tirkeezhe\nchangkamirup paarpol vanthuthalaip peythom;\nkingkini vaaych cheytha thaamaraip pooppole,\nchengkan chiruchchirithe emmel vizhiyaavo?\nthingkalum aathiththiyanum ezhunthaar pol,\nangkani rantum kontu engkalmel nokkuthiyel\nengkalmel chaapam izhinthelo rempaavaay.",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 23,
+          "tamil": "மாரிமலை முழைஞ்சில் மன்னிக் கிடந்துறங்கும்\nசீரியசிங்கம் அறிவுற்றுத் தீவிழித்து,\nவேரிமயிர் பொங்க எப்பாடும் பேர்ந்துதறி,\nமூரிநிமிர்ந்து முழங்கிப் புறப்பட்டுப்,\nபோதருமா போலேநீ பூவைப்பூவண்ணா! உன்\nகோயில்நின்றும் இங்ஙனே போந்தருளிக் கோப்புடைய\nசீரியசிங் காசனத்திருந்து யாம்வந்த\nகாரியம் ஆராய்ந் தருளேலோ ரெம்பாவாய்.",
+          "iast": "mārimalai muḻaiñcil maṉṉik kiṭantuṟaṅkum\ncīriyaciṅkam aṟivuṟṟut tīviḻittu,\nvērimayir poṅka eppāṭum pērntutaṟi,\nmūrinimirntu muḻaṅkip puṟappaṭṭup,\npōtarumā pōlēnī pūvaippūvaṇṇā! uṉ\nkōyilniṉṟum iṅṅaṉē pōntaruḷik kōppuṭaiya\ncīriyaciṅ kācaṉattiruntu yāmvanta\nkāriyam ārāyn taruḷēlō rempāvāy.",
+          "simple": "maarimalai muzhainychil mannik kitanthurangkum\ncheeriyachingkam arivurruth theevizhiththu,\nverimayir pongka eppaatum pernthuthari,\nmoorinimirnthu muzhangkip purappattup,\npotharumaa polenee poovaippoovannaa! un\nkoyilninrum ingngane pontharulik kopputaiya\ncheeriyaching kaachanaththirunthu yaamvantha\nkaariyam aaraayn tharulelo rempaavaay.",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 24,
+          "tamil": "அன்று இவ்வுலகம் அளந்தாய்! அடிபோற்றி,\nசென்றங்குத் தென்னிலங்கை செற்றாய்! திறல்போற்றி,\nபொன்றச் சகடம் உதைத்தாய்! புகழ்போற்றி,\nகன்று குணிலா எறிந்தாய்! கழல்போற்றி,\nகுன்று குடையா எடுத்தாய்! குணம்போற்றி,\nவென்று பகைகெடுக்கும் நின்கையில் வேல்போற்றி,\nஎன்றென்று உன்சேவகமே ஏத்திப் பறைகொள்வான்\nஇன்றுயாம் வந்தோம், இரங்கேலோ ரெம்பாவாய்.",
+          "iast": "aṉṟu ivvulakam aḷantāy! aṭipōṟṟi,\nceṉṟaṅkut teṉṉilaṅkai ceṟṟāy! tiṟalpōṟṟi,\npoṉṟac cakaṭam utaittāy! pukaḻpōṟṟi,\nkaṉṟu kuṇilā eṟintāy! kaḻalpōṟṟi,\nkuṉṟu kuṭaiyā eṭuttāy! kuṇampōṟṟi,\nveṉṟu pakaikeṭukkum niṉkaiyil vēlpōṟṟi,\neṉṟeṉṟu uṉcēvakamē ēttip paṟaikoḷvāṉ\niṉṟuyām vantōm, iraṅkēlō rempāvāy.",
+          "simple": "anru ivvulakam alanthaay! atiporri,\nchenrangkuth thennilangkai cherraay! thiralporri,\nponrach chakatam uthaiththaay! pukazhporri,\nkanru kunilaa erinthaay! kazhalporri,\nkunru kutaiyaa etuththaay! kunamporri,\nvenru pakaiketukkum ninkaiyil velporri,\nenrenru unchevakame eththip paraikolvaan\ninruyaam vanthom, irangkelo rempaavaay.",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 25,
+          "tamil": "ஒருத்தி மகனாய்ப் பிறந்து ஓரிரவில் \nஒருத்தி மகனாய் ஒளித்து வளர,\nதரிக்கிலா னாகித் தான் தீங்கு நினைந்த\nகருத்தைப் பிழைப்பித்துக் கஞ்சன் வயிற்றில்\nநெருப்பென்ன நின்ற நெடுமாலே! உன்னை\nஅருத்தித்து வந்தோம்; பறைதருதி யாகில்\nதிருத்தக்க செல்வமும் சேவகமும் யாம்பாடி\nவருத்தமுந் தீர்ந்து மகிழ்ந்தேலோ ரெம்பாவாய்.",
+          "iast": "orutti makaṉāyp piṟantu ōriravil\norutti makaṉāy oḷittu vaḷara,\ntarikkilā ṉākit tāṉ tīṅku niṉainta\nkaruttaip piḻaippittuk kañcaṉ vayiṟṟil\nneruppeṉṉa niṉṟa neṭumālē! uṉṉai\naruttittu vantōm; paṟaitaruti yākil\ntiruttakka celvamum cēvakamum yāmpāṭi\nvaruttamun tīrntu makiḻntēlō rempāvāy.",
+          "simple": "oruththi makanaayp piranthu oriravil\noruththi makanaay oliththu valara,\ntharikkilaa naakith thaan theengku ninaintha\nkaruththaip pizhaippiththuk kanychan vayirril\nneruppenna ninra netumaale! unnai\naruththiththu vanthom; paraitharuthi yaakil\nthiruththakka chelvamum chevakamum yaampaati\nvaruththamun theernthu makizhnthelo rempaavaay.",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 26,
+          "tamil": "மாலே! மணிவண்ணா! மார்கழிநீ ராடுவான்\nமேலையார் செய்வனகள் வேண்டுவன கேட்டியேல்\nஞாலத்தை யெல்லாம் நடுங்குமுரல்வன\nபாலன்ன வண்ணத்துள் பாஞ்சசன்னியமே\nபோல்வன சங்கங்கள் போய்ப்பாடுடையனவே,\nசாலப்பெரும் பறையே, பல்லாண் டிசைப்பாரே,\nகோல விளக்கே, கொடியே, விதானமே,\nஆலின் இலையாய்! அருளேலோ ரெம்பாவாய். 26",
+          "iast": "mālē! maṇivaṇṇā! mārkaḻinī rāṭuvāṉ\nmēlaiyār ceyvaṉakaḷ vēṇṭuvaṉa kēṭṭiyēl\nñālattai yellām naṭuṅkumuralvaṉa\npālaṉṉa vaṇṇattuḷ pāñcacaṉṉiyamē\npōlvaṉa caṅkaṅkaḷ pōyppāṭuṭaiyaṉavē,\ncālapperum paṟaiyē, pallāṇ ṭicaippārē,\nkōla viḷakkē, koṭiyē, vitāṉamē,\nāliṉ ilaiyāy! aruḷēlō rempāvāy. 26",
+          "simple": "maale! manivannaa! maarkazhinee raatuvaan\nmelaiyaar cheyvanakal ventuvana kettiyel\nnyaalaththai yellaam natungkumuralvana\npaalanna vannaththul paanychachanniyame\npolvana changkangkal poyppaatutaiyanave,\nchaalapperum paraiye, pallaan tichaippaare,\nkola vilakke, kotiye, vithaaname,\naalin ilaiyaay! arulelo rempaavaay. 26",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 27,
+          "tamil": "கூடாரை வெல்லுஞ்சீர்க் கோவிந்தா! உன்தன்னை\nபாடிப் பறைகொண்டு யாம்பெறும் சம்மானம்;\nநாடு புகழும் பரிசினால் நன்றாக,\nசூடகமே தோள்வளையே தோடே செவிப்பூவே\nபாடகமே யென்றனைய பல்கலனும் யாம் அணிவோம்;\nஆடை உடுப்போம்; அதன்பின்னே பாற்சோறு\nமூடநெய் பெய்து முழங்கை வழிவார\nகூடியிருந்து குளிர்ந்தேலோ ரெம்பாவாய்.",
+          "iast": "kūṭārai velluñcīrk kōvintā! uṉtaṉṉai\npāṭip paṟaikoṇṭu yāmpeṟum cammāṉam;\nnāṭu pukaḻum pariciṉāl naṉṟāka,\ncūṭakamē tōḷvaḷaiyē tōṭē cevippūvē\npāṭakamē yeṉṟaṉaiya palkalaṉum yām aṇivōm;\nāṭai uṭuppōm; ataṉpiṉṉē pāṟcōṟu\nmūṭaney peytu muḻaṅkai vaḻivāra\nkūṭiyiruntu kuḷirntēlō rempāvāy.",
+          "simple": "kootaarai vellunycheerk kovinthaa! unthannai\npaatip paraikontu yaamperum chammaanam;\nnaatu pukazhum parichinaal nanraaka,\nchootakame tholvalaiye thote chevippoove\npaatakame yenranaiya palkalanum yaam anivom;\naatai utuppom; athanpinne paarchoru\nmootaney peythu muzhangkai vazhivaara\nkootiyirunthu kulirnthelo rempaavaay.",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 28,
+          "tamil": "கறவைகள் பின்சென்று கானம் சேர்ந்துண்போம்;\nஅறிவொன்று மில்லாத ஆய்க்குலத்து உன்தன்மைப்\nபிறவிப் பெறுந்தனைப் புண்ணியம் யாம் உடையோம்;\nகுறைவொன்று மில்லாத கோவிந்தா! உன்தன்னோடு\nஉறவேல் நமக்கு இங்கு ஒழிக்க ஒழியாது!\nஅறியாத பிள்ளைகளோம் அன்பினால் உன்தன்னைச்\nசிறுபேர ழைத்தனவும் சீறி யருளாதே,\nஇறைவா, நீ தாராய் பறையேலோ ரெம்பாவாய்.",
+          "iast": "kaṟavaikaḷ piṉceṉṟu kāṉam cērntuṇpōm;\naṟivoṉṟu millāta āykkulattu uṉtaṉmaip\npiṟavip peṟuntaṉaip puṇṇiyam yām uṭaiyōm;\nkuṟaivoṉṟu millāta kōvintā! uṉtaṉṉōṭu\nuṟavēl namakku iṅku oḻikka oḻiyātu!\naṟiyāta piḷḷaikaḷōm aṉpiṉāl uṉtaṉṉaic\nciṟupēra ḻaittaṉavum cīṟi yaruḷātē,\niṟaivā, nī tārāy paṟaiyēlō rempāvāy.",
+          "simple": "karavaikal pinchenru kaanam chernthunpom;\narivonru millaatha aaykkulaththu unthanmaip\npiravip perunthanaip punniyam yaam utaiyom;\nkuraivonru millaatha kovinthaa! unthannotu\nuravel namakku ingku ozhikka ozhiyaathu!\nariyaatha pillaikalom anpinaal unthannaich\nchirupera zhaiththanavum cheeri yarulaathe,\niraivaa, nee thaaraay paraiyelo rempaavaay.",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 29,
+          "tamil": "சிற்றஞ் சிறுகாலே வந்துன்னைச் சேவித்து உன் \nபொற்றாமரை அடியே போற்றும் பொருள் கேளாய் \nபெற்றம் மேய்த்துண்ணும் குலத்தில் பிறந்து நீ \nகுற்றேவல் எங்களைக் கொள்ளாமல் போகாது\nஅறைப் பறை கொள்வான் அன்று  காண் கோவிந்தா\nஎற்றைக்கும் ஏழேழ் பிறவிக்கும் உந்தன்னோடு\nஉற்றோமே ஆவோம் உனக்கேநா மாட்செய்வோம் மற்றைநம் காமங்கள் மாற்றேலோர் எம்பாவாய்!",
+          "iast": "ciṟṟañ ciṟukālē vantuṉṉaic cēvittu uṉ\npoṟṟāmarai aṭiyē pōṟṟum poruḷ kēḷāy\npeṟṟam mēyttuṇṇum kulattil piṟantu nī\nkuṟṟēval eṅkaḷaik koḷḷāmal pōkātu\naṟaip paṟai koḷvāṉ aṉṟu kāṇ kōvintā\neṟṟaikkum ēḻēḻ piṟavikkum untaṉṉōṭu\nuṟṟōmē āvōm uṉakkēnā māṭceyvōm maṟṟainam kāmaṅkaḷ māṟṟēlōr empāvāy!",
+          "simple": "chirrany chirukaale vanthunnaich cheviththu un\nporraamarai atiye porrum porul kelaay\nperram meyththunnum kulaththil piranthu nee\nkurreval engkalaik kollaamal pokaathu\naraip parai kolvaan anru kaan kovinthaa\nerraikkum ezhezh piravikkum unthannotu\nurrome aavom unakkenaa maatcheyvom marrainam kaamangkal maarrelor empaavaay!",
+          "meaning_en": null,
+          "meaning_ta": null
+        },
+        {
+          "num": 30,
+          "tamil": "வங்கக் கடல் கடைந்த மாதவனைக் கேசவனை \nதிங்கள் திருமுகத்துச் சேயிழையார்  சென்றிறைஞ்சி\nஅங்கப்  பறைகொண்ட  வாற்றை அணிபுதுவைப்\nபைங்கமலத்  தண்தெரியல்  பட்டர்பிரான் கோதைசொன்ன \nசங்கத்  தமிழ்மாலை முப்பதும் தப்பாமே\nஇங்கிப் பரிசுரைப்பார் ஈரிரண்டு மால்வரைத்தோள் \nசெங்கண் திருமுகத்துச் செல்வத் திருமாலால்\nஎங்கும் திருவருள் பெற்று   இன்புறுவர்  எம்பாவாய்!",
+          "iast": "vaṅkak kaṭal kaṭainta mātavaṉaik kēcavaṉai\ntiṅkaḷ tirumukattuc cēyiḻaiyār ceṉṟiṟaiñci\naṅkap paṟaikoṇṭa vāṟṟai aṇiputuvaip\npaiṅkamalat taṇteriyal paṭṭarpirāṉ kōtaicoṉṉa\ncaṅkat tamiḻmālai muppatum tappāmē\niṅkip paricuraippār īriraṇṭu mālvaraittōḷ\nceṅkaṇ tirumukattuc celvat tirumālāl\neṅkum tiruvaruḷ peṟṟu iṉpuṟuvar empāvāy!",
+          "simple": "vangkak katal kataintha maathavanaik kechavanai\nthingkal thirumukaththuch cheyizhaiyaar chenrirainychi\nangkap paraikonta vaarrai aniputhuvaip\npaingkamalath thantheriyal pattarpiraan kothaichonna\nchangkath thamizhmaalai muppathum thappaame\ningkip parichuraippaar eerirantu maalvaraiththol\nchengkan thirumukaththuch chelvath thirumaalaal\nengkum thiruvarul perru inpuruvar empaavaay!",
+          "meaning_en": null,
+          "meaning_ta": null
+        }
+      ]
+    }
+  ]
+}

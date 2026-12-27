@@ -4,6 +4,7 @@ use crate::gita::{
 };
 use crate::i18n::Lang;
 use crate::panchang::{fetch_year_moments, MomentsCache};
+use crate::prayers::{fetch_bhajans, fetch_prayers, BhajanTrack, PrayerItem};
 use crate::storage::{load_state, save_state, CityInfo, StoredState};
 use leptos::prelude::*;
 use std::collections::HashSet;
@@ -66,6 +67,14 @@ pub struct AppState {
     pub gita_cache: RwSignal<GitaChapterCache>,
     pub gita_loading_chapters: RwSignal<HashSet<u8>>,
     pub japa_count: RwSignal<u16>,
+    pub japa_rounds: RwSignal<u32>,
+    pub japa_mantra: RwSignal<String>,
+    pub japa_sound: RwSignal<bool>,
+    pub active_prayer_id: RwSignal<String>,
+    pub prayers_data: RwSignal<Option<Vec<PrayerItem>>>,
+    pub prayers_loading: RwSignal<bool>,
+    pub bhajans_data: RwSignal<Option<Vec<BhajanTrack>>>,
+    pub bhajans_loading: RwSignal<bool>,
     pub birth_date: RwSignal<Option<String>>,
     pub birth_time: RwSignal<Option<String>>,
     pub birth_city: RwSignal<Option<CityInfo>>,
@@ -101,7 +110,15 @@ impl AppState {
             gita_chapters_loading: RwSignal::new(false),
             gita_cache: RwSignal::new(GitaChapterCache::new()),
             gita_loading_chapters: RwSignal::new(HashSet::new()),
-            japa_count: RwSignal::new(saved.japa_count),
+            japa_count: RwSignal::new(saved.japa_count.min(108)),
+            japa_rounds: RwSignal::new(saved.japa_rounds),
+            japa_mantra: RwSignal::new(saved.japa_mantra.clone()),
+            japa_sound: RwSignal::new(saved.japa_sound),
+            active_prayer_id: RwSignal::new(saved.active_prayer_id.clone()),
+            prayers_data: RwSignal::new(None),
+            prayers_loading: RwSignal::new(false),
+            bhajans_data: RwSignal::new(None),
+            bhajans_loading: RwSignal::new(false),
             birth_date: RwSignal::new(saved.birth_date.clone()),
             birth_time: RwSignal::new(saved.birth_time.clone()),
             birth_city: RwSignal::new(saved.birth_city.clone()),
@@ -181,6 +198,73 @@ impl AppState {
         });
     }
 
+    pub fn ensure_prayers_loaded(&self) {
+        if self.prayers_data.with_untracked(|p| p.is_some()) || self.prayers_loading.get_untracked() {
+            return;
+        }
+        self.prayers_loading.set(true);
+        let data_sig = self.prayers_data;
+        let load_sig = self.prayers_loading;
+        leptos::task::spawn_local(async move {
+            if let Ok(items) = fetch_prayers().await {
+                data_sig.set(Some(items));
+            }
+            load_sig.set(false);
+        });
+    }
+
+    pub fn ensure_bhajans_loaded(&self) {
+        if self.bhajans_data.with_untracked(|b| b.is_some()) || self.bhajans_loading.get_untracked() {
+            return;
+        }
+        self.bhajans_loading.set(true);
+        let data_sig = self.bhajans_data;
+        let load_sig = self.bhajans_loading;
+        leptos::task::spawn_local(async move {
+            if let Ok(tracks) = fetch_bhajans().await {
+                data_sig.set(Some(tracks));
+            }
+            load_sig.set(false);
+        });
+    }
+
+    pub fn tap_japa_bead(&self) -> bool {
+        let cur = self.japa_count.get_untracked();
+        let next = if cur >= 108 { 1 } else { cur + 1 };
+        let completed = next == 108;
+        self.japa_count.set(next);
+        if completed {
+            self.japa_rounds.update(|r| *r = r.saturating_add(1));
+        }
+        self.persist();
+        completed
+    }
+
+    pub fn undo_japa_bead(&self) {
+        self.japa_count.update(|c| *c = c.saturating_sub(1));
+        self.persist();
+    }
+
+    pub fn reset_japa_round(&self) {
+        self.japa_count.set(0);
+        self.persist();
+    }
+
+    pub fn select_japa_mantra(&self, val: String) {
+        self.japa_mantra.set(val);
+        self.persist();
+    }
+
+    pub fn toggle_japa_sound(&self) {
+        self.japa_sound.update(|s| *s = !*s);
+        self.persist();
+    }
+
+    pub fn set_active_prayer(&self, id: String) {
+        self.active_prayer_id.set(id);
+        self.persist();
+    }
+
     pub fn persist(&self) {
         #[cfg(target_arch = "wasm32")]
         {
@@ -196,6 +280,10 @@ impl AppState {
                 last_gita_chapter: self.last_gita_chapter.get_untracked(),
                 last_gita_verse: self.last_gita_verse.get_untracked(),
                 japa_count: self.japa_count.get_untracked(),
+                japa_rounds: self.japa_rounds.get_untracked(),
+                japa_mantra: self.japa_mantra.get_untracked(),
+                japa_sound: self.japa_sound.get_untracked(),
+                active_prayer_id: self.active_prayer_id.get_untracked(),
                 gita_bookmarks: self.gita_bookmarks.get_untracked(),
                 gita_prefs: self.gita_prefs.get_untracked(),
                 birth_date: self.birth_date.get_untracked(),
@@ -411,5 +499,24 @@ mod tests {
         assert!(!reload_launch.onboarded.get_untracked());
         assert!(!reload_launch.launch_splash.get_untracked());
         assert!(!reload_launch.home_reveal.get_untracked());
+    }
+
+    #[test]
+    fn japa_108_counter_increments_and_completes_mala() {
+        let app = AppState::from_stored(StoredState::default());
+        assert_eq!(app.japa_count.get_untracked(), 0);
+        assert_eq!(app.japa_rounds.get_untracked(), 0);
+        for _ in 0..107 {
+            assert!(!app.tap_japa_bead());
+        }
+        assert_eq!(app.japa_count.get_untracked(), 107);
+        assert!(app.tap_japa_bead());
+        assert_eq!(app.japa_count.get_untracked(), 108);
+        assert_eq!(app.japa_rounds.get_untracked(), 1);
+        // Next tap starts round 2 cleanly at bead 1
+        assert!(!app.tap_japa_bead());
+        assert_eq!(app.japa_count.get_untracked(), 1);
+        app.undo_japa_bead();
+        assert_eq!(app.japa_count.get_untracked(), 0);
     }
 }

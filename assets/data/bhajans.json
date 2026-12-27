@@ -1,0 +1,100 @@
+{
+  "tracks": [
+    {
+      "id": "gayatri-cc0",
+      "title_en": "Gayatri Mantra (Vedic Chant)",
+      "title_ta": "காயத்ரி மந்திரம் (வேத பாராயணம்)",
+      "artist_en": "Wikimedia Commons · Offline-capable stream",
+      "artist_ta": "விக்கிமீடியா · நேரடி ஒலி",
+      "duration": "0:22",
+      "prayer_id": "gayatri",
+      "audio_url": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Gayatri_Mantra_as_it_is_2021_02_13_05_48_%2B.wav",
+      "youtube_id": null,
+      "license": "Free Art License (Wikimedia Commons)"
+    },
+    {
+      "id": "suprabhatam-ms",
+      "title_en": "Sri Venkatesa Suprabhatam",
+      "title_ta": "ஸ்ரீ வெங்கடேச சுப்ரபாதம்",
+      "artist_en": "M. S. Subbulakshmi",
+      "artist_ta": "எம். எஸ். சுப்புலட்சுமி",
+      "duration": "28:15",
+      "prayer_id": null,
+      "audio_url": null,
+      "youtube_id": "R-bwYbOExt8",
+      "license": "Official YouTube Embed (Topic)"
+    },
+    {
+      "id": "sahasranamam-ms",
+      "title_en": "Vishnu Sahasranamam",
+      "title_ta": "விஷ்ணு சஹஸ்ரநாமம்",
+      "artist_en": "M. S. Subbulakshmi",
+      "artist_ta": "எம். எஸ். சுப்புலட்சுமி",
+      "duration": "29:00",
+      "prayer_id": null,
+      "audio_url": null,
+      "youtube_id": "ATflA6WOy0I",
+      "license": "Official YouTube Embed (Topic)"
+    },
+    {
+      "id": "bhaja-govindam-ms",
+      "title_en": "Bhaja Govindam",
+      "title_ta": "பஜ கோவிந்தம்",
+      "artist_en": "M. S. Subbulakshmi",
+      "artist_ta": "எம். எஸ். சுப்புலட்சுமி",
+      "duration": "14:10",
+      "prayer_id": null,
+      "audio_url": null,
+      "youtube_id": "Go-mAJpH6_w",
+      "license": "Official YouTube Embed (Saregama Carnatic)"
+    },
+    {
+      "id": "kurai-ondrum-ms",
+      "title_en": "Kurai Ondrum Illai",
+      "title_ta": "குறை ஒன்றும் இல்லை",
+      "artist_en": "M. S. Subbulakshmi & Radha Viswanathan",
+      "artist_ta": "எம். எஸ். சுப்புலட்சுமி & ராதா விஸ்வநாதன்",
+      "duration": "6:12",
+      "prayer_id": null,
+      "audio_url": null,
+      "youtube_id": "WbrLWbnRBlw",
+      "license": "Official YouTube Embed (Saregama Carnatic)"
+    },
+    {
+      "id": "hanuman-chalisa-ms",
+      "title_en": "Hanuman Chalisa",
+      "title_ta": "ஹனுமான் சாலிசா",
+      "artist_en": "M. S. Subbulakshmi",
+      "artist_ta": "எம். எஸ். சுப்புலட்சுமி",
+      "duration": "9:30",
+      "prayer_id": "hanuman-chalisa",
+      "audio_url": null,
+      "youtube_id": "Ipuh-P9NtuY",
+      "license": "Official YouTube Embed (Topic)"
+    },
+    {
+      "id": "lingashtakam-spb",
+      "title_en": "Lingashtakam Stotram",
+      "title_ta": "லிங்காஷ்டகம்",
+      "artist_en": "S. P. Balasubrahmanyam",
+      "artist_ta": "எஸ். பி. பாலசுப்ரமணியம்",
+      "duration": "6:05",
+      "prayer_id": "lingashtakam",
+      "audio_url": null,
+      "youtube_id": "3G3e1UCK-5w",
+      "license": "Official YouTube Embed (T-Series Bhakti)"
+    },
+    {
+      "id": "kanda-sashti-soolamangalam",
+      "title_en": "Kanda Sashti Kavacham",
+      "title_ta": "கந்த சஷ்டி கவசம்",
+      "artist_en": "Soolamangalam Sisters",
+      "artist_ta": "சூலமங்கலம் சகோதரிகள்",
+      "duration": "23:40",
+      "prayer_id": "kanda-sashti-kavacham",
+      "audio_url": null,
+      "youtube_id": "BRtBAwB3rIw",
+      "license": "Official YouTube Embed (Topic)"
+    }
+  ]
+}

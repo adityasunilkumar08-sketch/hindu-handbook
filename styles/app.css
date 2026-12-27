@@ -237,7 +237,7 @@ input {
   cursor: pointer;
 }
 
-/* 2-option sliding liquid-glass bubble toggle (matching bottom nav) */
+/* 2/3-option sliding liquid-glass bubble toggle (matching bottom nav) */
 .seg-track {
   position: relative;
   display: grid;
@@ -247,6 +247,14 @@ input {
   border-radius: 16px;
   background-color: var(--bg-mist);
   border: 1px solid var(--border-ink);
+}
+
+.seg-track.is-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.seg-track.is-3 .seg-slider {
+  width: calc((100% - 8px) / 3);
 }
 
 .cal-mode-track {
@@ -1904,6 +1912,283 @@ input[type="time"].city-input {
     font-size: 8.5px;
     padding: 1px 1px;
   }
+
+  .seg-track.is-3 .seg-btn {
+    font-size: 13px;
+    padding: 6px 4px;
+  }
+}
+
+/* Step 4: Prayers, 108 Japa Counter & Bhajan Player */
+.prayer-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.prayer-pill {
+  min-height: 48px;
+  height: auto;
+  padding: 8px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--border-ink);
+  background-color: var(--bg-mist);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--leaf);
+  cursor: pointer;
+  text-align: left;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.prayer-pill.is-selected {
+  background-color: var(--sage-soft);
+  border-color: var(--sage);
+  font-weight: 700;
+}
+
+.prayer-head-box {
+  background-color: var(--bg-mist);
+  border: 1px solid var(--border-ink);
+  border-radius: 16px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.prayer-action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: 100%;
+}
+
+.prayer-verse-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.prayer-verse-card {
+  background-color: var(--bg-mist);
+  border: 1px solid var(--border-ink);
+  border-radius: 16px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.prayer-tamil-text {
+  font-size: 19px;
+  line-height: 1.6;
+  white-space: pre-line;
+  color: var(--leaf);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.prayer-translit-text {
+  white-space: pre-line;
+  color: var(--leaf);
+  overflow-wrap: anywhere;
+}
+
+.prayer-meaning-text {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--leaf-muted);
+  overflow-wrap: anywhere;
+}
+
+.prayer-placeholder-note {
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px dashed var(--border-ink);
+  background-color: var(--surface);
+  font-size: 14px;
+  color: var(--leaf-muted);
+  line-height: 1.45;
+}
+
+.japa-center-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+}
+
+.japa-ring-wrap {
+  position: relative;
+  width: 210px;
+  height: 210px;
+  display: grid;
+  place-items: center;
+}
+
+.japa-ring-svg {
+  width: 210px;
+  height: 210px;
+  transform: rotate(-90deg);
+}
+
+.japa-ring-bg {
+  fill: none;
+  stroke: var(--border-ink);
+  stroke-width: 12;
+}
+
+.japa-ring-fg {
+  fill: none;
+  stroke: var(--sage);
+  stroke-width: 12;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 220ms cubic-bezier(0.22, 1, 0.36, 1), stroke 220ms ease;
+}
+
+.japa-ring-fg.is-complete {
+  stroke: var(--turmeric);
+}
+
+.japa-ring-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.japa-count-num {
+  font-size: 46px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--leaf);
+}
+
+.japa-count-sub {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--leaf-muted);
+  margin-top: 4px;
+}
+
+.japa-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.pill-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  border: 1px solid var(--border-ink);
+  background-color: var(--bg-mist);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--leaf);
+}
+
+.japa-tap-btn {
+  width: 100%;
+  min-height: 76px;
+  border-radius: 22px;
+  background-color: var(--sage-soft);
+  border-color: var(--sage);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--leaf);
+  cursor: pointer;
+}
+
+.japa-tap-btn.is-complete {
+  background-color: var(--turmeric-bg);
+  border-color: var(--turmeric);
+}
+
+.japa-controls-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.japa-controls-row .pill-btn {
+  padding: 6px 8px;
+  font-size: 14px;
+  height: auto;
+}
+
+.bhajan-now-card {
+  background-color: var(--bg-mist);
+  border: 1px solid var(--border-ink);
+  border-radius: 16px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.bhajan-audio-el {
+  width: 100%;
+  min-height: 48px;
+  border-radius: 12px;
+}
+
+.bhajan-embed-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border-ink);
+  background-color: #152017;
+}
+
+.bhajan-embed-wrap iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.bhajan-queue-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bhajan-queue-item {
+  width: 100%;
+  min-height: 52px;
+  height: auto;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--border-ink);
+  background-color: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.bhajan-queue-item.is-selected {
+  background-color: var(--sage-soft);
+  border-color: var(--sage);
+  border-width: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {

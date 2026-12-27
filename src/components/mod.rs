@@ -5,6 +5,7 @@ pub mod home;
 pub mod jathagam;
 pub mod lagnam_calc;
 pub mod onboarding;
+pub mod prayers;
 pub mod profile_bar;
 pub mod tabs;
 

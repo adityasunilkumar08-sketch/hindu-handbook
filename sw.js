@@ -1,10 +1,12 @@
-const CACHE_NAME = 'hindu-handbook-shell-v15';
+const CACHE_NAME = 'hindu-handbook-shell-v16';
 
 const APP_SHELL = [
   './',
   './index.html',
   './manifest.webmanifest',
   './assets/data/cities.json',
+  './assets/data/prayers.json',
+  './assets/data/bhajans.json',
   './assets/data/panchang/index.json',
   './assets/data/panchang/moments_2026.json',
   './assets/data/panchang/moments_2027.json',

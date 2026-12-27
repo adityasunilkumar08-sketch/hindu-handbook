@@ -91,6 +91,18 @@ pub fn search_cities(query: &str, limit: usize) -> Vec<CityInfo> {
     prefix
 }
 
+fn default_japa_mantra() -> String {
+    "Om Namah Shivaya".to_string()
+}
+
+fn default_active_prayer_id() -> String {
+    "gayatri".to_string()
+}
+
+fn default_true() -> bool {
+    true
+}
+
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct StoredState {
@@ -105,6 +117,13 @@ pub struct StoredState {
     pub last_gita_chapter: u8,
     pub last_gita_verse: u8,
     pub japa_count: u16,
+    pub japa_rounds: u32,
+    #[serde(default = "default_japa_mantra")]
+    pub japa_mantra: String,
+    #[serde(default = "default_true")]
+    pub japa_sound: bool,
+    #[serde(default = "default_active_prayer_id")]
+    pub active_prayer_id: String,
     pub gita_bookmarks: Vec<GitaBookmark>,
     pub gita_prefs: GitaPrefs,
     pub birth_date: Option<String>,
@@ -126,6 +145,10 @@ impl Default for StoredState {
             last_gita_chapter: 1,
             last_gita_verse: 1,
             japa_count: 0,
+            japa_rounds: 0,
+            japa_mantra: default_japa_mantra(),
+            japa_sound: true,
+            active_prayer_id: default_active_prayer_id(),
             gita_bookmarks: Vec::new(),
             gita_prefs: GitaPrefs::default(),
             birth_date: None,

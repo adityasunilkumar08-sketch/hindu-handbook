@@ -2,7 +2,12 @@
 
 A calm, offline-first Tamil Hindu daily devotional PWA built with Rust, Leptos (CSR), WebAssembly, and Trunk.
 
-## Features (Steps 1 & 2)
+## Features
+
+- **Step 4 — Prayers (`Prayers`, `108 Japa`, `Bhajan Player`)**:
+  - Offline **Mantras & Slokas** (`assets/data/prayers.json`): Gayatri Mantra, Lingashtakam Stotram, Hanuman Chalisa, Ganesha Pancharatnam, Vinayagar Agaval, Kanda Sashti Kavacham, and Thiruppavai with Tamil script and toggleable IAST / Simple English-letter transliteration.
+  - Persistent **108 Japa Counter** with preset & custom mantra selection, mala progress ring turning turmeric on completion at 108, optional soft WebAudio chime + vibration, and completed-round tracking.
+  - **Bhajan Player** (`assets/data/bhajans.json`): Direct Wikimedia Commons open-licensed audio stream (`Gayatri Mantra`) + official `youtube-nocookie.com` embeds for M.S. Subbulakshmi, S.P. Balasubrahmanyam, and Soolamangalam Sisters (audio never downloaded).
 - **Step 1 — Shell & Design**:
   - Centered liquid-glass **Hindu Handbook** / **இந்து கையேடு** intro, personalized handwriting welcome, offline city autofill (`assets/data/cities.json`), 2-tap Home profile bar, Signature Day Band, Settings drawer, and centralized Tamil/English UI (`src/i18n.rs`).
 - **Step 2 — Tamil Calendar & Lagnam**:
