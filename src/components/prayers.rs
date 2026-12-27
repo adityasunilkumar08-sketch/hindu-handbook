@@ -90,7 +90,10 @@ pub fn PrayersSection(
     let tab_anim_seq = RwSignal::new(0u32);
     let bead_pulse_seq = RwSignal::new(0u32);
 
-    let slider_transform = move || format!("translateX({}%)", sub_tab.get().index() * 100);
+    let slider_transform = move || {
+        let idx = sub_tab.get().index();
+        format!("translateX(calc({}% + {}px))", idx * 100, idx * 4)
+    };
 
     let select_sub = move |t: PrayersTab| {
         if sub_tab.get_untracked() != t {

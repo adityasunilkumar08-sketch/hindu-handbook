@@ -58,9 +58,9 @@ pub fn LagnamPicker(on_selected: Callback<Option<String>>) -> impl IntoView {
 
     let slider_transform = move || {
         if calc_mode.get() {
-            "translateX(100%)"
+            "translateX(calc(100% + 4px))"
         } else {
-            "translateX(0%)"
+            "translateX(0px)"
         }
     };
 

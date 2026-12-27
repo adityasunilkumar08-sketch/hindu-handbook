@@ -216,8 +216,8 @@ pub fn GitaReaderView() -> impl IntoView {
                 None => view! { <div></div> }.into_any(),
                 Some(BooksSheet::Contents) => {
                     let slider_tx = move || match contents_tab.get() {
-                        ContentsTab::Chapters => "translateX(0%)",
-                        ContentsTab::Bookmarks => "translateX(100%)",
+                        ContentsTab::Chapters => "translateX(0px)",
+                        ContentsTab::Bookmarks => "translateX(calc(100% + 4px))",
                     };
                     view! {
                         <div class="books-sheet liquid-glass-pill animate-glass-pop">
@@ -392,7 +392,7 @@ pub fn GitaReaderView() -> impl IntoView {
                             // Line Spacing (3-way sliding liquid-glass toggle)
                             <div class="cell-label">{t.gita_spacing_label}</div>
                             <div class="seg-track seg-track-3">
-                                <div class="seg-slider seg-slider-3 liquid-glass-pill" style:transform=move || format!("translateX({}%)", spacing_index(&prefs().line_height) * 100)></div>
+                                <div class="seg-slider seg-slider-3 liquid-glass-pill" style:transform=move || { let i = spacing_index(&prefs().line_height); format!("translateX(calc({}% + {}px))", i * 100, i * 4) }></div>
                                 <button type="button" class=move || if prefs().line_height == "calm" { "seg-btn is-active slide-interactive" } else { "seg-btn slide-interactive" } on:click=move |_| state.update_gita_prefs(|p| p.line_height = "calm".to_string())>{t.gita_spacing_calm}</button>
                                 <button type="button" class=move || if prefs().line_height == "relaxed" { "seg-btn is-active slide-interactive" } else { "seg-btn slide-interactive" } on:click=move |_| state.update_gita_prefs(|p| p.line_height = "relaxed".to_string())>{t.gita_spacing_relaxed}</button>
                                 <button type="button" class=move || if prefs().line_height == "airy" { "seg-btn is-active slide-interactive" } else { "seg-btn slide-interactive" } on:click=move |_| state.update_gita_prefs(|p| p.line_height = "airy".to_string())>{t.gita_spacing_airy}</button>
@@ -401,7 +401,7 @@ pub fn GitaReaderView() -> impl IntoView {
                             // Transliteration (IAST / Simple)
                             <div class="cell-label">{if l == Lang::Ta { "ஒலிபெயர்ப்பு" } else { "Sanskrit Script" }}</div>
                             <div class="seg-track">
-                                <div class="seg-slider liquid-glass-pill" style:transform=move || if prefs().simple_script { "translateX(100%)" } else { "translateX(0%)" }></div>
+                                <div class="seg-slider liquid-glass-pill" style:transform=move || if prefs().simple_script { "translateX(calc(100% + 4px))" } else { "translateX(0px)" }></div>
                                 <button type="button" class=move || if !prefs().simple_script { "seg-btn is-active slide-interactive" } else { "seg-btn slide-interactive" } on:click=move |_| state.update_gita_prefs(|p| p.simple_script = false)>{t.gita_iast_label}</button>
                                 <button type="button" class=move || if prefs().simple_script { "seg-btn is-active slide-interactive" } else { "seg-btn slide-interactive" } on:click=move |_| state.update_gita_prefs(|p| p.simple_script = true)>{t.gita_simple_label}</button>
                             </div>
@@ -409,7 +409,7 @@ pub fn GitaReaderView() -> impl IntoView {
                             // Meaning Language (Both / Tamil / English)
                             <div class="cell-label">{t.gita_meaning_label}</div>
                             <div class="seg-track seg-track-3">
-                                <div class="seg-slider seg-slider-3 liquid-glass-pill" style:transform=move || format!("translateX({}%)", meaning_index(&prefs().meaning_mode) * 100)></div>
+                                <div class="seg-slider seg-slider-3 liquid-glass-pill" style:transform=move || { let i = meaning_index(&prefs().meaning_mode); format!("translateX(calc({}% + {}px))", i * 100, i * 4) }></div>
                                 <button type="button" class=move || if prefs().meaning_mode == "both" { "seg-btn is-active slide-interactive" } else { "seg-btn slide-interactive" } on:click=move |_| state.update_gita_prefs(|p| p.meaning_mode = "both".to_string())>{t.gita_meaning_both}</button>
                                 <button type="button" class=move || if prefs().meaning_mode == "ta" { "seg-btn is-active slide-interactive" } else { "seg-btn slide-interactive" } on:click=move |_| state.update_gita_prefs(|p| p.meaning_mode = "ta".to_string())>{t.gita_meaning_ta}</button>
                                 <button type="button" class=move || if prefs().meaning_mode == "en" { "seg-btn is-active slide-interactive" } else { "seg-btn slide-interactive" } on:click=move |_| state.update_gita_prefs(|p| p.meaning_mode = "en".to_string())>{t.gita_meaning_en}</button>
@@ -418,7 +418,7 @@ pub fn GitaReaderView() -> impl IntoView {
                             // Reading Layout (Single Verse Page / Full Chapter Scroll)
                             <div class="cell-label">{t.gita_layout_label}</div>
                             <div class="seg-track">
-                                <div class="seg-slider liquid-glass-pill" style:transform=move || if prefs().continuous_scroll { "translateX(100%)" } else { "translateX(0%)" }></div>
+                                <div class="seg-slider liquid-glass-pill" style:transform=move || if prefs().continuous_scroll { "translateX(calc(100% + 4px))" } else { "translateX(0px)" }></div>
                                 <button type="button" class=move || if !prefs().continuous_scroll { "seg-btn is-active slide-interactive" } else { "seg-btn slide-interactive" } on:click=move |_| state.update_gita_prefs(|p| p.continuous_scroll = false)>{t.gita_layout_page}</button>
                                 <button type="button" class=move || if prefs().continuous_scroll { "seg-btn is-active slide-interactive" } else { "seg-btn slide-interactive" } on:click=move |_| state.update_gita_prefs(|p| p.continuous_scroll = true)>{t.gita_layout_scroll}</button>
                             </div>

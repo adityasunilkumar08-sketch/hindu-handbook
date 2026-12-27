@@ -13,7 +13,10 @@ pub fn BottomNav() -> impl IntoView {
     let lang = state.lang;
     let active_tab = state.active_tab;
 
-    let slider_transform = move || format!("translateX({}%)", active_tab.get().index() * 100);
+    let slider_transform = move || {
+        let idx = active_tab.get().index();
+        format!("translateX(calc({}% + {}px))", idx * 100, idx * 4)
+    };
 
     let switch_tab = move |tab: Tab| {
         state.home_reveal.set(false);

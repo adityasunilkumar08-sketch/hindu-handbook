@@ -144,8 +144,8 @@ pub fn CalendarView() -> impl IntoView {
     };
 
     let mode_slider_transform = move || match mode.get() {
-        CalMode::Month => "translateX(0%)",
-        CalMode::Day => "translateX(100%)",
+        CalMode::Month => "translateX(0px)",
+        CalMode::Day => "translateX(calc(100% + 4px))",
     };
 
     view! {
