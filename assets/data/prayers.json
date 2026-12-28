@@ -108,14 +108,30 @@
       "id": "hanuman-chalisa",
       "title_en": "Hanuman Chalisa",
       "title_ta": "ஹனுமான் சாலிசா",
-      "tradition_en": "Goswami Tulsidas · 40 Chaupais",
-      "tradition_ta": "துளசிதாசர் · 40 சௌபாய்கள்",
+      "tradition_en": "Goswami Tulsidas · 2 Dohas + 40 Chaupais + Closing Doha",
+      "tradition_ta": "துளசிதாசர் · தோஹா & 40 சௌபாய்கள்",
       "japa_default_name": "Sri Ram Jai Ram Jai Jai Ram",
-      "source_label": "Tulsidas (PD) · github.com/pd2/hanuman-chalisa",
-      "license": "MIT License (english translation & structured data)",
+      "source_label": "Tulsidas (Wikisource PD Dohas) · github.com/pd2/hanuman-chalisa (MIT)",
+      "license": "Public Domain text / MIT data",
       "verses": [
         {
           "num": 1,
+          "tamil": "ஶ்ரீகுரு சரன ஸரோஜ ரஜ நிஜ மனு முகுரு ஸுதாரி\nபரனஊம் ரகுபர பிமல ஜஸு ஜோ தாயகு பல சாரி",
+          "iast": "śrīguru carana saroja raja nija manu mukuru sudhāri\nbaranaūṁ raghubara bimala jasu jo dāyaku phala cāri",
+          "simple": "Shri Guru Charan Saroj Raj, Nij Manu Mukur Sudhaari\nBaranau Raghubar Bimal Jasu, Jo Daayaku Phal Chaari",
+          "meaning_en": "Opening Doha 1 (Tulsidas, Public Domain)",
+          "meaning_ta": null
+        },
+        {
+          "num": 2,
+          "tamil": "புத்திஹீன தனு ஜானிகை ஸுமிரௌம் பவன குமார\nபல புத்தி வித்யா தேஹு மோஹி ஹரஹு கலேஸ விகார",
+          "iast": "buddhihīna tanu jānikai sumirauṁ pavana kumāra\nbala buddhi vidyā dehu mohi harahu kalesa vikāra",
+          "simple": "Budhi Heen Tanu Jaanike, Sumirau Pavan-Kumar\nBal Budhi Vidya Dehu Mohin, Harahu Kales Bikaar",
+          "meaning_en": "Opening Doha 2 (Tulsidas, Public Domain)",
+          "meaning_ta": null
+        },
+        {
+          "num": 3,
           "tamil": "ஜய ஹனுமான ஜ்ஞான குண ஸாகர\nஜய கபீஸ திஹும் லோக உஜாகர",
           "iast": "jaya hanumāna jñāna guṇa sāgara\njaya kapīsa tihuṁ loka ujāgara",
           "simple": "Jai Hanuman Gyaan Gun Sagar\nJai Kapis Teehun Lok Ujagar",
@@ -123,7 +139,7 @@
           "meaning_ta": null
         },
         {
-          "num": 2,
+          "num": 4,
           "tamil": "ராம தூத அதுலித பல தாமா\nஅம்ஜனி-புத்ர பவனஸுத நாமா",
           "iast": "rāma dūta atulita bala dhāmā\naṁjani-putra pavanasuta nāmā",
           "simple": "Ram Doot Atulit Bal Dhama\nAnjani-Putra Pavansut Nama",
@@ -131,7 +147,7 @@
           "meaning_ta": null
         },
         {
-          "num": 3,
+          "num": 5,
           "tamil": "மஹாவீர விக்ரம பஜரம்கீ\nகுமதி நிவார ஸுமதி கே ஸம்கீ",
           "iast": "mahāvīra vikrama bajaraṁgī\nkumati nivāra sumati ke saṁgī",
           "simple": "Mahabir Bikram Bajrangi\nKumati Nivaar Sumati Ke Sangi",
@@ -139,7 +155,7 @@
           "meaning_ta": null
         },
         {
-          "num": 4,
+          "num": 6,
           "tamil": "கம்சன பரன பிராஜ ஸுவேஸா\nகானந குண்டல கும்சித கேஸா",
           "iast": "kaṁcana barana birāja suvesā\nkānana kuṇḍala kuṁcita kesā",
           "simple": "Kanchan Baran Biraaj Subesa\nKaanan Kundal Kunchit Kesa",
@@ -147,7 +163,7 @@
           "meaning_ta": null
         },
         {
-          "num": 5,
+          "num": 7,
           "tamil": "ஹாத வஜ்ர ஔ த்வஜா பிராஜை\nகாம்தே மூம்ஜ ஜனேஊ ஸாஜை",
           "iast": "hātha vajra au dhvajā birājai\nkāṁdhe mūṁja janeū sājai",
           "simple": "Haath Bajra Aau Dhwaja Biraaje\nKaandhe Moonj Janeu Saaje",
@@ -155,7 +171,7 @@
           "meaning_ta": null
         },
         {
-          "num": 6,
+          "num": 8,
           "tamil": "ஶம்கர ஸுவன கேஸரீனந்தன\nதேஜ ப்ரதாப மஹா ஜக வந்தன",
           "iast": "śaṁkara suvana kesarīnandana\nteja pratāpa mahā jaga vandana",
           "simple": "Sankar Suvan Kesarinandan\nTej Prataap Maha Jag bandan",
@@ -163,7 +179,7 @@
           "meaning_ta": null
         },
         {
-          "num": 7,
+          "num": 9,
           "tamil": "வித்யாவான குணீ அதி சாதுர\nராம காஜ கரிபே கோ ஆதுர",
           "iast": "vidyāvāna guṇī ati cātura\nrāma kāja karibe ko ātura",
           "simple": "Bidyabaan Guni Ati Chaatur\nRam Kaaj Karibe Ko Aatur",
@@ -171,7 +187,7 @@
           "meaning_ta": null
         },
         {
-          "num": 8,
+          "num": 10,
           "tamil": "ப்ரபு சரித்ர ஸுனிபே கோ ரஸியா\nராம லகன ஸீதா மன பஸியா",
           "iast": "prabhu caritra sunibe ko rasiyā\nrāma lakhana sītā mana basiyā",
           "simple": "Prabhu Charitra Sunibe Ko Rasiya\nRam Lakhan Sita Man Basiya",
@@ -179,7 +195,7 @@
           "meaning_ta": null
         },
         {
-          "num": 9,
+          "num": 11,
           "tamil": "ஸூக்ஷ்ம ருப தரி ஸியஹிம் திகாவா\nவிகட ருப தரி லம்க ஜராவா",
           "iast": "sūkṣma rupa dhari siyahiṁ dikhāvā\nvikaṭa rupa dhari laṁka jarāvā",
           "simple": "Sukshma Roop Dhari Siyahin Dikhawa\nBikat Roop Dhari Lanka Jarawa",
@@ -187,7 +203,7 @@
           "meaning_ta": null
         },
         {
-          "num": 10,
+          "num": 12,
           "tamil": "பீம ருப தரி அஸுர ஸம்ஹாரே\nராமசந்த்ர கே காஜ ஸம்வாரே",
           "iast": "bhīma rupa dhari asura saṁhāre\nrāmacandra ke kāja saṁvāre",
           "simple": "Bheem Roop Dhari Asur Sanhaare\nRamchandra Ke Kaaj Sanwaare",
@@ -195,7 +211,7 @@
           "meaning_ta": null
         },
         {
-          "num": 11,
+          "num": 13,
           "tamil": "லாய ஸஜீவன லகன ஜியாயே\nஶ்ரீரகுவீர ஹரஷி உர லாயே",
           "iast": "lāya sajīvana lakhana jiyāye\nśrīraghuvīra haraṣi ura lāye",
           "simple": "Laaye Sajivan Lakhan Jiyaaye\nShri Raghubeer Harashi Ur laaye",
@@ -203,7 +219,7 @@
           "meaning_ta": null
         },
         {
-          "num": 12,
+          "num": 14,
           "tamil": "ரகுபதி கீன்ஹீ பஹுத படாஈ\nதும மம ப்ரிய பரதஹி ஸம பாஈ",
           "iast": "raghupati kīnhī bahuta baḍāī\ntuma mama priya bharatahi sama bhāī",
           "simple": "Raghupati Keenhi Bahut Badai\nTum Mum Priy Bharat Hi Sam Bhai",
@@ -211,7 +227,7 @@
           "meaning_ta": null
         },
         {
-          "num": 13,
+          "num": 15,
           "tamil": "ஸஹஸ பதன தும்ஹரோ யஶ காவைம்\nஅஸ கஹி ஶ்ரீ பதி கம்ட லகாவைம்",
           "iast": "sahasa badana tumharo yaśa gāvaiṁ\nasa kahi śrī pati kaṁṭha lagāvaiṁ",
           "simple": "Sahas Badan Tumhro Jas Gaavein\nAs Kahi Shripati Kanth Lagavein",
@@ -219,7 +235,7 @@
           "meaning_ta": null
         },
         {
-          "num": 14,
+          "num": 16,
           "tamil": "ஸனகாதிக ப்ரஹ்மாதி முனீஸா\nநாரத ஸாரத ஸஹித அஹீஸா",
           "iast": "sanakādika brahmādi munīsā\nnārada sārada sahita ahīsā",
           "simple": "Sankadik Bramhadi Munisa\nNarad Sarad Sahit Ahisa",
@@ -227,7 +243,7 @@
           "meaning_ta": null
         },
         {
-          "num": 15,
+          "num": 17,
           "tamil": "ஜம குபேர திகபால ஜஹாம் தே\nகவி கோபித கஹி ஸகே கஹாம் தே",
           "iast": "jama kubera dikapāla jahāṁ te\nkavi kobida kahi sake kahāṁ te",
           "simple": "Jam Kuber Digpaal JahaanTe\nKabi Kobid Kahi Sake KahaanTe",
@@ -235,7 +251,7 @@
           "meaning_ta": null
         },
         {
-          "num": 16,
+          "num": 18,
           "tamil": "தும உபகார ஸுக்ரீவஹிம் கீன்ஹா\nராம மிலாய ராஜ பத தீன்ஹா",
           "iast": "tuma upakāra sugrīvahiṁ kīnhā\nrāma milāya rāja pada dīnhā",
           "simple": "Tum Upkaar Sugreevhin Kinha\nRam Milaaye Raajpad Dinha",
@@ -243,7 +259,7 @@
           "meaning_ta": null
         },
         {
-          "num": 17,
+          "num": 19,
           "tamil": "தும்ஹரோ மந்த்ர விபீஷன மானா\nலம்கேஶ்வர பயே ஸப ஜக ஜானா",
           "iast": "tumharo mantra vibhīṣana mānā\nlaṁkeśvara bhaye saba jaga jānā",
           "simple": "Tumhro Mantra Vibhishan Maana\nLankeswar Bhaye Sab Jag Jana",
@@ -251,7 +267,7 @@
           "meaning_ta": null
         },
         {
-          "num": 18,
+          "num": 20,
           "tamil": "ஜுக ஸஹஸ்ர யோஜன பர பானூ\nலீல்யோ தாஹி மதுர பல ஜானூ",
           "iast": "juga sahasra yojana para bhānū\nlīlyo tāhi madhura phala jānū",
           "simple": "Jug Sahasra Jojan Par Bhaanu\nLilyo Taahi Madhur Phal Jaanu",
@@ -259,7 +275,7 @@
           "meaning_ta": null
         },
         {
-          "num": 19,
+          "num": 21,
           "tamil": "ப்ரபு முத்ரிகா மேலி முக மாஹீம்\nஜலதி லாம்கி கஏ அசரஜ நாஹீம்",
           "iast": "prabhu mudrikā meli mukha māhīṁ\njaladhi lāṁghi gae acaraja nāhīṁ",
           "simple": "Prabhu Mudrika Meli Mukh Maahi\nJaldhi Laanghi Gaye Achraj Naahi",
@@ -267,7 +283,7 @@
           "meaning_ta": null
         },
         {
-          "num": 20,
+          "num": 22,
           "tamil": "துர்கம காஜ ஜகத கே ஜேதே\nஸுகம அனுக்ரஹ தும்ஹரே தேதே",
           "iast": "durgama kāja jagata ke jete\nsugama anugraha tumhare tete",
           "simple": "Durgam Kaaj Jagat Ke Jete\nSugam Anugraha Tumhre Tete",
@@ -275,7 +291,7 @@
           "meaning_ta": null
         },
         {
-          "num": 21,
+          "num": 23,
           "tamil": "ராம துஆரே தும ரகவாரே\nஹோத ந ஆஜ்ஞா பினு பைஸாரே",
           "iast": "rāma duāre tuma rakhavāre\nhota na ājñā binu paisāre",
           "simple": "Ram Dooare Tum Rakhwaare\nHoat Na Aagya Binu Paisare",
@@ -283,7 +299,7 @@
           "meaning_ta": null
         },
         {
-          "num": 22,
+          "num": 24,
           "tamil": "ஸப ஸுக லஹை தும்ஹாரீ ஸரனா\nதும ரக்ஷக காஹூ கோ டரனா",
           "iast": "saba sukha lahai tumhārī saranā\ntuma rakṣaka kāhū ko ḍaranā",
           "simple": "Sab Sukh Lahai Tumhari Sarna\nTum Rakhshak Kaahu Ko Darna",
@@ -291,7 +307,7 @@
           "meaning_ta": null
         },
         {
-          "num": 23,
+          "num": 25,
           "tamil": "ஆபன தேஜ ஸம்ஹாரோ ஆபை\nதீனோம் லோக ஹாம்க தேம் காம்பை",
           "iast": "āpana teja samhāro āpai\ntīnoṁ loka hāṁka teṁ kāṁpai",
           "simple": "Aapan Tej Samharo Aapai\nTeeno Lok Haank Te Kaanpen",
@@ -299,7 +315,7 @@
           "meaning_ta": null
         },
         {
-          "num": 24,
+          "num": 26,
           "tamil": "பூத பிஶாச நிகட நஹிம் ஆவை\nமஹாவீர ஜப நாம ஸுனாவை",
           "iast": "bhūta piśāca nikaṭa nahiṁ āvai\nmahāvīra jaba nāma sunāvai",
           "simple": "Bhoot Pisaach Nikat Nahi Aave\nMahabir Jab Naam Sunave",
@@ -307,7 +323,7 @@
           "meaning_ta": null
         },
         {
-          "num": 25,
+          "num": 27,
           "tamil": "நாஸை ரோக ஹரை ஸப பீரா\nஜபத நிரம்தர ஹனுமத பீரா",
           "iast": "nāsai roga harai saba pīrā\njapata niraṁtara hanumata bīrā",
           "simple": "Naasai Rog Harai Sab Peera\nJapat Nirantar Hanumat Beera",
@@ -315,7 +331,7 @@
           "meaning_ta": null
         },
         {
-          "num": 26,
+          "num": 28,
           "tamil": "ஸம்கட தே ஹனுமான சுடாவை\nமன க்ரம வசன த்யான ஜோ லாவை",
           "iast": "saṁkaṭa te hanumāna chuḍāvai\nmana krama vacana dhyāna jo lāvai",
           "simple": "Sankat Te Hanuman Chhoodave\nMan Krama Bachan Dhyaan Jo Laave",
@@ -323,7 +339,7 @@
           "meaning_ta": null
         },
         {
-          "num": 27,
+          "num": 29,
           "tamil": "ஸப பர ராம தபஸ்வீ ராஜா\nதின கே காஜ ஸகல தும ஸாஜா",
           "iast": "saba para rāma tapasvī rājā\ntina ke kāja sakala tuma sājā",
           "simple": "Sab Par Raam Tapasvi Raja\nTin Ke Kaaj Sakal Tum Saaja",
@@ -331,7 +347,7 @@
           "meaning_ta": null
         },
         {
-          "num": 28,
+          "num": 30,
           "tamil": "ஔர மனோரத ஜோ கோஈ லாவை\nஸோஇ அமித ஜீவன பல பாவை",
           "iast": "aura manoratha jo koī lāvai\nsoi amita jīvana phala pāvai",
           "simple": "Aur Manorath Jo Koi Laave\nSoi Amit Jivan Phal Paave",
@@ -339,7 +355,7 @@
           "meaning_ta": null
         },
         {
-          "num": 29,
+          "num": 31,
           "tamil": "சாரோம் ஜுக பரதாப தும்ஹாரா\nஹை பரஸித்த ஜகத உஜியாரா",
           "iast": "cāroṁ juga paratāpa tumhārā\nhai parasiddha jagata ujiyārā",
           "simple": "Chaaro Jug Partaap Tumhara\nHai Parsiddh Jagat Ujiyara",
@@ -347,7 +363,7 @@
           "meaning_ta": null
         },
         {
-          "num": 30,
+          "num": 32,
           "tamil": "ஸாது ஸந்த கே தும ரகவாரே\nஅஸுர நிகந்தன ராம துலாரே",
           "iast": "sādhu santa ke tuma rakhavāre\nasura nikandana rāma dulāre",
           "simple": "Saadhu Sant Ke Tum Rakhwaare\nAsur Nikandan Ram Dulaare",
@@ -355,7 +371,7 @@
           "meaning_ta": null
         },
         {
-          "num": 31,
+          "num": 33,
           "tamil": "அஷ்ட ஸித்தி நவனிதி கே தாதா\nஅஸ பர தீன ஜானகீ மாதா",
           "iast": "aṣṭa siddhi navanidhi ke dātā\nasa bara dīna jānakī mātā",
           "simple": "Asht Siddhi Nau Nidhi Ke Daata\nAs bar Deen Janki Maata",
@@ -363,7 +379,7 @@
           "meaning_ta": null
         },
         {
-          "num": 32,
+          "num": 34,
           "tamil": "ராம ரஸாயன தும்ஹரே பாஸா\nஸதா ரஹோ ரகுபதி கே தாஸா",
           "iast": "rāma rasāyana tumhare pāsā\nsadā raho raghupati ke dāsā",
           "simple": "Ram Rasayan Tumhre Paasa\nSada Raho Raghupati Ke Daasa",
@@ -371,7 +387,7 @@
           "meaning_ta": null
         },
         {
-          "num": 33,
+          "num": 35,
           "tamil": "தும்ஹரே பஜன ராம கோ பாவை\nஜனம ஜனம கே துக பிஸராவை",
           "iast": "tumhare bhajana rāma ko pāvai\njanama janama ke dukha bisarāvai",
           "simple": "Tumhre Bhajan Ram Ko Paave\nJanam Janam Ke Dukh Bisraave",
@@ -379,7 +395,7 @@
           "meaning_ta": null
         },
         {
-          "num": 34,
+          "num": 36,
           "tamil": "அந்தகால ரகுபர புர ஜாஈ\nஜஹாம் ஜன்ம ஹரி-பக்த கஹாஈ",
           "iast": "antakāla raghubara pura jāī\njahāṁ janma hari-bhakta kahāī",
           "simple": "Antakaal Raghubar Pur Jaayee\nJahan Janam Hari-Bhakt Kahayee",
@@ -387,7 +403,7 @@
           "meaning_ta": null
         },
         {
-          "num": 35,
+          "num": 37,
           "tamil": "ஔர தேவதா சித்த ந தரஈ\nஹனுமத ஸேஈ ஸர்வ ஸுக கரஈ",
           "iast": "aura devatā citta na dharaī\nhanumata seī sarva sukha karaī",
           "simple": "Aur Devta Chitt Na Dharayi\nHanumat Sei Sarb Sukh Karayi",
@@ -395,7 +411,7 @@
           "meaning_ta": null
         },
         {
-          "num": 36,
+          "num": 38,
           "tamil": "ஸம்கட கடை மிடை ஸப பீரா\nஜோ ஸுமிரை ஹனுமத பலபீரா",
           "iast": "saṁkaṭa kaṭai miṭai saba pīrā\njo sumirai hanumata balabīrā",
           "simple": "Sankat Kate Mite Sab Peera\nJo Sumirai Hanumat Balbira",
@@ -403,7 +419,7 @@
           "meaning_ta": null
         },
         {
-          "num": 37,
+          "num": 39,
           "tamil": "ஜய ஜய ஜய ஹனுமான கோஸாஈ\nகிருபா கரஹு குருதேவ கீ நாஈ",
           "iast": "jaya jaya jaya hanumāna gosāī\nkṛpā karahu gurudeva kī nāī",
           "simple": "Jai Jai Jai Hanuman Gosaai\nKripa Karahun Gurudev Ki Naai",
@@ -411,7 +427,7 @@
           "meaning_ta": null
         },
         {
-          "num": 38,
+          "num": 40,
           "tamil": "ஜோ ஶத பார பாட கர கோஈ\nசூடஹிம் பம்தி மஹா ஸுக ஹோஈ",
           "iast": "jo śata bāra pāṭha kara koī\nchūṭahiṁ baṁdi mahā sukha hoī",
           "simple": "Jo Sat Baar Paath Kar Koi\nChhootahin Bandi Maha sukh Hoyi",
@@ -419,7 +435,7 @@
           "meaning_ta": null
         },
         {
-          "num": 39,
+          "num": 41,
           "tamil": "ஜோ யஹ படை ஹனுமான சாலீஸா\nஹோய ஸித்தி ஸாகீ கௌரீஸா",
           "iast": "jo yaha paḍhai hanumāna cālīsā\nhoya siddhi sākhī gaurīsā",
           "simple": "Jo Yeh Padhe Hanuman Chalisa\nHoye Siddhi Saakhi Gaurisa",
@@ -427,11 +443,19 @@
           "meaning_ta": null
         },
         {
-          "num": 40,
+          "num": 42,
           "tamil": "துலஸீதாஸ ஸதா ஹரி சேரா\nகீஜை நாத ஹ்ரதய மஹம் டேரா",
           "iast": "tulasīdāsa sadā hari cerā\nkījai nātha hradaya mahaṁ ḍerā",
           "simple": "Tulsidas Sada Harichera\nKije Naath Hridaya Mahn Dera",
           "meaning_en": "Tulsidas is always a devotee of Hari. O Lord, make my heart your abode.",
+          "meaning_ta": null
+        },
+        {
+          "num": 43,
+          "tamil": "பவனதனய ஸம்கட ஹரன மம்கல மூரதி ரூப\nராம லகன ஸீதா ஸஹித ஹிருதய பஸஹு ஸுர பூப",
+          "iast": "pavanatanaya saṁkaṭa harana maṁgala mūrati rūpa\nrāma lakhana sītā sahita hṛdaya basahu sura bhūpa",
+          "simple": "Pavan Tanay Sankat Haran, Mangal Murti Roop\nRam Lakhan Sita Sahit, Hriday Basahu Sur Bhoop",
+          "meaning_en": "Closing Doha (Tulsidas, Public Domain)",
           "meaning_ta": null
         }
       ]
@@ -1400,8 +1424,8 @@
       "id": "venkatesa-suprabhatam",
       "title_en": "Sri Venkatesa Suprabhatam",
       "title_ta": "ஸ்ரீ வெங்கடேச சுப்ரபாதம்",
-      "tradition_en": "Prativadi Bhayankara Annangacharya",
-      "tradition_ta": "ஸ்ரீ வெங்கடேச சுப்ரபாதம்",
+      "tradition_en": "Prativadi Bhayankara Annangacharya · 29 Verses",
+      "tradition_ta": "ஸ்ரீ வெங்கடேச சுப்ரபாதம் · 29 சுலோகங்கள்",
       "japa_default_name": "Om Namo Venkatesaya",
       "source_label": "sa.wikisource.org (श्रीवेङ्कटेशसुप्रभातम्)",
       "license": "Public Domain",
@@ -1635,22 +1659,6 @@
           "tamil": "இத்தம் விருஷாசலபதேரிஹ ஸுப்ரபாதம்\nயே மானவா: ப்ரதிதினம் படிதும் ப்ரவிருத்தா:\nதேஷாம் ப்ரபாதஸமயே ஸ்மிருதிரங்கபாஜாம்\nப்ரஜ்ஞாம் பரார்தஸுலபாம் பரமாம் ப்ரஸூதே",
           "iast": "itthaṁ vṛṣācalapateriha suprabhātaṁ\nye mānavāḥ pratidinaṁ paṭhituṁ pravṛttāḥ\nteṣāṁ prabhātasamaye smṛtiraṅgabhājāṁ\nprajñāṁ parārthasulabhāṁ paramāṁ prasūte",
           "simple": "ittham vrishaachalapateriha suprabhaatam\nye maanavaah pratidinam pathitum pravrittaah\nteshaam prabhaatasamaye smritirangabhaajaam\nprajnyaam paraarthasulabhaam paramaam prasoote",
-          "meaning_en": null,
-          "meaning_ta": null
-        },
-        {
-          "num": 30,
-          "tamil": "இதி ஶ்ரீவேங்கடேஶ-ஸுப்ரபாதம்",
-          "iast": "iti śrīveṅkaṭeśa-suprabhātam",
-          "simple": "iti shreevenkatesha-suprabhaatam",
-          "meaning_en": null,
-          "meaning_ta": null
-        },
-        {
-          "num": 31,
-          "tamil": "==ஸம்பத்தானுபந்தா:==\n#\n#\n#\n#\n#\n#",
-          "iast": "==sambaddhānubandhāḥ==\n#\n#\n#\n#\n#\n#",
-          "simple": "==sambaddhaanubandhaah==\n#\n#\n#\n#\n#\n#",
           "meaning_en": null,
           "meaning_ta": null
         }

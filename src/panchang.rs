@@ -47,6 +47,19 @@ pub struct BirthLagnamResult {
     pub utc_sec: i64,
 }
 
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct NavagrahaLongitudes {
+    pub sun_deg: f64,
+    pub moon_deg: f64,
+    pub mars_deg: f64,
+    pub mercury_deg: f64,
+    pub jupiter_deg: f64,
+    pub venus_deg: f64,
+    pub saturn_deg: f64,
+    pub rahu_deg: f64,
+    pub ketu_deg: f64,
+}
+
 #[derive(Clone, Debug, PartialEq)]
 pub struct FullJathagamResult {
     pub lagnam: BirthLagnamResult,
@@ -59,6 +72,7 @@ pub struct FullJathagamResult {
     pub tithi_idx: usize,
     pub moon_sidereal_deg: f64,
     pub sun_sidereal_deg: f64,
+    pub planets: NavagrahaLongitudes,
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -1104,15 +1118,94 @@ pub fn sidereal_moon_deg(utc_sec: i64) -> f64 {
     norm360(moon_trop - lahiri_ayanamsa_deg(jd_ut))
 }
 
-/// Calculate full Vedic Jathagam coordinates (Lagnam, Janma Raasi, Nakshatra + Pada, Sun Rasi, Tithi) on device.
+/// NASA JPL Standish (1800–2050 AD) Table 1 J2000 ecliptic Keplerian elements.
+fn jpl_helio_xyz(elems: [f64; 12], t_centuries: f64) -> (f64, f64, f64) {
+    let a = elems[0] + elems[1] * t_centuries;
+    let e = elems[2] + elems[3] * t_centuries;
+    let inc = (elems[4] + elems[5] * t_centuries) * DEG_TO_RAD;
+    let lon_l = norm360(elems[6] + elems[7] * t_centuries);
+    let w_bar = norm360(elems[8] + elems[9] * t_centuries);
+    let node_deg = norm360(elems[10] + elems[11] * t_centuries);
+    let omega = (w_bar - node_deg) * DEG_TO_RAD;
+    let node = node_deg * DEG_TO_RAD;
+
+    let mut mean_anom = (lon_l - w_bar) % 360.0;
+    if mean_anom > 180.0 {
+        mean_anom -= 360.0;
+    } else if mean_anom < -180.0 {
+        mean_anom += 360.0;
+    }
+    let m_rad = mean_anom * DEG_TO_RAD;
+    let mut e_anom = m_rad;
+    for _ in 0..8 {
+        let delta_m = m_rad - (e_anom - e * e_anom.sin());
+        e_anom += delta_m / (1.0 - e * e_anom.cos());
+    }
+
+    let x_orb = a * (e_anom.cos() - e);
+    let y_orb = a * (1.0 - e * e).sqrt() * e_anom.sin();
+
+    let (sw, cw) = omega.sin_cos();
+    let (so, co) = node.sin_cos();
+    let (si, ci) = inc.sin_cos();
+
+    let x = (cw * co - sw * so * ci) * x_orb + (-sw * co - cw * so * ci) * y_orb;
+    let y = (cw * so + sw * co * ci) * x_orb + (-sw * so + cw * co * ci) * y_orb;
+    let z = (sw * si) * x_orb + (cw * si) * y_orb;
+    (x, y, z)
+}
+
+/// Apparent Lahiri sidereal longitudes [0, 360) for all 9 Navagrahas at `utc_sec`.
+pub fn planets_sidereal_deg(utc_sec: i64) -> NavagrahaLongitudes {
+    const LAHIRI_J2000: f64 = 23.8570923;
+    const MERC: [f64; 12] = [0.38709927, 0.00000037, 0.20563593, 0.00001906, 7.00497902, -0.00594749, 252.25032350, 149472.67411175, 77.45779628, 0.16047689, 48.33076593, -0.12534081];
+    const VEN: [f64; 12]  = [0.72333566, 0.00000390, 0.00677672, -0.00004107, 3.39467605, -0.00078890, 181.97909950, 58517.81538729, 131.60246718, 0.00268329, 76.67984255, -0.27769418];
+    const EAR: [f64; 12]  = [1.00000261, 0.00000562, 0.01671123, -0.00004392, -0.00001531, -0.01294668, 100.46457166, 35999.37244981, 102.93768193, 0.32327364, 0.0, 0.0];
+    const MARS: [f64; 12] = [1.52371034, 0.00001847, 0.09339410, 0.00007882, 1.84969142, -0.00813131, -4.55343205, 19140.30268499, -23.94362959, 0.44441088, 49.55953891, -0.29257343];
+    const JUP: [f64; 12]  = [5.20288700, -0.00011607, 0.04838624, -0.00013253, 1.30439695, -0.00183714, 34.39644051, 3034.74612775, 14.72847983, 0.21252668, 100.47390909, 0.20469106];
+    const SAT: [f64; 12]  = [9.53667594, -0.00125060, 0.05386179, -0.00050991, 2.48599187, 0.00193609, 49.95424423, 1222.49362201, 92.59887831, -0.41897216, 113.66242448, -0.28867794];
+
+    let jd_ut = unix_to_jd(utc_sec as f64);
+    let jd_tt = jd_ut + delta_t_sec(jd_ut) / 86400.0;
+    let t_ut = (jd_ut - 2451545.0) / 36525.0;
+    let t_tt = (jd_tt - 2451545.0) / 36525.0;
+
+    let (xe, ye, _) = jpl_helio_xyz(EAR, t_tt);
+    let geocentric_sid = |elems: [f64; 12]| -> f64 {
+        let (xp, yp, _) = jpl_helio_xyz(elems, t_tt);
+        let lon_j2000 = (yp - ye).atan2(xp - xe) * RAD_TO_DEG;
+        norm360(lon_j2000 - LAHIRI_J2000)
+    };
+
+    // Mean Lunar Node (Rahu) minus mean Lahiri ayanamsa (same reference as Swiss Ephemeris MEAN_NODE + SIDM_LAHIRI)
+    let rahu_trop = 125.0445550 - 1934.1361849 * t_ut + 0.0020762 * t_ut * t_ut;
+    let ayan_mean = LAHIRI_J2000 + (5029.0966 * t_ut + 1.11113 * t_ut * t_ut) / 3600.0;
+    let rahu_deg = norm360(rahu_trop - ayan_mean);
+    let ketu_deg = norm360(rahu_deg + 180.0);
+
+    NavagrahaLongitudes {
+        sun_deg: sidereal_sun_deg(utc_sec),
+        moon_deg: sidereal_moon_deg(utc_sec),
+        mars_deg: geocentric_sid(MARS),
+        mercury_deg: geocentric_sid(MERC),
+        jupiter_deg: geocentric_sid(JUP),
+        venus_deg: geocentric_sid(VEN),
+        saturn_deg: geocentric_sid(SAT),
+        rahu_deg,
+        ketu_deg,
+    }
+}
+
+/// Calculate full Vedic Jathagam coordinates (Lagnam, Janma Raasi, Nakshatra + Pada, Sun Rasi, Tithi, Navagrahas) on device.
 pub fn calculate_full_jathagam(
     date: NaiveDate,
     time_opt: Option<NaiveTime>,
     city: &CityInfo,
 ) -> Result<FullJathagamResult, &'static str> {
     let lagnam = calculate_birth_lagnam(date, time_opt, city)?;
-    let moon_sid = sidereal_moon_deg(lagnam.utc_sec);
-    let sun_sid = sidereal_sun_deg(lagnam.utc_sec);
+    let planets = planets_sidereal_deg(lagnam.utc_sec);
+    let moon_sid = planets.moon_deg;
+    let sun_sid = planets.sun_deg;
 
     let raasi_idx = (moon_sid / 30.0).floor() as usize % 12;
     let moon_deg_in_sign = moon_sid % 30.0;
@@ -1135,6 +1228,7 @@ pub fn calculate_full_jathagam(
         tithi_idx,
         moon_sidereal_deg: moon_sid,
         sun_sidereal_deg: sun_sid,
+        planets,
     })
 }
 
@@ -1438,5 +1532,43 @@ mod tests {
         let res = calculate_full_jathagam(d, Some(NaiveTime::from_hms_opt(10, 30, 0).unwrap()), &chennai).unwrap();
         assert_eq!(res.sun_rasi_idx, 0); // Mesha
         assert!((1..=4).contains(&res.pada));
+    }
+
+    #[test]
+    fn navagraha_signs_and_degrees_match_swiss_ephemeris() {
+        // Reference Lahiri sidereal longitudes computed directly via pyswisseph 2.10.03
+        let cases: [(i32, u32, u32, u32, u32, [f64; 9]); 5] = [
+            // (Y, M, D, H, Min, [Sun, Moon, Mars, Merc, Jup, Ven, Sat, Rahu, Ketu])
+            (1985, 6, 15, 4, 30, [60.3718, 23.2623, 70.1725, 69.5360, 293.1458, 14.6462, 209.0756, 22.7506, 202.7506]),
+            (1992, 3, 21, 8, 15, [337.2168, 191.3708, 301.0219, 346.3423, 133.2794, 315.3160, 291.2130, 251.7990, 71.7990]),
+            (2000, 1, 1, 12, 0, [256.5157, 199.4706, 304.1101, 248.0361, 1.3998, 217.7126, 16.5424, 101.1874, 281.1874]),
+            (2010, 11, 5, 21, 30, [199.3477, 195.2272, 222.1962, 211.3166, 329.7641, 187.0132, 168.0163, 251.2651, 71.2651]),
+            (2026, 12, 27, 18, 0, [251.7526, 123.2505, 135.0502, 248.8954, 122.4354, 205.0748, 343.9503, 298.8320, 118.8320]),
+        ];
+
+        for (y, m, d, hh, mm, expected) in cases {
+            let utc_sec = chrono::TimeZone::from_utc_datetime(
+                &Utc,
+                &NaiveDate::from_ymd_opt(y, m, d).unwrap().and_hms_opt(hh, mm, 0).unwrap(),
+            )
+            .timestamp();
+            let got = planets_sidereal_deg(utc_sec);
+            let actual = [
+                got.sun_deg,
+                got.moon_deg,
+                got.mars_deg,
+                got.mercury_deg,
+                got.jupiter_deg,
+                got.venus_deg,
+                got.saturn_deg,
+                got.rahu_deg,
+                got.ketu_deg,
+            ];
+            for (idx, (&a, &e)) in actual.iter().zip(expected.iter()).enumerate() {
+                let diff = (a - e).abs().min(360.0 - (a - e).abs());
+                assert!(diff < 0.35, "Date {y}-{m}-{d} planet #{idx}: got {a}, expected {e}, diff {diff}");
+                assert_eq!((a / 30.0).floor() as usize, (e / 30.0).floor() as usize, "Sign mismatch on planet #{idx}");
+            }
+        }
     }
 }

@@ -11,7 +11,33 @@
       "prayer_id": "gayatri",
       "audio_url": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Gayatri_Mantra_as_it_is_2021_02_13_05_48_%2B.wav",
       "youtube_id": null,
-      "license": "Free Art License (Wikimedia Commons)"
+      "license": "Free Art License (Wikimedia Commons)",
+      "cues": [
+        {
+          "v": 1,
+          "line": 0,
+          "start": 0,
+          "end": 5
+        },
+        {
+          "v": 1,
+          "line": 1,
+          "start": 5.5,
+          "end": 10.5
+        },
+        {
+          "v": 1,
+          "line": 2,
+          "start": 11.5,
+          "end": 16
+        },
+        {
+          "v": 1,
+          "line": 3,
+          "start": 17,
+          "end": 22
+        }
+      ]
     },
     {
       "id": "suprabhatam-ms",
@@ -19,12 +45,159 @@
       "title_ta": "ஸ்ரீ வெங்கடேச சுப்ரபாதம்",
       "artist_en": "M. S. Subbulakshmi",
       "artist_ta": "எம். எஸ். சுப்புலட்சுமி",
-      "duration": "28:15",
-      "duration_sec": 1695,
+      "duration": "20:29",
+      "duration_sec": 1229,
       "prayer_id": "venkatesa-suprabhatam",
       "audio_url": null,
       "youtube_id": "R-bwYbOExt8",
-      "license": "Official YouTube Embed (Topic)"
+      "license": "Official YouTube Embed (Topic)",
+      "cues": [
+        {
+          "v": 1,
+          "start": 0,
+          "end": 12.95
+        },
+        {
+          "v": 2,
+          "start": 12.95,
+          "end": 25.9
+        },
+        {
+          "v": 3,
+          "start": 25.9,
+          "end": 45.82
+        },
+        {
+          "v": 4,
+          "start": 45.82,
+          "end": 64.6
+        },
+        {
+          "v": 5,
+          "start": 64.6,
+          "end": 84.67
+        },
+        {
+          "v": 6,
+          "start": 84.67,
+          "end": 105.87
+        },
+        {
+          "v": 7,
+          "start": 105.87,
+          "end": 126.22
+        },
+        {
+          "v": 8,
+          "start": 126.22,
+          "end": 147.14
+        },
+        {
+          "v": 9,
+          "start": 147.14,
+          "end": 167.49
+        },
+        {
+          "v": 10,
+          "start": 167.49,
+          "end": 188.55
+        },
+        {
+          "v": 11,
+          "start": 188.55,
+          "end": 209.47
+        },
+        {
+          "v": 12,
+          "start": 209.47,
+          "end": 230.53
+        },
+        {
+          "v": 13,
+          "start": 230.53,
+          "end": 250.88
+        },
+        {
+          "v": 14,
+          "start": 250.88,
+          "end": 272.08
+        },
+        {
+          "v": 15,
+          "start": 272.08,
+          "end": 293.14
+        },
+        {
+          "v": 16,
+          "start": 293.14,
+          "end": 313.92
+        },
+        {
+          "v": 17,
+          "start": 313.92,
+          "end": 334.12
+        },
+        {
+          "v": 18,
+          "start": 334.12,
+          "end": 355.04
+        },
+        {
+          "v": 19,
+          "start": 355.04,
+          "end": 375.96
+        },
+        {
+          "v": 20,
+          "start": 375.96,
+          "end": 396.88
+        },
+        {
+          "v": 21,
+          "start": 396.88,
+          "end": 416.8
+        },
+        {
+          "v": 22,
+          "start": 416.8,
+          "end": 436.86
+        },
+        {
+          "v": 23,
+          "start": 436.86,
+          "end": 456.93
+        },
+        {
+          "v": 24,
+          "start": 456.93,
+          "end": 477.42
+        },
+        {
+          "v": 25,
+          "start": 477.42,
+          "end": 499.9
+        },
+        {
+          "v": 26,
+          "start": 499.9,
+          "end": 521.25
+        },
+        {
+          "v": 27,
+          "start": 521.25,
+          "end": 542.59
+        },
+        {
+          "v": 28,
+          "start": 542.59,
+          "end": 562.94
+        },
+        {
+          "v": 29,
+          "start": 562.94,
+          "end": 585
+        }
+      ]
     },
     {
       "id": "sahasranamam-ms",
@@ -32,8 +205,8 @@
       "title_ta": "விஷ்ணு சஹஸ்ரநாமம்",
       "artist_en": "M. S. Subbulakshmi",
       "artist_ta": "எம். எஸ். சுப்புலட்சுமி",
-      "duration": "29:00",
-      "duration_sec": 1740,
+      "duration": "29:46",
+      "duration_sec": 1786,
       "prayer_id": null,
       "audio_url": null,
       "youtube_id": "ATflA6WOy0I",
@@ -45,12 +218,64 @@
       "title_ta": "பஜ கோவிந்தம்",
       "artist_en": "M. S. Subbulakshmi",
       "artist_ta": "எம். எஸ். சுப்புலட்சுமி",
-      "duration": "14:10",
-      "duration_sec": 850,
+      "duration": "11:00",
+      "duration_sec": 660,
       "prayer_id": "bhaja-govindam",
       "audio_url": null,
       "youtube_id": "Go-mAJpH6_w",
-      "license": "Official YouTube Embed (Saregama Carnatic)"
+      "license": "Official YouTube Embed (Saregama Carnatic)",
+      "cues": [
+        {
+          "v": 1,
+          "start": 27,
+          "end": 96
+        },
+        {
+          "v": 2,
+          "start": 96,
+          "end": 154
+        },
+        {
+          "v": 5,
+          "start": 154,
+          "end": 219
+        },
+        {
+          "v": 11,
+          "start": 219,
+          "end": 284
+        },
+        {
+          "v": 19,
+          "start": 284,
+          "end": 346.55
+        },
+        {
+          "v": 21,
+          "start": 346.55,
+          "end": 405.39
+        },
+        {
+          "v": 22,
+          "start": 405.39,
+          "end": 465.3
+        },
+        {
+          "v": 28,
+          "start": 465.3,
+          "end": 522.02
+        },
+        {
+          "v": 30,
+          "start": 522.02,
+          "end": 581.39
+        },
+        {
+          "v": 32,
+          "start": 581.39,
+          "end": 645
+        }
+      ]
     },
     {
       "id": "kurai-ondrum-ms",
@@ -58,8 +283,8 @@
       "title_ta": "குறை ஒன்றும் இல்லை",
       "artist_en": "M. S. Subbulakshmi & Radha Viswanathan",
       "artist_ta": "எம். எஸ். சுப்புலட்சுமி & ராதா விஸ்வநாதன்",
-      "duration": "6:12",
-      "duration_sec": 372,
+      "duration": "4:05",
+      "duration_sec": 245,
       "prayer_id": null,
       "audio_url": null,
       "youtube_id": "WbrLWbnRBlw",
@@ -71,12 +296,229 @@
       "title_ta": "ஹனுமான் சாலிசா",
       "artist_en": "M. S. Subbulakshmi",
       "artist_ta": "எம். எஸ். சுப்புலட்சுமி",
-      "duration": "9:30",
-      "duration_sec": 570,
+      "duration": "9:59",
+      "duration_sec": 599,
       "prayer_id": "hanuman-chalisa",
       "audio_url": null,
       "youtube_id": "Ipuh-P9NtuY",
-      "license": "Official YouTube Embed (Topic)"
+      "license": "Official YouTube Embed (Topic)",
+      "cues": [
+        {
+          "v": 1,
+          "start": 8,
+          "end": 36
+        },
+        {
+          "v": 2,
+          "start": 36,
+          "end": 64
+        },
+        {
+          "v": 3,
+          "start": 64,
+          "end": 77.53
+        },
+        {
+          "v": 4,
+          "start": 77.53,
+          "end": 89.96
+        },
+        {
+          "v": 5,
+          "start": 89.96,
+          "end": 102.18
+        },
+        {
+          "v": 6,
+          "start": 102.18,
+          "end": 114.4
+        },
+        {
+          "v": 7,
+          "start": 114.4,
+          "end": 126.18
+        },
+        {
+          "v": 8,
+          "start": 126.18,
+          "end": 139.05
+        },
+        {
+          "v": 9,
+          "start": 139.05,
+          "end": 150.18
+        },
+        {
+          "v": 10,
+          "start": 150.18,
+          "end": 163.49
+        },
+        {
+          "v": 11,
+          "start": 163.49,
+          "end": 177.45
+        },
+        {
+          "v": 12,
+          "start": 177.45,
+          "end": 189.89
+        },
+        {
+          "v": 13,
+          "start": 189.89,
+          "end": 202.33
+        },
+        {
+          "v": 14,
+          "start": 202.33,
+          "end": 216.29
+        },
+        {
+          "v": 15,
+          "start": 216.29,
+          "end": 230.91
+        },
+        {
+          "v": 16,
+          "start": 230.91,
+          "end": 242.47
+        },
+        {
+          "v": 17,
+          "start": 242.47,
+          "end": 255.56
+        },
+        {
+          "v": 18,
+          "start": 255.56,
+          "end": 268
+        },
+        {
+          "v": 19,
+          "start": 268,
+          "end": 281.31
+        },
+        {
+          "v": 20,
+          "start": 281.31,
+          "end": 294.4
+        },
+        {
+          "v": 21,
+          "start": 294.4,
+          "end": 308.36
+        },
+        {
+          "v": 22,
+          "start": 308.36,
+          "end": 320.58
+        },
+        {
+          "v": 23,
+          "start": 320.58,
+          "end": 331.71
+        },
+        {
+          "v": 24,
+          "start": 331.71,
+          "end": 344.58
+        },
+        {
+          "v": 25,
+          "start": 344.58,
+          "end": 355.71
+        },
+        {
+          "v": 26,
+          "start": 355.71,
+          "end": 368.15
+        },
+        {
+          "v": 27,
+          "start": 368.15,
+          "end": 380.58
+        },
+        {
+          "v": 28,
+          "start": 380.58,
+          "end": 394.11
+        },
+        {
+          "v": 29,
+          "start": 394.11,
+          "end": 406.55
+        },
+        {
+          "v": 30,
+          "start": 406.55,
+          "end": 418.76
+        },
+        {
+          "v": 31,
+          "start": 418.76,
+          "end": 431.2
+        },
+        {
+          "v": 32,
+          "start": 431.2,
+          "end": 443.64
+        },
+        {
+          "v": 33,
+          "start": 443.64,
+          "end": 455.64
+        },
+        {
+          "v": 34,
+          "start": 455.64,
+          "end": 467.42
+        },
+        {
+          "v": 35,
+          "start": 467.42,
+          "end": 480.95
+        },
+        {
+          "v": 36,
+          "start": 480.95,
+          "end": 493.38
+        },
+        {
+          "v": 37,
+          "start": 493.38,
+          "end": 506.04
+        },
+        {
+          "v": 38,
+          "start": 506.04,
+          "end": 518.69
+        },
+        {
+          "v": 39,
+          "start": 518.69,
+          "end": 531.13
+        },
+        {
+          "v": 40,
+          "start": 531.13,
+          "end": 543.56
+        },
+        {
+          "v": 41,
+          "start": 543.56,
+          "end": 555.78
+        },
+        {
+          "v": 42,
+          "start": 555.78,
+          "end": 568
+        },
+        {
+          "v": 43,
+          "start": 568,
+          "end": 593
+        }
+      ]
     },
     {
       "id": "lingashtakam-spb",
@@ -84,12 +526,59 @@
       "title_ta": "லிங்காஷ்டகம்",
       "artist_en": "S. P. Balasubrahmanyam",
       "artist_ta": "எஸ். பி. பாலசுப்ரமணியம்",
-      "duration": "6:05",
-      "duration_sec": 365,
+      "duration": "3:33",
+      "duration_sec": 213,
       "prayer_id": "lingashtakam",
       "audio_url": null,
       "youtube_id": "3G3e1UCK-5w",
-      "license": "Official YouTube Embed (T-Series Bhakti)"
+      "license": "Official YouTube Embed (T-Series Bhakti)",
+      "cues": [
+        {
+          "v": 1,
+          "start": 10,
+          "end": 29
+        },
+        {
+          "v": 2,
+          "start": 29,
+          "end": 56
+        },
+        {
+          "v": 3,
+          "start": 56,
+          "end": 73
+        },
+        {
+          "v": 4,
+          "start": 73,
+          "end": 95
+        },
+        {
+          "v": 5,
+          "start": 95,
+          "end": 122
+        },
+        {
+          "v": 6,
+          "start": 122,
+          "end": 139
+        },
+        {
+          "v": 7,
+          "start": 139,
+          "end": 160
+        },
+        {
+          "v": 8,
+          "start": 160,
+          "end": 180
+        },
+        {
+          "v": 9,
+          "start": 180,
+          "end": 196
+        }
+      ]
     },
     {
       "id": "kanda-sashti-soolamangalam",
@@ -97,12 +586,324 @@
       "title_ta": "கந்த சஷ்டி கவசம்",
       "artist_en": "Soolamangalam Sisters",
       "artist_ta": "சூலமங்கலம் சகோதரிகள்",
-      "duration": "23:40",
-      "duration_sec": 1420,
+      "duration": "20:24",
+      "duration_sec": 1224,
       "prayer_id": "kanda-sashti-kavacham",
       "audio_url": null,
       "youtube_id": "BRtBAwB3rIw",
-      "license": "Official YouTube Embed (Topic)"
+      "license": "Official YouTube Embed (Topic)",
+      "cues": [
+        {
+          "v": 1,
+          "start": 15,
+          "end": 37.55
+        },
+        {
+          "v": 2,
+          "start": 37.55,
+          "end": 45.85
+        },
+        {
+          "v": 3,
+          "start": 45.85,
+          "end": 47.42
+        },
+        {
+          "v": 4,
+          "start": 47.42,
+          "end": 66.37
+        },
+        {
+          "v": 5,
+          "start": 66.37,
+          "end": 86.73
+        },
+        {
+          "v": 6,
+          "start": 86.73,
+          "end": 105.53
+        },
+        {
+          "v": 7,
+          "start": 105.53,
+          "end": 125.42
+        },
+        {
+          "v": 8,
+          "start": 125.42,
+          "end": 146.25
+        },
+        {
+          "v": 9,
+          "start": 146.25,
+          "end": 164.26
+        },
+        {
+          "v": 10,
+          "start": 164.26,
+          "end": 184.15
+        },
+        {
+          "v": 11,
+          "start": 184.15,
+          "end": 204.35
+        },
+        {
+          "v": 12,
+          "start": 204.35,
+          "end": 223.77
+        },
+        {
+          "v": 13,
+          "start": 223.77,
+          "end": 243.66
+        },
+        {
+          "v": 14,
+          "start": 243.66,
+          "end": 263.87
+        },
+        {
+          "v": 15,
+          "start": 263.87,
+          "end": 285.01
+        },
+        {
+          "v": 16,
+          "start": 285.01,
+          "end": 306.15
+        },
+        {
+          "v": 17,
+          "start": 306.15,
+          "end": 324.79
+        },
+        {
+          "v": 18,
+          "start": 324.79,
+          "end": 342.18
+        },
+        {
+          "v": 19,
+          "start": 342.18,
+          "end": 361.44
+        },
+        {
+          "v": 20,
+          "start": 361.44,
+          "end": 381.8
+        },
+        {
+          "v": 21,
+          "start": 381.8,
+          "end": 400.13
+        },
+        {
+          "v": 22,
+          "start": 400.13,
+          "end": 418.61
+        },
+        {
+          "v": 23,
+          "start": 418.61,
+          "end": 437.87
+        },
+        {
+          "v": 24,
+          "start": 437.87,
+          "end": 457.13
+        },
+        {
+          "v": 25,
+          "start": 457.13,
+          "end": 471.54
+        },
+        {
+          "v": 26,
+          "start": 471.54,
+          "end": 486.58
+        },
+        {
+          "v": 27,
+          "start": 486.58,
+          "end": 509.91
+        },
+        {
+          "v": 28,
+          "start": 509.91,
+          "end": 534.5
+        },
+        {
+          "v": 29,
+          "start": 534.5,
+          "end": 556.9
+        },
+        {
+          "v": 30,
+          "start": 556.9,
+          "end": 581.18
+        },
+        {
+          "v": 31,
+          "start": 581.18,
+          "end": 608.58
+        },
+        {
+          "v": 32,
+          "start": 608.58,
+          "end": 629.26
+        },
+        {
+          "v": 33,
+          "start": 629.26,
+          "end": 649.15
+        },
+        {
+          "v": 34,
+          "start": 649.15,
+          "end": 669.04
+        },
+        {
+          "v": 35,
+          "start": 669.04,
+          "end": 689.71
+        },
+        {
+          "v": 36,
+          "start": 689.71,
+          "end": 707.72
+        },
+        {
+          "v": 37,
+          "start": 707.72,
+          "end": 725.42
+        },
+        {
+          "v": 38,
+          "start": 725.42,
+          "end": 744.22
+        },
+        {
+          "v": 39,
+          "start": 744.22,
+          "end": 763.64
+        },
+        {
+          "v": 40,
+          "start": 763.64,
+          "end": 783.68
+        },
+        {
+          "v": 41,
+          "start": 783.68,
+          "end": 803.73
+        },
+        {
+          "v": 42,
+          "start": 803.73,
+          "end": 821.59
+        },
+        {
+          "v": 43,
+          "start": 821.59,
+          "end": 841.32
+        },
+        {
+          "v": 44,
+          "start": 841.32,
+          "end": 860.9
+        },
+        {
+          "v": 45,
+          "start": 860.9,
+          "end": 881.73
+        },
+        {
+          "v": 46,
+          "start": 881.73,
+          "end": 900.52
+        },
+        {
+          "v": 47,
+          "start": 900.52,
+          "end": 919.94
+        },
+        {
+          "v": 48,
+          "start": 919.94,
+          "end": 937.64
+        },
+        {
+          "v": 49,
+          "start": 937.64,
+          "end": 956.12
+        },
+        {
+          "v": 50,
+          "start": 956.12,
+          "end": 974.13
+        },
+        {
+          "v": 51,
+          "start": 974.13,
+          "end": 994.18
+        },
+        {
+          "v": 52,
+          "start": 994.18,
+          "end": 1015.32
+        },
+        {
+          "v": 53,
+          "start": 1015.32,
+          "end": 1034.43
+        },
+        {
+          "v": 54,
+          "start": 1034.43,
+          "end": 1058.08
+        },
+        {
+          "v": 55,
+          "start": 1058.08,
+          "end": 1073.9
+        },
+        {
+          "v": 56,
+          "start": 1073.9,
+          "end": 1093.48
+        },
+        {
+          "v": 57,
+          "start": 1093.48,
+          "end": 1112.74
+        },
+        {
+          "v": 58,
+          "start": 1112.74,
+          "end": 1137.49
+        },
+        {
+          "v": 59,
+          "start": 1137.49,
+          "end": 1152.68
+        },
+        {
+          "v": 60,
+          "start": 1152.68,
+          "end": 1171.32
+        },
+        {
+          "v": 61,
+          "start": 1171.32,
+          "end": 1189.17
+        },
+        {
+          "v": 62,
+          "start": 1189.17,
+          "end": 1210
+        }
+      ]
     }
   ]
 }

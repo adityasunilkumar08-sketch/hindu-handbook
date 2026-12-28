@@ -2053,6 +2053,42 @@ input[type="time"].city-input {
   font-weight: 700;
 }
 
+.prayer-util-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.prayer-primary-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  width: 100%;
+}
+
+.prayer-primary-actions.is-two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.prayer-cta-btn {
+  width: 100%;
+  min-height: 48px;
+  height: auto;
+  padding: 10px 10px;
+  font-size: 14px;
+  line-height: 1.25;
+  text-align: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.prayer-cta-btn.is-accent {
+  background-color: var(--sage-soft);
+  border-color: var(--sage);
+}
+
 .prayer-action-row {
   display: flex;
   flex-wrap: wrap;
@@ -2414,6 +2450,145 @@ input[type="time"].city-input {
   background-color: var(--sage-soft);
   border-color: var(--sage);
   border-width: 2px;
+}
+
+/* 13-Square South Indian Rasi Chart (Rasi Kattam) */
+.rasi-chart-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rasi-chart-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(4, minmax(74px, auto));
+  border: 1.5px solid var(--sage);
+  border-radius: 14px;
+  overflow: hidden;
+  background-color: var(--surface);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.rasi-cell {
+  border: 0.75px solid var(--border-ink);
+  padding: 5px 4px 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  min-height: 74px;
+  position: relative;
+  background-color: var(--surface);
+  overflow: hidden;
+}
+
+.rasi-cell.is-lagnam {
+  background: linear-gradient(135deg, rgba(200, 145, 46, 0.16) 0%, rgba(156, 175, 136, 0.14) 55%, var(--surface) 100%);
+}
+
+.rasi-cell.is-lagnam::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 14px;
+  height: 14px;
+  border-right: 1.5px solid var(--turmeric);
+  transform: rotate(-45deg) translate(-3px, -5px);
+  transform-origin: top left;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.rasi-sign-tag {
+  font-size: 10px;
+  line-height: 1.15;
+  font-weight: 600;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rasi-planet-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  align-items: flex-start;
+  align-content: flex-start;
+}
+
+.rasi-planet-pill {
+  font-size: 11px;
+  line-height: 1.2;
+  font-weight: 700;
+  padding: 2px 5px;
+  border-radius: 6px;
+  background-color: var(--sage-soft);
+  color: var(--ink);
+  border: 1px solid rgba(126, 148, 107, 0.35);
+}
+
+.rasi-planet-pill.is-lagnam {
+  background-color: rgba(200, 145, 46, 0.18);
+  border-color: var(--turmeric);
+  color: var(--ink);
+}
+
+.rasi-planet-pill.is-moon {
+  background-color: rgba(156, 175, 136, 0.34);
+  border-color: var(--sage);
+}
+
+.rasi-planet-pill.is-sun {
+  background-color: rgba(200, 145, 46, 0.12);
+  border-color: rgba(200, 145, 46, 0.55);
+}
+
+.rasi-cell-center {
+  grid-column: 2 / 4;
+  grid-row: 2 / 4;
+  border: 0.75px solid var(--border-ink);
+  background: radial-gradient(circle at 50% 35%, rgba(156, 175, 136, 0.22), rgba(156, 175, 136, 0.08));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 8px 6px;
+  gap: 4px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.rasi-center-title {
+  font-family: "Gentium Book Plus", Georgia, serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.rasi-center-meta {
+  font-size: 11.5px;
+  line-height: 1.3;
+  color: var(--ink-muted);
+  font-weight: 600;
+  word-break: break-word;
+}
+
+.rasi-center-sub {
+  font-size: 11px;
+  line-height: 1.25;
+  color: var(--ink-muted);
+}
+
+.rasi-legend {
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--ink-muted);
 }
 
 @media (prefers-reduced-motion: reduce) {

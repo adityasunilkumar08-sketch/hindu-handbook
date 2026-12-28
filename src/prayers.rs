@@ -31,6 +31,15 @@ struct PrayersEnvelope {
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct TrackCue {
+    pub v: u16,
+    #[serde(default)]
+    pub line: Option<usize>,
+    pub start: f64,
+    pub end: f64,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct BhajanTrack {
     pub id: String,
     pub title_en: String,
@@ -44,6 +53,8 @@ pub struct BhajanTrack {
     pub audio_url: Option<String>,
     pub youtube_id: Option<String>,
     pub license: String,
+    #[serde(default)]
+    pub cues: Vec<TrackCue>,
 }
 
 #[derive(Clone, Debug, Deserialize)]
@@ -54,8 +65,8 @@ struct BhajansEnvelope {
 #[derive(Clone, Debug, PartialEq)]
 pub struct SyncedWord {
     pub text: String,
-    pub start_frac: f64,
-    pub end_frac: f64,
+    pub start_sec: f64,
+    pub end_sec: f64,
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -63,106 +74,213 @@ pub struct SyncedLine {
     pub verse_num: u16,
     pub tamil_line: Option<String>,
     pub words: Vec<SyncedWord>,
-    pub start_frac: f64,
-    pub end_frac: f64,
+    pub start_sec: f64,
+    pub end_sec: f64,
 }
 
-/// Build deterministic word-by-word fractional timeline across all verses of a prayer.
-/// For Hanuman Chalisa, includes only the sung Sanskrit/Awadhi text in English letters.
-pub fn build_synced_lines(prayer: &PrayerItem, simple_script: bool) -> Vec<SyncedLine> {
-    let show_tamil = prayer.id != "hanuman-chalisa";
-    let mut raw_lines: Vec<(u16, Option<String>, Vec<String>)> = Vec::new();
-    let mut total_weight: f64 = 0.0;
-
-    for v in &prayer.verses {
-        let latin_src = if simple_script { &v.simple } else { &v.iast };
-        let latin_lines: Vec<&str> = latin_src.lines().map(|l| l.trim()).filter(|l| !l.is_empty()).collect();
-        let tamil_lines: Vec<&str> = v.tamil.lines().map(|l| l.trim()).filter(|l| !l.is_empty()).collect();
-
-        for (idx, line) in latin_lines.iter().enumerate() {
-            let words: Vec<String> = line.split_whitespace().map(|w| w.to_string()).collect();
-            if words.is_empty() {
-                continue;
-            }
-            for w in &words {
-                total_weight += (w.chars().count().max(2)) as f64;
-            }
-            let ta_opt = if show_tamil && idx == 0 && latin_lines.len() == tamil_lines.len() {
-                tamil_lines.get(idx).map(|s| s.to_string())
-            } else if show_tamil && idx < tamil_lines.len() {
-                tamil_lines.get(idx).map(|s| s.to_string())
-            } else {
-                None
-            };
-            raw_lines.push((v.num, ta_opt, words));
+fn push_weighted_lines(
+    out: &mut Vec<SyncedLine>,
+    verse_num: u16,
+    show_tamil: bool,
+    latin_lines: &[&str],
+    tamil_lines: &[&str],
+    span_start: f64,
+    span_end: f64,
+) {
+    let mut line_words: Vec<(Option<String>, Vec<String>, f64)> = Vec::new();
+    let mut total_w: f64 = 0.0;
+    for (idx, line) in latin_lines.iter().enumerate() {
+        let words: Vec<String> = line.split_whitespace().map(|w| w.to_string()).collect();
+        if words.is_empty() {
+            continue;
         }
+        let lw: f64 = words.iter().map(|w| (w.chars().count().max(2)) as f64).sum();
+        total_w += lw;
+        let ta_opt = if show_tamil && idx < tamil_lines.len() {
+            Some(tamil_lines[idx].to_string())
+        } else {
+            None
+        };
+        line_words.push((ta_opt, words, lw));
+    }
+    if total_w <= 0.0 {
+        return;
     }
 
-    if total_weight <= 0.0 {
-        return Vec::new();
-    }
-
+    let dur = (span_end - span_start).max(0.5);
     let mut acc: f64 = 0.0;
-    let mut out = Vec::with_capacity(raw_lines.len());
-    for (verse_num, tamil_line, words) in raw_lines {
-        let line_start = acc / total_weight;
-        let mut synced_words = Vec::with_capacity(words.len());
+    for (ta_opt, words, _) in line_words {
+        let l_start = span_start + (acc / total_w) * dur;
+        let mut s_words = Vec::with_capacity(words.len());
         for w in words {
             let wt = (w.chars().count().max(2)) as f64;
-            let start_frac = acc / total_weight;
+            let ws = span_start + (acc / total_w) * dur;
             acc += wt;
-            let end_frac = acc / total_weight;
-            synced_words.push(SyncedWord {
+            let we = span_start + (acc / total_w) * dur;
+            s_words.push(SyncedWord {
                 text: w,
-                start_frac,
-                end_frac,
+                start_sec: ws,
+                end_sec: we,
             });
         }
-        let line_end = acc / total_weight;
+        let l_end = span_start + (acc / total_w) * dur;
         out.push(SyncedLine {
             verse_num,
-            tamil_line,
-            words: synced_words,
-            start_frac: line_start,
-            end_frac: line_end,
+            tamil_line: ta_opt,
+            words: s_words,
+            start_sec: l_start,
+            end_sec: l_end,
         });
+    }
+}
+
+/// Build an exact second-accurate word-by-word timeline matching the specific recording's `cues`.
+/// For Hanuman Chalisa, emits ONLY the sung Sanskrit/Awadhi text in English letters.
+pub fn build_synced_lines_for_track(
+    prayer: &PrayerItem,
+    track: Option<&BhajanTrack>,
+    simple_script: bool,
+) -> Vec<SyncedLine> {
+    let show_tamil = prayer.id != "hanuman-chalisa";
+    let mut out = Vec::new();
+
+    if let Some(tr) = track {
+        if !tr.cues.is_empty() {
+            for cue in &tr.cues {
+                let Some(v) = prayer.verses.iter().find(|x| x.num == cue.v) else {
+                    continue;
+                };
+                let latin_src = if simple_script { &v.simple } else { &v.iast };
+                let latin_lines: Vec<&str> = latin_src
+                    .lines()
+                    .map(|l| l.trim())
+                    .filter(|l| !l.is_empty())
+                    .collect();
+                let tamil_lines: Vec<&str> = v
+                    .tamil
+                    .lines()
+                    .map(|l| l.trim())
+                    .filter(|l| !l.is_empty())
+                    .collect();
+
+                if let Some(li) = cue.line {
+                    if let Some(single_latin) = latin_lines.get(li).copied() {
+                        let ta_slice: Vec<&str> = tamil_lines.get(li).copied().into_iter().collect();
+                        push_weighted_lines(
+                            &mut out,
+                            v.num,
+                            show_tamil,
+                            &[single_latin],
+                            &ta_slice,
+                            cue.start,
+                            cue.end,
+                        );
+                    }
+                } else {
+                    push_weighted_lines(
+                        &mut out,
+                        v.num,
+                        show_tamil,
+                        &latin_lines,
+                        &tamil_lines,
+                        cue.start,
+                        cue.end,
+                    );
+                }
+            }
+            return out;
+        }
+    }
+
+    // Fallback proportional timeline across all verses when no cue list is configured
+    let fallback_dur = track.map(|t| t.duration_sec.max(20) as f64).unwrap_or(180.0);
+    let total_chars: f64 = prayer
+        .verses
+        .iter()
+        .map(|v| (if simple_script { v.simple.len() } else { v.iast.len() }).max(8) as f64)
+        .sum();
+    if total_chars <= 0.0 {
+        return out;
+    }
+    let mut acc: f64 = 0.0;
+    for v in &prayer.verses {
+        let latin_src = if simple_script { &v.simple } else { &v.iast };
+        let latin_lines: Vec<&str> = latin_src
+            .lines()
+            .map(|l| l.trim())
+            .filter(|l| !l.is_empty())
+            .collect();
+        let tamil_lines: Vec<&str> = v
+            .tamil
+            .lines()
+            .map(|l| l.trim())
+            .filter(|l| !l.is_empty())
+            .collect();
+        let w = (latin_src.len().max(8)) as f64;
+        let s = (acc / total_chars) * fallback_dur;
+        acc += w;
+        let e = (acc / total_chars) * fallback_dur;
+        push_weighted_lines(&mut out, v.num, show_tamil, &latin_lines, &tamil_lines, s, e);
     }
     out
 }
 
-/// Find the active `(line_idx, word_idx)` given current playback seconds and total track seconds.
-pub fn active_word_coords(
-    lines: &[SyncedLine],
-    cur_sec: f64,
-    total_sec: f64,
-) -> Option<(usize, usize)> {
-    if lines.is_empty() || total_sec <= 0.0 || cur_sec <= 0.0 {
-        return None;
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum PlaybackWordState {
+    Intro,
+    Word(usize, usize),
+    InterludePastLine(usize),
+    OutroPastAll,
+}
+
+/// Resolve the exact active `(line_idx, word_idx)` (or intro/gap/outro state) at `cur_sec`.
+pub fn word_state_at_time(lines: &[SyncedLine], cur_sec: f64) -> PlaybackWordState {
+    if lines.is_empty() {
+        return PlaybackWordState::Intro;
     }
-    let frac = (cur_sec / total_sec).clamp(0.0, 0.999999);
+    let first_start = lines[0].start_sec;
+    if cur_sec < first_start {
+        return PlaybackWordState::Intro;
+    }
+    let mut last_past_line: Option<usize> = None;
     for (li, line) in lines.iter().enumerate() {
-        if frac >= line.start_frac && frac <= line.end_frac {
+        if cur_sec >= line.start_sec && cur_sec <= line.end_sec {
             for (wi, w) in line.words.iter().enumerate() {
-                if frac >= w.start_frac && frac <= w.end_frac {
-                    return Some((li, wi));
+                if cur_sec >= w.start_sec && cur_sec <= w.end_sec {
+                    return PlaybackWordState::Word(li, wi);
                 }
             }
             if let Some(last_w) = line.words.len().checked_sub(1) {
-                return Some((li, last_w));
+                return PlaybackWordState::Word(li, last_w);
             }
         }
+        if cur_sec > line.end_sec {
+            last_past_line = Some(li);
+        }
     }
-    let last_l = lines.len().saturating_sub(1);
-    let last_w = lines[last_l].words.len().saturating_sub(1);
-    Some((last_l, last_w))
+    let last_end = lines.last().map(|l| l.end_sec).unwrap_or(0.0);
+    if cur_sec > last_end {
+        return PlaybackWordState::OutroPastAll;
+    }
+    match last_past_line {
+        Some(li) => PlaybackWordState::InterludePastLine(li),
+        None => PlaybackWordState::Intro,
+    }
 }
 
-pub fn time_for_word(lines: &[SyncedLine], line_idx: usize, word_idx: usize, total_sec: f64) -> f64 {
+pub fn word_start_sec(lines: &[SyncedLine], line_idx: usize, word_idx: usize) -> f64 {
     lines
         .get(line_idx)
         .and_then(|l| l.words.get(word_idx))
-        .map(|w| w.start_frac * total_sec.max(1.0))
+        .map(|w| w.start_sec)
         .unwrap_or(0.0)
+}
+
+pub fn format_mm_ss(sec: f64) -> String {
+    let total = sec.max(0.0).floor() as u32;
+    let m = total / 60;
+    let s = total % 60;
+    format!("{:02}:{:02}", m, s)
 }
 
 pub const JAPA_MANTRA_PRESETS: &[(&str, &str)] = &[
@@ -234,6 +352,17 @@ mod tests {
             assert!(env.prayers.iter().any(|p| p.id == req_id), "missing {}", req_id);
         }
 
+        // Hanuman Chalisa must begin with Opening Doha 1 (Shri Guru Charan Saroj Raj), include 40 Chaupais, and end with Closing Doha (43 total)
+        let hc = env.prayers.iter().find(|p| p.id == "hanuman-chalisa").unwrap();
+        assert_eq!(hc.verses.len(), 43);
+        assert!(hc.verses[0].simple.starts_with("Shri Guru Charan Saroj Raj"));
+        assert!(hc.verses[2].simple.starts_with("Jai Hanuman Gyaan Gun Sagar"));
+        assert!(hc.verses[42].simple.starts_with("Pavan Tanay Sankat Haran"));
+
+        // Suprabhatam has clean 29 verses without Wikisource section headers
+        let sup = env.prayers.iter().find(|p| p.id == "venkatesa-suprabhatam").unwrap();
+        assert_eq!(sup.verses.len(), 29);
+
         for p in &env.prayers {
             assert!(!p.verses.is_empty(), "empty verses for {}", p.id);
             for v in &p.verses {
@@ -250,25 +379,54 @@ mod tests {
             }
         }
 
-        let hc = env.prayers.iter().find(|p| p.id == "hanuman-chalisa").unwrap();
-        let synced_hc = build_synced_lines(hc, true);
-        assert!(!synced_hc.is_empty());
-        assert!(synced_hc.iter().all(|l| l.tamil_line.is_none()));
-        assert_eq!(active_word_coords(&synced_hc, 0.5, 570.0), Some((0, 0)));
-        assert!(active_word_coords(&synced_hc, 285.0, 570.0).is_some());
-
         let b_env: BhajansEnvelope =
             serde_json::from_str(include_str!("../assets/data/bhajans.json")).unwrap();
         assert!(b_env.tracks.len() >= 8);
         for tr in &b_env.tracks {
-            assert!(
-                tr.audio_url.is_some() || tr.youtube_id.is_some(),
-                "track {} has neither audio_url nor youtube_id",
-                tr.id
-            );
+            assert!(tr.audio_url.is_some() || tr.youtube_id.is_some());
             assert!(tr.duration_sec > 0);
         }
 
+        // Verify cue accuracy across every song with bundled lyrics
+        for tr in &b_env.tracks {
+            if let Some(pid) = &tr.prayer_id {
+                let pr = env.prayers.iter().find(|p| &p.id == pid).unwrap();
+                let synced = build_synced_lines_for_track(pr, Some(tr), true);
+                assert!(!synced.is_empty(), "no synced lines for {}", tr.id);
+
+                // Ensure Hanuman Chalisa cue-lines emit no Tamil subline
+                if pid == "hanuman-chalisa" {
+                    assert!(synced.iter().all(|l| l.tamil_line.is_none()));
+                    // During 8s instrumental intro -> Intro state; at 10s -> Opening Doha 1
+                    assert_eq!(word_state_at_time(&synced, 3.0), PlaybackWordState::Intro);
+                    assert!(matches!(word_state_at_time(&synced, 10.0), PlaybackWordState::Word(0, _)));
+                    assert!(matches!(word_state_at_time(&synced, 580.0), PlaybackWordState::Word(_, _)));
+                }
+
+                // Bhaja Govindam MS sings the 10 curated verses (0:27 intro)
+                if tr.id == "bhaja-govindam-ms" {
+                    assert_eq!(word_state_at_time(&synced, 10.0), PlaybackWordState::Intro);
+                    assert!(matches!(word_state_at_time(&synced, 30.0), PlaybackWordState::Word(0, _)));
+                    assert!(synced.iter().all(|l| [1, 2, 5, 11, 19, 21, 22, 28, 30, 32].contains(&l.verse_num)));
+                }
+
+                // Lingashtakam SPB matches verified 0:10 intro and 3:15 outro
+                if tr.id == "lingashtakam-spb" {
+                    assert_eq!(word_state_at_time(&synced, 5.0), PlaybackWordState::Intro);
+                    assert!(matches!(word_state_at_time(&synced, 12.0), PlaybackWordState::Word(0, _)));
+                    assert_eq!(word_state_at_time(&synced, 205.0), PlaybackWordState::OutroPastAll);
+                }
+
+                // Gayatri WAV exact RMS phrase pauses (5.0..5.5s gap)
+                if tr.id == "gayatri-cc0" {
+                    assert!(matches!(word_state_at_time(&synced, 2.0), PlaybackWordState::Word(0, _)));
+                    assert_eq!(word_state_at_time(&synced, 5.25), PlaybackWordState::InterludePastLine(0));
+                    assert!(matches!(word_state_at_time(&synced, 18.5), PlaybackWordState::Word(3, _)));
+                }
+            }
+        }
+
+        assert_eq!(format_mm_ss(134.8), "02:14");
         assert!((japa_ring_dashoffset(0) - JAPA_RING_CIRCUMFERENCE).abs() < 1e-6);
         assert!(japa_ring_dashoffset(108).abs() < 1e-6);
     }

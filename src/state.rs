@@ -5,7 +5,9 @@ use crate::gita::{
 use crate::i18n::Lang;
 use crate::panchang::{fetch_year_moments, MomentsCache};
 use crate::prayers::{fetch_bhajans, fetch_prayers, BhajanTrack, PrayerItem};
-use crate::storage::{load_state, save_state, CityInfo, StoredState};
+use crate::storage::{load_state, CityInfo, StoredState};
+#[cfg(target_arch = "wasm32")]
+use crate::storage::save_state;
 use leptos::prelude::*;
 use std::collections::HashSet;
 

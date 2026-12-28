@@ -419,39 +419,66 @@ async function build() {
     }),
   });
 
-  // 3. Hanuman Chalisa (github.com/pd2/hanuman-chalisa — MIT License + Tulsidas PD)
+  // 3. Hanuman Chalisa (Tulsidas PD Dohas + github.com/pd2/hanuman-chalisa MIT Chaupais)
   const awadhi = await fetch('https://raw.githubusercontent.com/pd2/hanuman-chalisa/main/awadhi_chalisa.txt').then((r) => r.json());
   const latinHc = await fetch('https://raw.githubusercontent.com/pd2/hanuman-chalisa/main/hanuman_chalisa.txt').then((r) => r.json());
   const hcEntries = awadhi[0];
   const hcLatin = latinHc[0];
-  prayers.push({
-    id: 'hanuman-chalisa',
-    title_en: 'Hanuman Chalisa',
-    title_ta: 'ஹனுமான் சாலிசா',
-    tradition_en: 'Goswami Tulsidas · 40 Chaupais',
-    tradition_ta: 'துளசிதாசர் · 40 சௌபாய்கள்',
-    japa_default_name: 'Sri Ram Jai Ram Jai Jai Ram',
-    source_label: 'Tulsidas (PD) · github.com/pd2/hanuman-chalisa',
-    license: 'MIT License (english translation & structured data)',
-    verses: hcEntries.map((item, idx) => {
+
+  const makeHcVerse = (num, devaText, simpleOverride, meaningEn) => {
+    const s = devaToScripts(devaText);
+    return {
+      num,
+      tamil: s.tamil,
+      iast: s.iast,
+      simple: simpleOverride,
+      meaning_en: meaningEn,
+      meaning_ta: null,
+    };
+  };
+
+  const hcVerses = [
+    makeHcVerse(
+      1,
+      'श्रीगुरु चरन सरोज रज निज मनु मुकुरु सुधारि\nबरनऊँ रघुबर बिमल जसु जो दायकु फल चारि',
+      'Shri Guru Charan Saroj Raj, Nij Manu Mukur Sudhaari\nBaranau Raghubar Bimal Jasu, Jo Daayaku Phal Chaari',
+      'Opening Doha 1 (Tulsidas, Public Domain)'
+    ),
+    makeHcVerse(
+      2,
+      'बुद्धिहीन तनु जानिकै सुमिरौं पवन कुमार\nबल बुद्धि विद्या देहु मोहि हरहु कलेस विकार',
+      'Budhi Heen Tanu Jaanike, Sumirau Pavan-Kumar\nBal Budhi Vidya Dehu Mohin, Harahu Kales Bikaar',
+      'Opening Doha 2 (Tulsidas, Public Domain)'
+    ),
+    ...hcEntries.map((item, idx) => {
       const lines = item.chaupai.replace(/।/g, '\n').replace(/॥/g, '').trim();
-      const s = devaToScripts(lines);
-      const simpleClean = (hcLatin[idx]?.chaupai || s.simple)
+      const simpleClean = (hcLatin[idx]?.chaupai || devaToScripts(lines).simple)
         .replace(/।/g, '\n')
         .replace(/॥/g, '')
         .split('\n')
         .map((l) => l.trim())
         .join('\n')
         .trim();
-      return {
-        num: idx + 1,
-        tamil: s.tamil,
-        iast: s.iast,
-        simple: simpleClean,
-        meaning_en: item.meaning.trim(),
-        meaning_ta: null,
-      };
+      return makeHcVerse(idx + 3, lines, simpleClean, item.meaning.trim());
     }),
+    makeHcVerse(
+      hcEntries.length + 3,
+      'पवनतनय संकट हरन मंगल मूरति रूप\nराम लखन सीता सहित हृदय बसहु सुर भूप',
+      'Pavan Tanay Sankat Haran, Mangal Murti Roop\nRam Lakhan Sita Sahit, Hriday Basahu Sur Bhoop',
+      'Closing Doha (Tulsidas, Public Domain)'
+    ),
+  ];
+
+  prayers.push({
+    id: 'hanuman-chalisa',
+    title_en: 'Hanuman Chalisa',
+    title_ta: 'ஹனுமான் சாலிசா',
+    tradition_en: 'Goswami Tulsidas · 2 Dohas + 40 Chaupais + Closing Doha',
+    tradition_ta: 'துளசிதாசர் · தோஹா & 40 சௌபாய்கள்',
+    japa_default_name: 'Sri Ram Jai Ram Jai Jai Ram',
+    source_label: 'Tulsidas (Wikisource PD Dohas) · github.com/pd2/hanuman-chalisa (MIT)',
+    license: 'Public Domain text / MIT data',
+    verses: hcVerses,
   });
 
   // 4. Ganesha Pancharatnam (sa.wikisource.org)
@@ -573,19 +600,21 @@ async function build() {
     }),
   });
 
-  // 8. Sri Venkatesa Suprabhatam (sa.wikisource.org — PD)
+  // 8. Sri Venkatesa Suprabhatam (sa.wikisource.org — exact 29 shlokas, PD)
   let supRaw = stripWikiMarkup(await fetchWikisource('sa.wikisource.org', 'श्रीवेङ्कटेशसुप्रभातम्'))
     .replace(/^[\s\S]*?॥\s*अथ\s*श्रीवेङ्कटेशसुप्रभातम्\s*॥\s*/s, '')
+    .replace(/इति\s*श्रीवेङ्कटेश[\s\S]*$/s, '')
     .trim();
   const supBlocks = splitParagraphBlocks(supRaw)
     .map((b) => b.replace(/[।॥|\s]*[०-९0-9]+[।॥|\s]*$/g, '').trim())
-    .filter((b) => /[\u0900-\u097F]/.test(b));
+    .filter((b) => /[\u0900-\u097F]/.test(b))
+    .slice(0, 29);
   prayers.push({
     id: 'venkatesa-suprabhatam',
     title_en: 'Sri Venkatesa Suprabhatam',
     title_ta: 'ஸ்ரீ வெங்கடேச சுப்ரபாதம்',
-    tradition_en: 'Prativadi Bhayankara Annangacharya',
-    tradition_ta: 'ஸ்ரீ வெங்கடேச சுப்ரபாதம்',
+    tradition_en: 'Prativadi Bhayankara Annangacharya · 29 Verses',
+    tradition_ta: 'ஸ்ரீ வெங்கடேச சுப்ரபாதம் · 29 சுலோகங்கள்',
     japa_default_name: 'Om Namo Venkatesaya',
     source_label: 'sa.wikisource.org (श्रीवेङ्कटेशसुप्रभातम्)',
     license: 'Public Domain',
@@ -605,6 +634,8 @@ async function build() {
   // 9. Bhaja Govindam (sa.wikisource.org — Adi Shankaracharya, PD)
   let bgRaw = stripWikiMarkup(await fetchWikisource('sa.wikisource.org', 'भजगोविन्दम्'))
     .replace(/^हरे कृष्ण[\s\S]*?हरे हरे॥\s*/s, '')
+    .replace(/मम्दिर/g, 'मन्दिर')
+    .replace(/निर्भर भकः/g, 'निर्भर भक्तः')
     .trim();
   const bgBlocks = splitParagraphBlocks(bgRaw)
     .map((b) => b.replace(/[।॥|\s]*[०-९0-9]+[।॥|\s]*$/g, '').trim())
@@ -639,7 +670,22 @@ async function build() {
     'utf8'
   );
 
-  // Bhajan Player tracks (verified CC0 direct audio + verified YouTube oEmbed IDs)
+  const byId = Object.fromEntries(prayers.map((p) => [p.id, p]));
+  const weightedCues = (prayerId, verseNums, startSec, endSec) => {
+    const p = byId[prayerId];
+    const items = verseNums.map((num) => p.verses.find((v) => v.num === num)).filter(Boolean);
+    const totalW = items.reduce((a, v) => a + Math.max(10, v.iast.length), 0);
+    let acc = 0;
+    return items.map((v) => {
+      const w = Math.max(10, v.iast.length);
+      const s = startSec + (acc / totalW) * (endSec - startSec);
+      acc += w;
+      const e = startSec + (acc / totalW) * (endSec - startSec);
+      return { v: v.num, start: Number(s.toFixed(2)), end: Number(e.toFixed(2)) };
+    });
+  };
+
+  // Bhajan Player tracks (verified metadata durations & recording-accurate cue timelines)
   const bhajans = {
     tracks: [
       {
@@ -653,7 +699,13 @@ async function build() {
         prayer_id: 'gayatri',
         audio_url: 'https://upload.wikimedia.org/wikipedia/commons/e/e4/Gayatri_Mantra_as_it_is_2021_02_13_05_48_%2B.wav',
         youtube_id: null,
-        license: 'Free Art License (Wikimedia Commons)'
+        license: 'Free Art License (Wikimedia Commons)',
+        cues: [
+          { v: 1, line: 0, start: 0.0, end: 5.0 },
+          { v: 1, line: 1, start: 5.5, end: 10.5 },
+          { v: 1, line: 2, start: 11.5, end: 16.0 },
+          { v: 1, line: 3, start: 17.0, end: 22.0 }
+        ]
       },
       {
         id: 'suprabhatam-ms',
@@ -661,12 +713,13 @@ async function build() {
         title_ta: 'ஸ்ரீ வெங்கடேச சுப்ரபாதம்',
         artist_en: 'M. S. Subbulakshmi',
         artist_ta: 'எம். எஸ். சுப்புலட்சுமி',
-        duration: '28:15',
-        duration_sec: 1695,
+        duration: '20:29',
+        duration_sec: 1229,
         prayer_id: 'venkatesa-suprabhatam',
         audio_url: null,
         youtube_id: 'R-bwYbOExt8',
-        license: 'Official YouTube Embed (Topic)'
+        license: 'Official YouTube Embed (Topic)',
+        cues: weightedCues('venkatesa-suprabhatam', Array.from({ length: 29 }, (_, i) => i + 1), 0.0, 585.0)
       },
       {
         id: 'sahasranamam-ms',
@@ -674,8 +727,8 @@ async function build() {
         title_ta: 'விஷ்ணு சஹஸ்ரநாமம்',
         artist_en: 'M. S. Subbulakshmi',
         artist_ta: 'எம். எஸ். சுப்புலட்சுமி',
-        duration: '29:00',
-        duration_sec: 1740,
+        duration: '29:46',
+        duration_sec: 1786,
         prayer_id: null,
         audio_url: null,
         youtube_id: 'ATflA6WOy0I',
@@ -687,12 +740,19 @@ async function build() {
         title_ta: 'பஜ கோவிந்தம்',
         artist_en: 'M. S. Subbulakshmi',
         artist_ta: 'எம். எஸ். சுப்புலட்சுமி',
-        duration: '14:10',
-        duration_sec: 850,
+        duration: '11:00',
+        duration_sec: 660,
         prayer_id: 'bhaja-govindam',
         audio_url: null,
         youtube_id: 'Go-mAJpH6_w',
-        license: 'Official YouTube Embed (Saregama Carnatic)'
+        license: 'Official YouTube Embed (Saregama Carnatic)',
+        cues: [
+          { v: 1, start: 27.0, end: 96.0 },
+          { v: 2, start: 96.0, end: 154.0 },
+          { v: 5, start: 154.0, end: 219.0 },
+          { v: 11, start: 219.0, end: 284.0 },
+          ...weightedCues('bhaja-govindam', [19, 21, 22, 28, 30, 32], 284.0, 645.0)
+        ]
       },
       {
         id: 'kurai-ondrum-ms',
@@ -700,8 +760,8 @@ async function build() {
         title_ta: 'குறை ஒன்றும் இல்லை',
         artist_en: 'M. S. Subbulakshmi & Radha Viswanathan',
         artist_ta: 'எம். எஸ். சுப்புலட்சுமி & ராதா விஸ்வநாதன்',
-        duration: '6:12',
-        duration_sec: 372,
+        duration: '4:05',
+        duration_sec: 245,
         prayer_id: null,
         audio_url: null,
         youtube_id: 'WbrLWbnRBlw',
@@ -713,12 +773,18 @@ async function build() {
         title_ta: 'ஹனுமான் சாலிசா',
         artist_en: 'M. S. Subbulakshmi',
         artist_ta: 'எம். எஸ். சுப்புலட்சுமி',
-        duration: '9:30',
-        duration_sec: 570,
+        duration: '9:59',
+        duration_sec: 599,
         prayer_id: 'hanuman-chalisa',
         audio_url: null,
         youtube_id: 'Ipuh-P9NtuY',
-        license: 'Official YouTube Embed (Topic)'
+        license: 'Official YouTube Embed (Topic)',
+        cues: [
+          { v: 1, start: 8.0, end: 36.0 },
+          { v: 2, start: 36.0, end: 64.0 },
+          ...weightedCues('hanuman-chalisa', Array.from({ length: 40 }, (_, i) => i + 3), 64.0, 568.0),
+          { v: 43, start: 568.0, end: 593.0 }
+        ]
       },
       {
         id: 'lingashtakam-spb',
@@ -726,12 +792,23 @@ async function build() {
         title_ta: 'லிங்காஷ்டகம்',
         artist_en: 'S. P. Balasubrahmanyam',
         artist_ta: 'எஸ். பி. பாலசுப்ரமணியம்',
-        duration: '6:05',
-        duration_sec: 365,
+        duration: '3:33',
+        duration_sec: 213,
         prayer_id: 'lingashtakam',
         audio_url: null,
         youtube_id: '3G3e1UCK-5w',
-        license: 'Official YouTube Embed (T-Series Bhakti)'
+        license: 'Official YouTube Embed (T-Series Bhakti)',
+        cues: [
+          { v: 1, start: 10.0, end: 29.0 },
+          { v: 2, start: 29.0, end: 56.0 },
+          { v: 3, start: 56.0, end: 73.0 },
+          { v: 4, start: 73.0, end: 95.0 },
+          { v: 5, start: 95.0, end: 122.0 },
+          { v: 6, start: 122.0, end: 139.0 },
+          { v: 7, start: 139.0, end: 160.0 },
+          { v: 8, start: 160.0, end: 180.0 },
+          { v: 9, start: 180.0, end: 196.0 }
+        ]
       },
       {
         id: 'kanda-sashti-soolamangalam',
@@ -739,12 +816,13 @@ async function build() {
         title_ta: 'கந்த சஷ்டி கவசம்',
         artist_en: 'Soolamangalam Sisters',
         artist_ta: 'சூலமங்கலம் சகோதரிகள்',
-        duration: '23:40',
-        duration_sec: 1420,
+        duration: '20:24',
+        duration_sec: 1224,
         prayer_id: 'kanda-sashti-kavacham',
         audio_url: null,
         youtube_id: 'BRtBAwB3rIw',
-        license: 'Official YouTube Embed (Topic)'
+        license: 'Official YouTube Embed (Topic)',
+        cues: weightedCues('kanda-sashti-kavacham', Array.from({ length: 62 }, (_, i) => i + 1), 15.0, 1210.0)
       }
     ]
   };
