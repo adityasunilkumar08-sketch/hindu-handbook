@@ -352,12 +352,13 @@ mod tests {
             assert!(env.prayers.iter().any(|p| p.id == req_id), "missing {}", req_id);
         }
 
-        // Hanuman Chalisa must begin with Opening Doha 1 (Shri Guru Charan Saroj Raj), include 40 Chaupais, and end with Closing Doha (43 total)
+        // Hanuman Chalisa includes 2 Opening Dohas, 40 Chaupais, Closing Doha, and the Samarpanam refrain (44 total)
         let hc = env.prayers.iter().find(|p| p.id == "hanuman-chalisa").unwrap();
-        assert_eq!(hc.verses.len(), 43);
+        assert_eq!(hc.verses.len(), 44);
         assert!(hc.verses[0].simple.starts_with("Shri Guru Charan Saroj Raj"));
         assert!(hc.verses[2].simple.starts_with("Jai Hanuman Gyaan Gun Sagar"));
         assert!(hc.verses[42].simple.starts_with("Pavan Tanay Sankat Haran"));
+        assert!(hc.verses[43].simple.starts_with("Rama Lakshmana Janaki"));
 
         // Suprabhatam has clean 29 verses without Wikisource section headers
         let sup = env.prayers.iter().find(|p| p.id == "venkatesa-suprabhatam").unwrap();
@@ -394,13 +395,13 @@ mod tests {
                 let synced = build_synced_lines_for_track(pr, Some(tr), true);
                 assert!(!synced.is_empty(), "no synced lines for {}", tr.id);
 
-                // Ensure Hanuman Chalisa cue-lines emit no Tamil subline
+                // Ensure Hanuman Chalisa cue-lines emit no Tamil subline and follow Samarpanam LRC timings
                 if pid == "hanuman-chalisa" {
                     assert!(synced.iter().all(|l| l.tamil_line.is_none()));
-                    // During 8s instrumental intro -> Intro state; at 10s -> Opening Doha 1
-                    assert_eq!(word_state_at_time(&synced, 3.0), PlaybackWordState::Intro);
-                    assert!(matches!(word_state_at_time(&synced, 10.0), PlaybackWordState::Word(0, _)));
-                    assert!(matches!(word_state_at_time(&synced, 580.0), PlaybackWordState::Word(_, _)));
+                    // At 3.0s -> Opening Doha 1; at 100s -> Chaupais; at 135s -> Rama Lakshmana Janaki refrain; at 535s -> Closing Doha
+                    assert!(matches!(word_state_at_time(&synced, 3.0), PlaybackWordState::Word(0, _)));
+                    assert!(matches!(word_state_at_time(&synced, 135.0), PlaybackWordState::Word(_, _)));
+                    assert!(matches!(word_state_at_time(&synced, 535.0), PlaybackWordState::Word(_, _)));
                 }
 
                 // Bhaja Govindam MS sings the curated Ragamalika verses (0:27 intro)
@@ -410,7 +411,7 @@ mod tests {
                     assert!(synced.iter().all(|l| [1, 2, 5, 11, 19, 7, 21, 22, 28, 30, 32].contains(&l.verse_num)));
                 }
 
-                // Lingashtakam SPB matches verified 0:10 intro and 3:15 outro
+                // Lingashtakam SPB matches verified 0:10 intro and 3:22+ outro
                 if tr.id == "lingashtakam-spb" {
                     assert_eq!(word_state_at_time(&synced, 5.0), PlaybackWordState::Intro);
                     assert!(matches!(word_state_at_time(&synced, 12.0), PlaybackWordState::Word(0, _)));

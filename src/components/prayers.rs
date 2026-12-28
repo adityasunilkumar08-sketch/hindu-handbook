@@ -342,7 +342,10 @@ fn scroll_spotify_line(line_idx: usize) {
               const box = document.getElementById('spotify-lyrics-scroll');
               const el = document.getElementById('lyric-line-' + idx);
               if (box && el) {
-                const target = Math.max(0, el.offsetTop - box.clientHeight * 0.36);
+                const boxRect = box.getBoundingClientRect();
+                const elRect = el.getBoundingClientRect();
+                const relTop = elRect.top - boxRect.top + box.scrollTop;
+                const target = Math.max(0, relTop - box.clientHeight * 0.36);
                 box.scrollTo({ top: target, behavior: 'smooth' });
               }
             } catch (_) {}

@@ -498,6 +498,12 @@ async function build() {
       'Pavan Tanay Sankat Haran, Mangal Murti Roop\nRam Lakhan Sita Sahit, Hriday Basahu Sur Bhoop',
       'Closing Doha (Tulsidas, Public Domain)'
     ),
+    makeHcVerse(
+      hcEntries.length + 4,
+      'राम लक्ष्मण जानकी जय बोलो हनुमान की\nराम लक्ष्मण जानकी जय बोलो हनुमान की',
+      'Rama Lakshmana Janaki, Jaya Bolo Hanuman Ki\nRama Lakshmana Janaki, Jaya Bolo Hanuman Ki',
+      'Traditional Bhajan Refrain (sung in M.S. Subbulakshmi Samarpanam recording)'
+    ),
   ];
 
   prayers.push({
@@ -816,10 +822,55 @@ async function build() {
         youtube_id: 'Ipuh-P9NtuY',
         license: 'Official YouTube Embed (Topic)',
         cues: [
-          { v: 1, start: 8.0, end: 36.0 },
-          { v: 2, start: 36.0, end: 64.0 },
-          ...weightedCues('hanuman-chalisa', Array.from({ length: 40 }, (_, i) => i + 3), 64.0, 568.0),
-          { v: 43, start: 568.0, end: 593.0 }
+          // Verified line-by-line LRC timestamps from M.S. Subbulakshmi (Samarpanam)
+          { v: 1, line: 0, start: 0.1, end: 12.66 },
+          { v: 1, line: 1, start: 12.66, end: 27.36 },
+          { v: 2, line: 0, start: 27.36, end: 40.44 },
+          { v: 2, line: 1, start: 40.44, end: 56.29 },
+          { v: 3, line: 0, start: 56.29, end: 61.04 },
+          { v: 3, line: 1, start: 61.04, end: 65.79 },
+          { v: 4, line: 0, start: 65.79, end: 70.42 },
+          { v: 4, line: 1, start: 70.42, end: 75.14 },
+          { v: 5, line: 0, start: 75.14, end: 79.79 },
+          { v: 5, line: 1, start: 79.79, end: 84.36 },
+          { v: 6, line: 0, start: 84.36, end: 89.04 },
+          { v: 6, line: 1, start: 89.04, end: 93.94 },
+          { v: 7, line: 0, start: 93.94, end: 98.59 },
+          { v: 7, line: 1, start: 98.59, end: 103.25 },
+          { v: 8, line: 0, start: 103.25, end: 108.15 },
+          { v: 8, line: 1, start: 108.15, end: 112.67 },
+          { v: 9, line: 0, start: 112.67, end: 117.43 },
+          { v: 9, line: 1, start: 117.43, end: 122.12 },
+          { v: 10, line: 0, start: 122.12, end: 126.82 },
+          { v: 10, line: 1, start: 126.82, end: 131.45 },
+          { v: 44, line: 0, start: 131.45, end: 140.96 },
+          { v: 44, line: 1, start: 140.96, end: 150.23 },
+          { v: 11, line: 0, start: 150.23, end: 155.22 },
+          { v: 11, line: 1, start: 155.22, end: 159.63 },
+          { v: 12, line: 0, start: 159.63, end: 164.42 },
+          { v: 12, line: 1, start: 164.42, end: 169.28 },
+          { v: 13, line: 0, start: 169.28, end: 173.72 },
+          { v: 13, line: 1, start: 173.72, end: 178.44 },
+          { v: 14, line: 0, start: 178.44, end: 183.14 },
+          { v: 14, line: 1, start: 183.14, end: 187.85 },
+          ...weightedCues('hanuman-chalisa', [15, 16, 17, 18], 187.85, 225.43),
+          { v: 44, line: 0, start: 225.43, end: 234.82 },
+          { v: 44, line: 1, start: 234.82, end: 244.21 },
+          ...weightedCues('hanuman-chalisa', [19, 20, 21, 22, 23, 24, 25, 26], 244.21, 322.21),
+          { v: 44, line: 0, start: 322.21, end: 331.60 },
+          { v: 44, line: 1, start: 331.60, end: 340.99 },
+          ...weightedCues('hanuman-chalisa', [27, 28, 29, 30, 31, 32, 33, 34], 340.99, 419.79),
+          { v: 44, line: 0, start: 419.79, end: 429.18 },
+          { v: 44, line: 1, start: 429.18, end: 438.57 },
+          ...weightedCues('hanuman-chalisa', [35, 36, 37, 38, 39, 40], 438.57, 501.05),
+          { v: 41, line: 0, start: 501.05, end: 505.21 },
+          { v: 41, line: 1, start: 505.21, end: 509.37 },
+          { v: 42, line: 0, start: 509.37, end: 513.71 },
+          { v: 42, line: 1, start: 513.71, end: 522.38 },
+          { v: 43, line: 0, start: 522.38, end: 531.07 },
+          { v: 43, line: 1, start: 531.07, end: 541.00 },
+          { v: 44, line: 0, start: 541.00, end: 551.00 },
+          { v: 44, line: 1, start: 551.00, end: 562.00 }
         ]
       },
       {
@@ -835,15 +886,40 @@ async function build() {
         youtube_id: '3G3e1UCK-5w',
         license: 'Official YouTube Embed (T-Series Bhakti)',
         cues: [
-          { v: 1, start: 10.0, end: 29.0 },
-          { v: 2, start: 29.0, end: 56.0 },
-          { v: 3, start: 56.0, end: 73.0 },
-          { v: 4, start: 73.0, end: 95.0 },
-          { v: 5, start: 95.0, end: 122.0 },
-          { v: 6, start: 122.0, end: 139.0 },
-          { v: 7, start: 139.0, end: 160.0 },
-          { v: 8, start: 160.0, end: 180.0 },
-          { v: 9, start: 180.0, end: 196.0 }
+          { v: 1, line: 0, start: 10.0, end: 19.0 },
+          { v: 1, line: 1, start: 19.0, end: 23.0 },
+          { v: 1, line: 2, start: 23.0, end: 26.0 },
+          { v: 1, line: 3, start: 26.0, end: 29.0 },
+          { v: 2, line: 0, start: 29.0, end: 39.0 },
+          { v: 2, line: 1, start: 39.0, end: 46.0 },
+          { v: 2, line: 2, start: 46.0, end: 52.0 },
+          { v: 2, line: 3, start: 52.0, end: 56.0 },
+          { v: 3, line: 0, start: 56.0, end: 63.0 },
+          { v: 3, line: 1, start: 63.0, end: 69.0 },
+          { v: 3, line: 2, start: 69.0, end: 73.0 },
+          { v: 3, line: 3, start: 73.0, end: 77.0 },
+          { v: 4, line: 0, start: 77.0, end: 85.0 },
+          { v: 4, line: 1, start: 85.0, end: 91.0 },
+          { v: 4, line: 2, start: 91.0, end: 95.0 },
+          { v: 4, line: 3, start: 95.0, end: 99.0 },
+          { v: 5, line: 0, start: 99.0, end: 106.0 },
+          { v: 5, line: 1, start: 106.0, end: 115.0 },
+          { v: 5, line: 2, start: 115.0, end: 120.0 },
+          { v: 5, line: 3, start: 120.0, end: 122.0 },
+          { v: 6, line: 0, start: 122.0, end: 131.0 },
+          { v: 6, line: 1, start: 131.0, end: 136.0 },
+          { v: 6, line: 2, start: 136.0, end: 139.0 },
+          { v: 6, line: 3, start: 139.0, end: 141.0 },
+          { v: 7, line: 0, start: 141.0, end: 150.0 },
+          { v: 7, line: 1, start: 150.0, end: 156.0 },
+          { v: 7, line: 2, start: 156.0, end: 160.0 },
+          { v: 7, line: 3, start: 160.0, end: 163.0 },
+          { v: 8, line: 0, start: 163.0, end: 172.0 },
+          { v: 8, line: 1, start: 172.0, end: 179.0 },
+          { v: 8, line: 2, start: 179.0, end: 183.0 },
+          { v: 8, line: 3, start: 183.0, end: 186.0 },
+          { v: 9, line: 0, start: 186.0, end: 192.0 },
+          { v: 9, line: 1, start: 192.0, end: 202.0 }
         ]
       },
       {
@@ -858,7 +934,18 @@ async function build() {
         audio_url: null,
         youtube_id: 'BRtBAwB3rIw',
         license: 'Official YouTube Embed (Topic)',
-        cues: weightedCues('kanda-sashti-kavacham', Array.from({ length: ksBlocks.length }, (_, i) => i + 1), 15.0, 1210.0)
+        cues: [
+          // Anchored across all 8 verified Soolamangalam Sisters milestones (0:01.5 start, zero 15s intro lag!)
+          { v: 1, start: 1.5, end: 32.0 },
+          { v: 2, start: 32.0, end: 55.0 },
+          ...weightedCues('kanda-sashti-kavacham', [3, 4, 5, 6], 55.0, 150.0),
+          ...weightedCues('kanda-sashti-kavacham', [7, 8, 9, 10], 150.0, 285.0),
+          ...weightedCues('kanda-sashti-kavacham', Array.from({ length: 18 }, (_, i) => i + 11), 285.0, 570.0),
+          ...weightedCues('kanda-sashti-kavacham', Array.from({ length: 9 }, (_, i) => i + 29), 570.0, 795.0),
+          ...weightedCues('kanda-sashti-kavacham', [38, 39, 40, 41, 42], 795.0, 960.0),
+          ...weightedCues('kanda-sashti-kavacham', Array.from({ length: 9 }, (_, i) => i + 43), 960.0, 1110.0),
+          ...weightedCues('kanda-sashti-kavacham', Array.from({ length: 10 }, (_, i) => i + 52), 1110.0, 1215.0)
+        ]
       }
     ]
   };

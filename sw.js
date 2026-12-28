@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hindu-handbook-shell-v22';
+const CACHE_NAME = 'hindu-handbook-shell-v23';
 
 const APP_SHELL = [
   './',
@@ -31,6 +31,13 @@ const APP_SHELL = [
   './assets/data/gita/ch_16.json',
   './assets/data/gita/ch_17.json',
   './assets/data/gita/ch_18.json',
+  './assets/fonts/Pacifico-Regular.ttf',
+  './assets/fonts/MuktaMalar-Regular.ttf',
+  './assets/fonts/MuktaMalar-Medium.ttf',
+  './assets/fonts/MuktaMalar-Bold.ttf',
+  './assets/fonts/GentiumBookPlus-Regular.ttf',
+  './assets/fonts/GentiumBookPlus-Italic.ttf',
+  './assets/fonts/GentiumBookPlus-Bold.ttf',
   './assets/img/trishul.png',
   './assets/img/chakra.png',
   './assets/img/vel.png',
