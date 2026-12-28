@@ -182,9 +182,33 @@ function devaToScripts(input) {
       continue;
     }
     if (ch === 'ं' || ch === 'ँ') {
-      iast += 'ṁ';
-      simple += 'm';
-      ta += 'ம்';
+      // Assimilate Sanskrit anusvara to its following consonant class for natural Tamil/English reading
+      const nextBase = next === '्' ? '' : next;
+      const isDental = 'तथदधनलस'.includes(nextBase);
+      const isGuttural = 'कखगघङह'.includes(nextBase);
+      const isPalatal = 'चछजझञश'.includes(nextBase);
+      const isRetro = 'टठडढणष'.includes(nextBase);
+      if (isDental) {
+        iast += 'n';
+        simple += 'n';
+        ta += 'ந்';
+      } else if (isGuttural) {
+        iast += 'ṅ';
+        simple += 'n';
+        ta += 'ங்';
+      } else if (isPalatal) {
+        iast += 'ñ';
+        simple += 'n';
+        ta += 'ஞ்';
+      } else if (isRetro) {
+        iast += 'ṇ';
+        simple += 'n';
+        ta += 'ண்';
+      } else {
+        iast += 'ṁ';
+        simple += 'm';
+        ta += 'ம்';
+      }
       continue;
     }
     if (ch === 'ः') {
@@ -452,9 +476,16 @@ async function build() {
     ),
     ...hcEntries.map((item, idx) => {
       const lines = item.chaupai.replace(/।/g, '\n').replace(/॥/g, '').trim();
-      const simpleClean = (hcLatin[idx]?.chaupai || devaToScripts(lines).simple)
+      const rawSimple = (hcLatin[idx]?.chaupai || devaToScripts(lines).simple)
         .replace(/।/g, '\n')
         .replace(/॥/g, '')
+        .replace(/JahaanTe/g, 'Jahaan Te')
+        .replace(/KahaanTe/g, 'Kahaan Te')
+        .replace(/Tum Mum Priy/g, 'Tum Mam Priya')
+        .replace(/Sankadik Bramhadi/g, 'Sanakadik Brahmadi')
+        .replace(/Harichera/g, 'Hari Chera')
+        .replace(/Mahn Dera/g, 'Maham Dera');
+      const simpleClean = rawSimple
         .split('\n')
         .map((l) => l.trim())
         .join('\n')
@@ -541,8 +572,12 @@ async function build() {
 
   // 6. Kanda Sashti Kavacham (ta.wikisource.org — Bala Devaraya Swamigal)
   let ksRaw = stripWikiMarkup(await fetchWikisource('ta.wikisource.org', 'கந்த சஷ்டி கவசம்'));
-  ksRaw = ksRaw.replace(/^கந்த சஷ்டி கவசம்\s*/g, '').replace(/^காப்பு\s*/gm, '').trim();
-  const ksBlocks = splitParagraphBlocks(ksRaw);
+  ksRaw = ksRaw
+    .replace(/^கந்த சஷ்டி கவசம்\s*/g, '')
+    .replace(/^காப்பு\s*/gm, '')
+    .replace(/^நூல்\s*/gm, '')
+    .trim();
+  const ksBlocks = splitParagraphBlocks(ksRaw).filter((b) => b.trim() !== 'நூல்');
   // Group cleanly into readable 8–12 verse sections without mega-walls of text
   prayers.push({
     id: 'kanda-sashti-kavacham',
@@ -748,10 +783,11 @@ async function build() {
         license: 'Official YouTube Embed (Saregama Carnatic)',
         cues: [
           { v: 1, start: 27.0, end: 96.0 },
-          { v: 2, start: 96.0, end: 154.0 },
-          { v: 5, start: 154.0, end: 219.0 },
-          { v: 11, start: 219.0, end: 284.0 },
-          ...weightedCues('bhaja-govindam', [19, 21, 22, 28, 30, 32], 284.0, 645.0)
+          { v: 2, start: 96.0, end: 150.0 },
+          { v: 5, start: 150.0, end: 208.0 },
+          { v: 11, start: 208.0, end: 266.0 },
+          { v: 19, start: 266.0, end: 325.0 },
+          ...weightedCues('bhaja-govindam', [7, 21, 22, 28, 30, 32], 325.0, 645.0)
         ]
       },
       {
@@ -822,7 +858,7 @@ async function build() {
         audio_url: null,
         youtube_id: 'BRtBAwB3rIw',
         license: 'Official YouTube Embed (Topic)',
-        cues: weightedCues('kanda-sashti-kavacham', Array.from({ length: 62 }, (_, i) => i + 1), 15.0, 1210.0)
+        cues: weightedCues('kanda-sashti-kavacham', Array.from({ length: ksBlocks.length }, (_, i) => i + 1), 15.0, 1210.0)
       }
     ]
   };

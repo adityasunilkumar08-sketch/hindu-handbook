@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hindu-handbook-shell-v21';
+const CACHE_NAME = 'hindu-handbook-shell-v22';
 
 const APP_SHELL = [
   './',

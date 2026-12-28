@@ -2,7 +2,7 @@ use crate::components::{bubble_anim_class, AnimText};
 use crate::i18n::{ui, Lang};
 use crate::prayers::{
     build_synced_lines_for_track, format_mm_ss, japa_ring_dashoffset, word_start_sec,
-    word_state_at_time, BhajanTrack, PlaybackWordState, JAPA_MANTRA_PRESETS,
+    word_state_at_time, PlaybackWordState, JAPA_MANTRA_PRESETS,
     JAPA_RING_CIRCUMFERENCE, JAPA_RING_RADIUS,
 };
 use crate::state::AppState;
@@ -99,7 +99,8 @@ fn ensure_yt_player(video_id: &str) {
                   ensureMount: function(id) {
                     const mount = document.getElementById('hh-bhajan-yt-mount');
                     if (!mount || !id) return;
-                    if (this.player && this.ready && mount.contains(document.getElementById('hh-bhajan-yt-slot'))) {
+                    const slot = document.getElementById('hh-bhajan-yt-slot');
+                    if (this.player && this.ready && slot && mount.contains(slot)) {
                       if (this.videoId !== id) {
                         this.videoId = id;
                         this.cur = 0;
@@ -135,14 +136,15 @@ fn ensure_yt_player(video_id: &str) {
                       this.videoId = id;
                       this.cur = 0;
                       this.playing = false;
-                      this.player = new window.YT.Player('hh-bhajan-yt-slot', {
+                      const cfg = {
+                        width: '100%',
+                        height: '100%',
                         videoId: id,
-                        host: 'https://www.youtube-nocookie.com',
+                        host: 'https://www.youtube.com',
                         playerVars: {
                           playsinline: 1,
                           rel: 0,
-                          enablejsapi: 1,
-                          origin: window.location.origin
+                          enablejsapi: 1
                         },
                         events: {
                           onReady: (ev) => {
@@ -150,6 +152,11 @@ fn ensure_yt_player(video_id: &str) {
                             try {
                               const d = ev.target.getDuration();
                               if (Number.isFinite(d) && d > 0) this.dur = d;
+                              if (this.pendingId && this.pendingId !== this.videoId) {
+                                const nextId = this.pendingId;
+                                this.videoId = nextId;
+                                ev.target.cueVideoById(nextId);
+                              }
                             } catch (_) {}
                           },
                           onStateChange: (ev) => {
@@ -162,7 +169,11 @@ fn ensure_yt_player(video_id: &str) {
                             } catch (_) {}
                           }
                         }
-                      });
+                      };
+                      if (window.location && /^https?:/.test(window.location.origin || '')) {
+                        cfg.playerVars.origin = window.location.origin;
+                      }
+                      this.player = new window.YT.Player('hh-bhajan-yt-slot', cfg);
                     } catch (_) {}
                   }
                 };
@@ -255,6 +266,36 @@ fn poll_playback_state() -> (f64, f64, bool, bool) {
         }
     }
     (0.0, 0.0, false, false)
+}
+
+fn toggle_media_playback() {
+    #[cfg(target_arch = "wasm32")]
+    {
+        let _ = js_sys::Function::new_no_args(
+            r#"
+            try {
+              const a = document.getElementById('hh-bhajan-audio');
+              if (a) {
+                if (a.paused || a.ended) { a.play().catch(() => {}); } else { a.pause(); }
+                return;
+              }
+              const ctl = window.__hhYtCtl;
+              if (ctl && ctl.player && ctl.ready) {
+                let st = ctl.playing ? 1 : 2;
+                try {
+                  if (typeof ctl.player.getPlayerState === 'function') st = ctl.player.getPlayerState();
+                } catch (_) {}
+                if (st === 1) {
+                  if (typeof ctl.player.pauseVideo === 'function') ctl.player.pauseVideo();
+                } else {
+                  if (typeof ctl.player.playVideo === 'function') ctl.player.playVideo();
+                }
+              }
+            } catch (_) {}
+            "#,
+        )
+        .call0(&wasm_bindgen::JsValue::NULL);
+    }
 }
 
 fn seek_media_player(target_sec: f64) {
@@ -353,14 +394,22 @@ pub fn PrayersSection(
             })
         });
         if on_bhajans && is_browser_online() {
-            if let Some(_vid) = yt_opt {
+            if let Some(vid) = yt_opt {
                 #[cfg(target_arch = "wasm32")]
                 {
-                    let v = _vid.clone();
-                    leptos::task::spawn_local(async move {
+                    use wasm_bindgen::JsCast;
+                    let v = vid;
+                    if let Some(win) = web_sys::window() {
+                        let cb = wasm_bindgen::closure::Closure::once_into_js(move || {
+                            ensure_yt_player(&v);
+                        });
+                        let _ = win.request_animation_frame(cb.as_ref().unchecked_ref());
+                    } else {
                         ensure_yt_player(&v);
-                    });
+                    }
                 }
+                #[cfg(not(target_arch = "wasm32"))]
+                let _ = vid;
             } else {
                 destroy_yt_player();
             }
@@ -370,14 +419,31 @@ pub fn PrayersSection(
     });
 
     // Authoritative 100ms live telemetry poll:
-    // Mirrors REAL player state & time whether paused, playing, or reopened after closing lyrics.
-    // Never drifts while paused.
+    // Self-heals mount if DOM changed, and mirrors real player play/pause state & time.
     #[cfg(target_arch = "wasm32")]
     {
         if let Ok(handle) = leptos::prelude::set_interval_with_handle(
             move || {
                 if sub_tab.get_untracked() != PrayersTab::Bhajans {
                     return;
+                }
+                let expected_yt = state.bhajans_data.with_untracked(|opt| {
+                    let idx = track_idx.get_untracked();
+                    opt.as_ref().and_then(|list| {
+                        list.get(idx.min(list.len().saturating_sub(1)))
+                            .and_then(|tr| tr.youtube_id.clone())
+                    })
+                });
+                if let Some(ref vid) = expected_yt {
+                    if is_browser_online() {
+                        if let Some(doc) = web_sys::window().and_then(|w| w.document()) {
+                            if doc.get_element_by_id("hh-bhajan-yt-mount").is_some()
+                                && doc.get_element_by_id("hh-bhajan-yt-slot").is_none()
+                            {
+                                ensure_yt_player(vid);
+                            }
+                        }
+                    }
                 }
                 let (live_cur, live_dur, is_playing, has_live) = poll_playback_state();
                 if live_dur > 0.0 {
@@ -744,97 +810,147 @@ pub fn PrayersSection(
                 }}
             </Show>
 
-            // Sub-tab 3: Spotify-style Bhajan Player (player deck stays mounted when toggling Lyrics!)
+            // Sub-tab 3: Spotify-style Bhajan Player (player deck stays persistently mounted!)
             <Show when=move || sub_tab.get() == PrayersTab::Bhajans>
                 {move || {
-                    let l = lang.get();
-                    let t = ui(l);
                     let tracks_opt = state.bhajans_data.get();
 
                     match tracks_opt {
                         None => view! {
-                            <div class="preview-note">{t.prayers_loading_note}</div>
+                            <div class="preview-note">{move || ui(lang.get()).prayers_loading_note}</div>
                         }.into_any(),
                         Some(tracks) if tracks.is_empty() => view! {
                             <div class="preview-note">"No tracks configured in assets/data/bhajans.json."</div>
                         }.into_any(),
                         Some(tracks) => {
                             let len = tracks.len();
-                            let cur_idx = track_idx.get().min(len - 1);
-                            let cur: BhajanTrack = tracks[cur_idx].clone();
-                            let cur_title = if l == Lang::Ta { cur.title_ta.clone() } else { cur.title_en.clone() };
-                            let cur_artist = if l == Lang::Ta { cur.artist_ta.clone() } else { cur.artist_en.clone() };
-                            let online = is_browser_online();
-                            let fallback_dur = (cur.duration_sec.max(20)) as f64;
-                            let has_lyrics = cur.prayer_id.as_ref().map(|pid| {
-                                state.prayers_data.with(|opt| {
-                                    opt.as_ref().map(|list| list.iter().any(|p| &p.id == pid)).unwrap_or(false)
+                            let has_lyrics_sig = move || {
+                                state.bhajans_data.with(|opt| {
+                                    opt.as_ref()
+                                        .and_then(|l| l.get(track_idx.get().min(l.len().saturating_sub(1))))
+                                        .and_then(|tr| tr.prayer_id.as_ref())
+                                        .map(|pid| {
+                                            state.prayers_data.with(|po| {
+                                                po.as_ref()
+                                                    .map(|list| list.iter().any(|p| &p.id == pid))
+                                                    .unwrap_or(false)
+                                            })
+                                        })
+                                        .unwrap_or(false)
                                 })
-                            }).unwrap_or(false);
+                            };
+                            let has_audio_sig = move || {
+                                state.bhajans_data.with(|opt| {
+                                    opt.as_ref()
+                                        .and_then(|l| l.get(track_idx.get().min(l.len().saturating_sub(1))))
+                                        .map(|tr| tr.audio_url.is_some())
+                                        .unwrap_or(false)
+                                })
+                            };
+                            let has_yt_sig = move || {
+                                state.bhajans_data.with(|opt| {
+                                    opt.as_ref()
+                                        .and_then(|l| l.get(track_idx.get().min(l.len().saturating_sub(1))))
+                                        .map(|tr| tr.audio_url.is_none() && tr.youtube_id.is_some())
+                                        .unwrap_or(false)
+                                })
+                            };
+                            let online = is_browser_online();
 
                             view! {
                                 <div class="animate-glass-pop" style="display:flex;flex-direction:column;gap:12px;">
-                                    // Note: class= toggles split layout WITHOUT remounting .bhajan-now-card!
-                                    <div class=move || if lyrics_open.get() && has_lyrics { "bhajan-spotify-split is-open" } else { "bhajan-spotify-split" }>
+                                    // Keep .bhajan-now-card and #hh-bhajan-yt-mount NEVER unmounted when switching tracks or toggling Lyrics!
+                                    <div class=move || if lyrics_open.get() && has_lyrics_sig() { "bhajan-spotify-split is-open" } else { "bhajan-spotify-split" }>
                                         <div class="bhajan-now-card">
                                             <div class="header-row" style="align-items:flex-start;">
                                                 <div style="min-width:0;">
-                                                    <div style="font-size:19px;font-weight:700;line-height:1.25;">{cur_title}</div>
-                                                    <div class="cell-label">{format!("{} · {}", cur_artist, cur.duration)}</div>
+                                                    <div style="font-size:19px;font-weight:700;line-height:1.25;">
+                                                        {move || {
+                                                            state.bhajans_data.with(|opt| {
+                                                                opt.as_ref()
+                                                                    .and_then(|l| l.get(track_idx.get().min(l.len().saturating_sub(1))))
+                                                                    .map(|tr| if lang.get() == Lang::Ta { tr.title_ta.clone() } else { tr.title_en.clone() })
+                                                                    .unwrap_or_default()
+                                                            })
+                                                        }}
+                                                    </div>
+                                                    <div class="cell-label">
+                                                        {move || {
+                                                            state.bhajans_data.with(|opt| {
+                                                                opt.as_ref()
+                                                                    .and_then(|l| l.get(track_idx.get().min(l.len().saturating_sub(1))))
+                                                                    .map(|tr| {
+                                                                        let art = if lang.get() == Lang::Ta { &tr.artist_ta } else { &tr.artist_en };
+                                                                        format!("{} · {}", art, tr.duration)
+                                                                    })
+                                                                    .unwrap_or_default()
+                                                            })
+                                                        }}
+                                                    </div>
                                                 </div>
-                                                <span class="books-verse-badge">{format!("{}/{}", cur_idx + 1, len)}</span>
+                                                <span class="books-verse-badge">
+                                                    {move || format!("{}/{}", track_idx.get().min(len - 1) + 1, len)}
+                                                </span>
                                             </div>
 
-                                            {if let Some(audio_src) = cur.audio_url.clone() {
-                                                view! {
-                                                    <audio
-                                                        id="hh-bhajan-audio"
-                                                        controls
-                                                        preload="metadata"
-                                                        class="bhajan-audio-el"
-                                                        src=audio_src
-                                                        on:play=move |_| player_is_playing.set(true)
-                                                        on:pause=move |_| player_is_playing.set(false)
-                                                        on:ended=move |_| player_is_playing.set(false)
-                                                        on:seeked=move |_| {
-                                                            let (lc, ld, ip, hl) = poll_playback_state();
-                                                            if ld > 0.0 { known_dur_sec.set(ld); }
-                                                            if hl {
-                                                                player_is_playing.set(ip);
-                                                                cur_time_sec.set((lc + offset_sec.get_untracked()).max(0.0));
-                                                            }
+                                            <Show when=has_audio_sig>
+                                                <audio
+                                                    id="hh-bhajan-audio"
+                                                    controls
+                                                    preload="metadata"
+                                                    class="bhajan-audio-el"
+                                                    src=move || {
+                                                        state.bhajans_data.with(|opt| {
+                                                            opt.as_ref()
+                                                                .and_then(|l| l.get(track_idx.get().min(l.len().saturating_sub(1))))
+                                                                .and_then(|tr| tr.audio_url.clone())
+                                                                .unwrap_or_default()
+                                                        })
+                                                    }
+                                                    on:play=move |_| player_is_playing.set(true)
+                                                    on:pause=move |_| player_is_playing.set(false)
+                                                    on:ended=move |_| player_is_playing.set(false)
+                                                    on:seeked=move |_| {
+                                                        let (lc, ld, ip, hl) = poll_playback_state();
+                                                        if ld > 0.0 { known_dur_sec.set(ld); }
+                                                        if hl {
+                                                            player_is_playing.set(ip);
+                                                            cur_time_sec.set((lc + offset_sec.get_untracked()).max(0.0));
                                                         }
-                                                    ></audio>
-                                                }.into_any()
-                                            } else if let Some(yt_id) = cur.youtube_id.clone() {
-                                                let watch_url = format!("https://www.youtube.com/watch?v={}", yt_id);
-                                                if !online {
-                                                    view! {
-                                                        <div class="prayer-placeholder-note">
-                                                            {t.bhajan_offline_note}
-                                                        </div>
-                                                    }.into_any()
-                                                } else {
-                                                    view! {
-                                                        <div style="display:flex;flex-direction:column;gap:8px;">
-                                                            <div class="bhajan-embed-wrap">
-                                                                <div id="hh-bhajan-yt-mount" style="width:100%;height:100%;"></div>
-                                                            </div>
-                                                            <a
-                                                                class="pill-btn liquid-glass-pill slide-interactive"
-                                                                style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none;width:100%;"
-                                                                href=watch_url
-                                                                target="_blank"
-                                                                rel="noopener noreferrer"
-                                                            >
-                                                                {t.bhajan_open_yt}
-                                                            </a>
-                                                        </div>
-                                                    }.into_any()
-                                                }
-                                            } else {
-                                                view! { <div></div> }.into_any()
-                                            }}
+                                                    }
+                                                ></audio>
+                                            </Show>
+
+                                            <Show when=move || has_yt_sig() && !online>
+                                                <div class="prayer-placeholder-note">
+                                                    {move || ui(lang.get()).bhajan_offline_note}
+                                                </div>
+                                            </Show>
+
+                                            <Show when=move || has_yt_sig() && online>
+                                                <div style="display:flex;flex-direction:column;gap:8px;">
+                                                    <div class="bhajan-embed-wrap">
+                                                        <div id="hh-bhajan-yt-mount" style="width:100%;height:100%;"></div>
+                                                    </div>
+                                                    <a
+                                                        class="pill-btn liquid-glass-pill slide-interactive"
+                                                        style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none;width:100%;"
+                                                        href=move || {
+                                                            state.bhajans_data.with(|opt| {
+                                                                opt.as_ref()
+                                                                    .and_then(|l| l.get(track_idx.get().min(l.len().saturating_sub(1))))
+                                                                    .and_then(|tr| tr.youtube_id.as_ref())
+                                                                    .map(|id| format!("https://www.youtube.com/watch?v={}", id))
+                                                                    .unwrap_or_default()
+                                                            })
+                                                        }
+                                                        target="_blank"
+                                                        rel="noopener noreferrer"
+                                                    >
+                                                        {move || ui(lang.get()).bhajan_open_yt}
+                                                    </a>
+                                                </div>
+                                            </Show>
 
                                             <div class="prayer-action-row">
                                                 <button
@@ -842,21 +958,25 @@ pub fn PrayersSection(
                                                     class="pill-btn liquid-glass-pill slide-interactive"
                                                     style="flex:1;"
                                                     on:click=move |_| {
-                                                        let prev = if cur_idx == 0 { len - 1 } else { cur_idx - 1 };
+                                                        let ci = track_idx.get_untracked().min(len - 1);
+                                                        let prev = if ci == 0 { len - 1 } else { ci - 1 };
                                                         switch_track(prev);
                                                     }
                                                 >
-                                                    {t.bhajan_prev}
+                                                    {move || ui(lang.get()).bhajan_prev}
                                                 </button>
                                                 <button
                                                     type="button"
                                                     class="pill-btn liquid-glass-pill slide-interactive"
                                                     style="flex:1;"
-                                                    on:click=move |_| switch_track((cur_idx + 1) % len)
+                                                    on:click=move |_| {
+                                                        let ci = track_idx.get_untracked().min(len - 1);
+                                                        switch_track((ci + 1) % len);
+                                                    }
                                                 >
-                                                    {t.bhajan_next}
+                                                    {move || ui(lang.get()).bhajan_next}
                                                 </button>
-                                                <Show when=move || has_lyrics>
+                                                <Show when=has_lyrics_sig>
                                                     <button
                                                         type="button"
                                                         class="pill-btn liquid-glass-pill slide-interactive"
@@ -864,7 +984,6 @@ pub fn PrayersSection(
                                                         on:click=move |_| {
                                                             let opening = !lyrics_open.get_untracked();
                                                             if opening {
-                                                                // Snap straight to live player timestamp & clear cached scroll line
                                                                 let (lc, ld, ip, hl) = poll_playback_state();
                                                                 if ld > 0.0 { known_dur_sec.set(ld); }
                                                                 if hl {
@@ -876,16 +995,30 @@ pub fn PrayersSection(
                                                             lyrics_open.set(opening);
                                                         }
                                                     >
-                                                        {move || if lyrics_open.get() { t.bhajan_close_lyrics } else { t.bhajan_lyrics_btn }}
+                                                        {move || {
+                                                            let t = ui(lang.get());
+                                                            if lyrics_open.get() { t.bhajan_close_lyrics } else { t.bhajan_lyrics_btn }
+                                                        }}
                                                     </button>
                                                 </Show>
                                             </div>
-                                            <div class="preview-note" style="margin:0;">{cur.license}</div>
+                                            <div class="preview-note" style="margin:0;">
+                                                {move || {
+                                                    state.bhajans_data.with(|opt| {
+                                                        opt.as_ref()
+                                                            .and_then(|l| l.get(track_idx.get().min(l.len().saturating_sub(1))))
+                                                            .map(|tr| tr.license.clone())
+                                                            .unwrap_or_default()
+                                                    })
+                                                }}
+                                            </div>
                                         </div>
 
                                         // Right-hand (or stacked below on portrait phone) Spotify-style Lyrics Panel
-                                        <Show when=move || lyrics_open.get() && has_lyrics>
+                                        <Show when=move || lyrics_open.get() && has_lyrics_sig()>
                                             {move || {
+                                                let l = lang.get();
+                                                let t = ui(l);
                                                 let active_tr_opt = state.bhajans_data.with(|b| {
                                                     b.as_ref().and_then(|list| list.get(track_idx.get().min(list.len().saturating_sub(1))).cloned())
                                                 });
@@ -899,6 +1032,7 @@ pub fn PrayersSection(
                                                 let (Some(track_for_lyrics), Some(prayer)) = (active_tr_opt, prayer_opt) else {
                                                     return view! { <div></div> }.into_any();
                                                 };
+                                                let fallback_dur = (track_for_lyrics.duration_sec.max(20)) as f64;
                                                 let simple_script = state.gita_prefs.with(|p| p.simple_script);
                                                 let synced_lines = build_synced_lines_for_track(
                                                     &prayer,
@@ -906,12 +1040,30 @@ pub fn PrayersSection(
                                                     simple_script,
                                                 );
                                                 let p_title = if l == Lang::Ta { prayer.title_ta.clone() } else { prayer.title_en.clone() };
-                                                let lines_for_status = synced_lines.clone();
+                                                let lines_for_memo = synced_lines.clone();
+                                                let word_state = Memo::new(move |_| {
+                                                    word_state_at_time(&lines_for_memo, cur_time_sec.get())
+                                                });
                                                 let lines_for_click = synced_lines.clone();
 
-                                                // Immediate center-scroll on reopen if audio is already mid-song
-                                                let init_state = word_state_at_time(&synced_lines, cur_time_sec.get_untracked());
-                                                match init_state {
+                                                // Scroll smoothly when active line advances (never inside a CSS closure)
+                                                Effect::new(move |_| {
+                                                    if !auto_follow.get() {
+                                                        return;
+                                                    }
+                                                    match word_state.get() {
+                                                        PlaybackWordState::Word(al, _) | PlaybackWordState::InterludePastLine(al) => {
+                                                            if last_scrolled_line.get_untracked() != Some(al) {
+                                                                last_scrolled_line.set(Some(al));
+                                                                scroll_spotify_line(al);
+                                                            }
+                                                        }
+                                                        _ => {}
+                                                    }
+                                                });
+
+                                                // Immediate jump-scroll on Lyrics reopen if mid-song
+                                                match word_state.get_untracked() {
                                                     PlaybackWordState::Word(li, _) | PlaybackWordState::InterludePastLine(li) => {
                                                         last_scrolled_line.set(Some(li));
                                                         scroll_spotify_line(li);
@@ -930,7 +1082,7 @@ pub fn PrayersSection(
                                                                         let eff_dur = if kd > 1.0 { kd } else { fallback_dur };
                                                                         let cur_s = cur_time_sec.get();
                                                                         let st = if player_is_playing.get() {
-                                                                            match word_state_at_time(&lines_for_status, cur_s) {
+                                                                            match word_state.get() {
                                                                                 PlaybackWordState::Intro => t.bhajan_status_intro,
                                                                                 PlaybackWordState::OutroPastAll => t.bhajan_status_outro,
                                                                                 _ => t.bhajan_status_playing,
@@ -952,6 +1104,18 @@ pub fn PrayersSection(
                                                         </div>
 
                                                         <div class="spotify-lyrics-controls">
+                                                            <button
+                                                                type="button"
+                                                                class="pill-btn liquid-glass-pill slide-interactive spotify-ctrl-btn"
+                                                                style="background-color:rgba(126,148,107,0.34);border-color:rgba(182,197,178,0.58);"
+                                                                on:click=move |_| toggle_media_playback()
+                                                            >
+                                                                {move || if player_is_playing.get() {
+                                                                    if l == Lang::Ta { "நிறுத்து" } else { "Pause" }
+                                                                } else {
+                                                                    if l == Lang::Ta { "இயக்கு" } else { "Play" }
+                                                                }}
+                                                            </button>
                                                             <button
                                                                 type="button"
                                                                 class="pill-btn liquid-glass-pill slide-interactive spotify-ctrl-btn"
@@ -987,7 +1151,6 @@ pub fn PrayersSection(
                                                         <div id="spotify-lyrics-scroll" class="spotify-lyrics-scroll">
                                                             {synced_lines.iter().enumerate().map(|(li, line)| {
                                                                 let lines_ref = lines_for_click.clone();
-                                                                let lines_for_state = lines_for_click.clone();
                                                                 let words = line.words.clone();
                                                                 let tamil_line = line.tamil_line.clone();
 
@@ -999,18 +1162,12 @@ pub fn PrayersSection(
                                                                         <div class="spotify-words-wrap">
                                                                             {words.into_iter().enumerate().map(|(wi, w)| {
                                                                                 let lines_tap = lines_ref.clone();
-                                                                                let lines_cls = lines_for_state.clone();
                                                                                 view! {
                                                                                     <button
                                                                                         type="button"
                                                                                         class=move || {
-                                                                                            let w_state = word_state_at_time(&lines_cls, cur_time_sec.get());
-                                                                                            match w_state {
+                                                                                            match word_state.get() {
                                                                                                 PlaybackWordState::Word(al, aw) => {
-                                                                                                    if auto_follow.get_untracked() && last_scrolled_line.get_untracked() != Some(al) {
-                                                                                                        last_scrolled_line.set(Some(al));
-                                                                                                        scroll_spotify_line(al);
-                                                                                                    }
                                                                                                     if al == li && aw == wi {
                                                                                                         "lyric-word is-active"
                                                                                                     } else if al > li || (al == li && aw > wi) {
@@ -1035,7 +1192,7 @@ pub fn PrayersSection(
                                                                                             seek_media_player(seek_raw);
                                                                                         }
                                                                                     >
-                                                                                        {w.text}
+                                                                                        <span class="lyric-word-text">{w.text}</span>
                                                                                     </button>
                                                                                 }
                                                                             }).collect_view()}
@@ -1051,26 +1208,37 @@ pub fn PrayersSection(
                                     </div>
 
                                     // Playlist queue
-                                    <div class="cell-label" style="font-weight:700;">{t.bhajan_playlist_title}</div>
+                                    <div class="cell-label" style="font-weight:700;">
+                                        {move || ui(lang.get()).bhajan_playlist_title}
+                                    </div>
                                     <div class="bhajan-queue-list">
-                                        {tracks.into_iter().enumerate().map(|(idx, tr)| {
-                                            let tr_title = if l == Lang::Ta { tr.title_ta } else { tr.title_en };
-                                            let tr_artist = if l == Lang::Ta { tr.artist_ta } else { tr.artist_en };
-                                            let is_cur = idx == cur_idx;
-                                            view! {
-                                                <button
-                                                    type="button"
-                                                    class=if is_cur { "bhajan-queue-item is-selected liquid-glass-pill slide-interactive" } else { "bhajan-queue-item slide-interactive" }
-                                                    on:click=move |_| switch_track(idx)
-                                                >
-                                                    <div style="min-width:0;">
-                                                        <div style="font-weight:700;">{tr_title}</div>
-                                                        <div class="picker-sub">{tr_artist}</div>
-                                                    </div>
-                                                    <span class="cell-label" style="white-space:nowrap;flex-shrink:0;">{tr.duration}</span>
-                                                </button>
-                                            }
-                                        }).collect_view()}
+                                        {move || {
+                                            let l = lang.get();
+                                            let cur_i = track_idx.get().min(len - 1);
+                                            state.bhajans_data.with(|opt| {
+                                                opt.as_ref().map(|list| {
+                                                    list.iter().enumerate().map(|(idx, tr)| {
+                                                        let tr_title = if l == Lang::Ta { tr.title_ta.clone() } else { tr.title_en.clone() };
+                                                        let tr_artist = if l == Lang::Ta { tr.artist_ta.clone() } else { tr.artist_en.clone() };
+                                                        let tr_dur = tr.duration.clone();
+                                                        let is_cur = idx == cur_i;
+                                                        view! {
+                                                            <button
+                                                                type="button"
+                                                                class=if is_cur { "bhajan-queue-item is-selected liquid-glass-pill slide-interactive" } else { "bhajan-queue-item slide-interactive" }
+                                                                on:click=move |_| switch_track(idx)
+                                                            >
+                                                                <div style="min-width:0;">
+                                                                    <div style="font-weight:700;">{tr_title}</div>
+                                                                    <div class="picker-sub">{tr_artist}</div>
+                                                                </div>
+                                                                <span class="cell-label" style="white-space:nowrap;flex-shrink:0;">{tr_dur}</span>
+                                                            </button>
+                                                        }
+                                                    }).collect_view()
+                                                })
+                                            })
+                                        }}
                                     </div>
                                 </div>
                             }.into_any()

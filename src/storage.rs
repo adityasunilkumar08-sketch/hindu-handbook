@@ -169,6 +169,24 @@ impl StoredState {
 }
 
 pub fn load_state() -> StoredState {
+    #[cfg(target_arch = "wasm32")]
+    {
+        let reset_requested = web_sys::window()
+            .and_then(|w| w.location().search().ok())
+            .map(|s| s.split(&['?', '&'][..]).any(|p| p == "fresh=1"))
+            .unwrap_or(false);
+        if reset_requested {
+            LocalStorage::delete(STORAGE_KEY);
+            if let Some(w) = web_sys::window() {
+                if let Ok(hist) = w.history() {
+                    if let Ok(path) = w.location().pathname() {
+                        let _ = hist.replace_state_with_url(&wasm_bindgen::JsValue::NULL, "", Some(&path));
+                    }
+                }
+            }
+            return StoredState::default();
+        }
+    }
     LocalStorage::get::<StoredState>(STORAGE_KEY).unwrap_or_default()
 }
 

@@ -403,11 +403,11 @@ mod tests {
                     assert!(matches!(word_state_at_time(&synced, 580.0), PlaybackWordState::Word(_, _)));
                 }
 
-                // Bhaja Govindam MS sings the 10 curated verses (0:27 intro)
+                // Bhaja Govindam MS sings the curated Ragamalika verses (0:27 intro)
                 if tr.id == "bhaja-govindam-ms" {
                     assert_eq!(word_state_at_time(&synced, 10.0), PlaybackWordState::Intro);
                     assert!(matches!(word_state_at_time(&synced, 30.0), PlaybackWordState::Word(0, _)));
-                    assert!(synced.iter().all(|l| [1, 2, 5, 11, 19, 21, 22, 28, 30, 32].contains(&l.verse_num)));
+                    assert!(synced.iter().all(|l| [1, 2, 5, 11, 19, 7, 21, 22, 28, 30, 32].contains(&l.verse_num)));
                 }
 
                 // Lingashtakam SPB matches verified 0:10 intro and 3:15 outro

@@ -2232,49 +2232,60 @@ input[type="time"].city-input {
 }
 
 .lyric-word {
-  border: none;
+  border: 1px solid transparent;
   background: transparent;
-  padding: 2px 3px;
-  border-radius: 6px;
+  padding: 3px 6px;
+  border-radius: 8px;
   font-family: "Gentium Book Plus", Georgia, serif;
   font-size: 21px;
   line-height: 1.45;
   font-weight: 500;
-  color: rgba(232, 239, 228, 0.44);
+  color: rgba(232, 239, 228, 0.52);
   cursor: pointer;
-  transition: transform 240ms cubic-bezier(0.34, 1.56, 0.64, 1), color 180ms ease;
+  display: inline-flex;
+  align-items: baseline;
+  transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1), color 180ms ease, background-color 180ms ease, border-color 180ms ease;
 }
 
 .lyric-word.is-past {
-  color: rgba(232, 239, 228, 0.86);
+  color: rgba(232, 239, 228, 0.90);
 }
 
 .lyric-word.is-active {
   font-weight: 700;
   transform: scale(1.06);
+  background-color: rgba(200, 145, 46, 0.24);
+  border-color: rgba(217, 162, 66, 0.62);
+  color: #FFF8EA;
+  box-shadow: 0 2px 10px rgba(217, 162, 66, 0.24);
+}
+
+/* Put text-clipping sheen on an inner span (not <button>) so Safari renders text reliably */
+.lyric-word-text {
+  display: inline-block;
+}
+
+.lyric-word.is-active .lyric-word-text {
   background-image:
     linear-gradient(
-      135deg,
-      transparent calc(var(--beam, -40%) - 18%),
-      rgba(255, 255, 255, 1) calc(var(--beam, -40%) - 3%),
-      rgba(255, 255, 255, 1) var(--beam, -40%),
-      rgba(255, 255, 255, 1) calc(var(--beam, -40%) + 3%),
-      transparent calc(var(--beam, -40%) + 18%)
-    ),
-    linear-gradient(
       112deg,
-      #F5EBD8 0%,
+      #FFF4D6 0%,
       #FFFFFF 38%,
-      #D9A242 52%,
+      #E4B457 52%,
       #FFFFFF 68%,
-      #F7F9F4 100%
+      #FFF8EA 100%
     );
-  background-size: 100% 100%, 220% 100%;
+  background-size: 220% 100%;
   -webkit-background-clip: text;
   background-clip: text;
-  color: transparent;
-  filter: drop-shadow(0 2px 8px rgba(217, 162, 66, 0.36));
-  animation: sheenSweep 1.6s ease-in-out infinite;
+  -webkit-text-fill-color: transparent;
+  color: #FFF8EA;
+  animation: lyricWordSheen 1.6s ease-in-out infinite;
+}
+
+@keyframes lyricWordSheen {
+  0% { background-position: 160% 0; }
+  55%, 100% { background-position: -60% 0; }
 }
 
 .japa-center-stage {
